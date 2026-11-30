@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { loadFromStorage, STORAGE_KEYS, INITIAL_SETTINGS } from '../../admin/mockData';
+import { SiteSettings } from '../../admin/types';
 
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
 const BODY_FONT = "'Poppins', system-ui, sans-serif";
 
-const SOCIAL_LINKS = [
+const DEFAULT_SOCIAL_LINKS = [
   {
     Icon: () => (
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
@@ -45,6 +47,47 @@ const SOCIAL_LINKS = [
 ];
 
 export function NSEZFooterSection() {
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() =>
+    loadFromStorage<SiteSettings>(STORAGE_KEYS.SETTINGS, INITIAL_SETTINGS)
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setSiteSettings(loadFromStorage<SiteSettings>(STORAGE_KEYS.SETTINGS, INITIAL_SETTINGS));
+    };
+    window.addEventListener('storage', sync);
+    window.addEventListener('nkomazi_storage_update', sync);
+    window.addEventListener('focus', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('nkomazi_storage_update', sync);
+      window.removeEventListener('focus', sync);
+    };
+  }, []);
+
+  const socialLinks = [
+    {
+      Icon: DEFAULT_SOCIAL_LINKS[0].Icon,
+      label: 'Instagram',
+      href: 'https://www.instagram.com/nkomazisez/'
+    },
+    {
+      Icon: DEFAULT_SOCIAL_LINKS[1].Icon,
+      label: 'Facebook',
+      href: siteSettings.socialFacebook || 'https://web.facebook.com/people/Nkomazi-SEZ/61586568002498/'
+    },
+    {
+      Icon: DEFAULT_SOCIAL_LINKS[2].Icon,
+      label: 'YouTube',
+      href: siteSettings.socialYouTube || 'https://www.youtube.com/@NkomaziSEZ'
+    },
+    {
+      Icon: DEFAULT_SOCIAL_LINKS[3].Icon,
+      label: 'LinkedIn',
+      href: siteSettings.socialLinkedIn || 'https://www.linkedin.com/company/nkomazi-special-economic-zone/'
+    }
+  ];
+
   return (
     <footer
       style={{
@@ -92,7 +135,7 @@ export function NSEZFooterSection() {
               A world-class industrial hub positioned at the heart of the Maputo Development Corridor, driving investment, trade, and regional prosperity.
             </p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              {SOCIAL_LINKS.map(({ Icon, label, href }) => (
+              {socialLinks.map(({ Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}
@@ -230,12 +273,12 @@ export function NSEZFooterSection() {
                   Telephone
                 </span>
                 <a
-                  href="tel:+27137522440"
+                  href={`tel:${siteSettings.contactPhone.replace(/\s+/g, '')}`}
                   style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.75)'; }}
                 >
-                  +27 13 752 2440
+                  {siteSettings.contactPhone}
                 </a>
               </div>
               <div className="flex flex-col gap-1">
@@ -243,12 +286,12 @@ export function NSEZFooterSection() {
                   Investment Enquiries
                 </span>
                 <a
-                  href="mailto:invest@nkomazisez.gov.za"
+                  href={`mailto:${siteSettings.investmentEmail}`}
                   style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.75)'; }}
                 >
-                  invest@nkomazisez.gov.za
+                  {siteSettings.investmentEmail}
                 </a>
               </div>
               <div className="flex flex-col gap-1">
@@ -256,41 +299,41 @@ export function NSEZFooterSection() {
                   General Enquiries
                 </span>
                 <a
-                  href="mailto:info@nkomazisez.gov.za"
+                  href={`mailto:${siteSettings.generalEmail}`}
                   style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.75)'; }}
                 >
-                  info@nkomazisez.gov.za
+                  {siteSettings.generalEmail}
                 </a>
               </div>
               <div className="flex flex-col gap-1">
                 <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Whistleblower Hotline
+                  Procurement Enquiries
                 </span>
                 <a
-                  href="mailto:whistleblower@nkomazisez.gov.za"
+                  href={`mailto:${siteSettings.procurementEmail}`}
                   style={{ fontFamily: BODY_FONT, fontSize: '13px', color: '#F2AE37', textDecoration: 'none', fontWeight: 500 }}
                   onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#ffffff'; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
                 >
-                  whistleblower@nkomazisez.gov.za
+                  {siteSettings.procurementEmail}
                 </a>
               </div>
               <div className="flex flex-col gap-1">
                 <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Komatipoort Office
+                  Physical Address
                 </span>
-                <span style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>
-                  Komatipoort, Mpumalanga
+                <span style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
+                  {siteSettings.physicalAddress}
                 </span>
               </div>
               <div className="flex flex-col gap-1">
                 <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                  Mbombela Office
+                  Office Hours
                 </span>
                 <span style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>
-                  Mbombela, Mpumalanga
+                  {siteSettings.officeHours}
                 </span>
               </div>
             </div>
