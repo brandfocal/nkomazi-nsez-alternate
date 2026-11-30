@@ -156,12 +156,20 @@ export const apiClient = {
     return res.json();
   },
 
-  async rejectRequest(id: string) {
+  async rejectRequest(id: string, reason?: string) {
     const res = await fetch(`${API_BASE}/approvals/${id}/reject`, {
       method: 'POST',
-      headers: getHeaders()
+      headers: getHeaders(),
+      body: JSON.stringify({ reason })
     });
     if (!res.ok) throw new Error('Failed to reject request');
+    return res.json();
+  },
+
+  // Audit Logs
+  async getAuditLogs(limit = 100) {
+    const res = await fetch(`${API_BASE}/audit?limit=${limit}`, { headers: getHeaders() });
+    if (!res.ok) throw new Error('Failed to fetch audit logs');
     return res.json();
   },
 

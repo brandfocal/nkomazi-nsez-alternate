@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { InvestmentCorridors } from './InvestmentCorridors';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
+import { loadFromStorage, STORAGE_KEYS, INITIAL_OPPORTUNITIES, INITIAL_TENDERS } from '../../admin/mockData';
+import { OpportunityItem as AdminOpportunityItem, TenderItem } from '../../admin/types';
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
 const BODY_FONT = "'Poppins', system-ui, sans-serif";
 const GOLD = "#F2AE37";
@@ -3099,6 +3101,71 @@ const OpportunityCard = ({
 };
 
 const ActiveTendersSection = () => {
+  const [opportunities, setOpportunities] = useState<Opportunity[]>(() => {
+    // Generate dynamic initial opportunities merged from tenders & opportunities storage
+    const storedTenders = loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS);
+    const storedOpps = loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES);
+    
+    const dynamicItems: Opportunity[] = [
+      ...storedTenders.filter(t => t.status === 'OPEN' || t.status === 'EVALUATING').map(t => ({
+        id: `tender-${t.id}`,
+        category: (t.category === 'Security & Facilities' ? 'RFQ' : 'Tender') as OpportunityCategory,
+        title: `${t.refNo ? `[${t.refNo}] ` : ''}${t.title}`,
+        description: `Official procurement opportunity under category: ${t.category}. Issued by Nkomazi Special Economic Zone. Documentation packs available: ${t.documentCount}.`,
+        closingDate: t.closingDate,
+        status: (t.status === 'OPEN' ? 'Open' : 'Closing Soon') as 'Open' | 'Closed' | 'Closing Soon'
+      })),
+      ...storedOpps.filter(o => o.status === 'ACTIVE').map(o => ({
+        id: `opp-${o.id}`,
+        category: (o.sector === 'Commercial' ? 'Leasing' : 'Partnership') as OpportunityCategory,
+        title: o.title,
+        description: `${o.sector} • ${o.hectares ? `${o.hectares} Ha` : 'Industrial Plot'} • Est. Value: ${o.investmentValue}. ${o.description || 'Applications actively reviewed.'}`,
+        closingDate: 'Open',
+        status: 'Open' as const
+      }))
+    ];
+
+    return dynamicItems.length > 0 ? dynamicItems.slice(0, 3) : OPPORTUNITIES_SUBSET;
+  });
+
+  useEffect(() => {
+    const sync = () => {
+      const storedTenders = loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS);
+      const storedOpps = loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES);
+      
+      const dynamicItems: Opportunity[] = [
+        ...storedTenders.filter(t => t.status === 'OPEN' || t.status === 'EVALUATING').map(t => ({
+          id: `tender-${t.id}`,
+          category: (t.category === 'Security & Facilities' ? 'RFQ' : 'Tender') as OpportunityCategory,
+          title: `${t.refNo ? `[${t.refNo}] ` : ''}${t.title}`,
+          description: `Official procurement opportunity under category: ${t.category}. Issued by Nkomazi Special Economic Zone. Documentation packs available: ${t.documentCount}.`,
+          closingDate: t.closingDate,
+          status: (t.status === 'OPEN' ? 'Open' : 'Closing Soon') as 'Open' | 'Closed' | 'Closing Soon'
+        })),
+        ...storedOpps.filter(o => o.status === 'ACTIVE').map(o => ({
+          id: `opp-${o.id}`,
+          category: (o.sector === 'Commercial' ? 'Leasing' : 'Partnership') as OpportunityCategory,
+          title: o.title,
+          description: `${o.sector} • ${o.hectares ? `${o.hectares} Ha` : 'Industrial Plot'} • Est. Value: ${o.investmentValue}. ${o.description || 'Applications actively reviewed.'}`,
+          closingDate: 'Open',
+          status: 'Open' as const
+        }))
+      ];
+
+      setOpportunities(dynamicItems.length > 0 ? dynamicItems.slice(0, 3) : OPPORTUNITIES_SUBSET);
+    };
+
+    window.addEventListener('storage', sync);
+    window.addEventListener('nkomazi_storage_update', sync);
+    window.addEventListener('focus', sync);
+    sync();
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('nkomazi_storage_update', sync);
+      window.removeEventListener('focus', sync);
+    };
+  }, []);
+
   return <section id="sec-tenders" className="py-[80px] mx-1.5 sm:mx-2.5 mb-2.5">
     <div className="relative rounded-3xl py-14 sm:py-20 px-4 sm:px-6" style={{
       background: '#FFFFFF'
@@ -3137,7 +3204,7 @@ const ActiveTendersSection = () => {
         </FadeUp>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {OPPORTUNITIES_SUBSET.map((opp, index) => <OpportunityCard key={opp.id} item={opp} index={index} />)}
+          {opportunities.map((opp, index) => <OpportunityCard key={opp.id} item={opp} index={index} />)}
         </div>
 
         <FadeUp delay={0.2} className="flex justify-center mt-4">

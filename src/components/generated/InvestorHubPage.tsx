@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
-import { loadFromStorage, STORAGE_KEYS, INITIAL_RESOURCES } from '../../admin/mockData';
-import { ResourceItem as AdminResourceItem } from '../../admin/types';
+import { loadFromStorage, STORAGE_KEYS, INITIAL_RESOURCES, INITIAL_OPPORTUNITIES } from '../../admin/mockData';
+import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityItem } from '../../admin/types';
 
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search } from 'lucide-react';
@@ -1657,8 +1657,53 @@ const LeasingListingsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const [adminOpps, setAdminOpps] = useState<AdminOpportunityItem[]>(() =>
+    loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES)
+  );
 
-  const filteredListings = LEASING_LISTINGS.filter(item => {
+  useEffect(() => {
+    const sync = () => {
+      setAdminOpps(loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES));
+    };
+    window.addEventListener('storage', sync);
+    window.addEventListener('nkomazi_storage_update', sync);
+    window.addEventListener('focus', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('nkomazi_storage_update', sync);
+      window.removeEventListener('focus', sync);
+    };
+  }, []);
+
+  const combinedListings = useMemo(() => {
+    const activeAdminOpps = adminOpps
+      .filter(o => o.status === 'ACTIVE')
+      .map(o => {
+        let mappedCat: 'Agro-Processing' | 'Logistics & Warehousing' | 'Manufacturing' | 'Commercial & Office' = 'Commercial & Office';
+        if (o.sector === 'Agro-processing') mappedCat = 'Agro-Processing';
+        else if (o.sector === 'Logistics & Warehousing') mappedCat = 'Logistics & Warehousing';
+        else if (o.sector === 'Manufacturing') mappedCat = 'Manufacturing';
+
+        return {
+          id: o.id,
+          title: o.title,
+          category: mappedCat,
+          size: o.hectares ? `${o.hectares} Ha` : 'Serviced Industrial Parcel',
+          leaseTerm: '30–99 Year Ground Lease',
+          zoning: `${o.sector} Industrial Hub`,
+          status: 'Available' as const,
+          description: o.description,
+          location: o.location || 'Komatipoort Primary Precinct',
+          referenceNumber: `NSEZ-${o.id.toUpperCase()}`
+        };
+      });
+
+    const dynamicIds = new Set(activeAdminOpps.map(a => a.id));
+    const fallbackListings = LEASING_LISTINGS.filter(l => !dynamicIds.has(l.id));
+    return [...activeAdminOpps, ...fallbackListings];
+  }, [adminOpps]);
+
+  const filteredListings = combinedListings.filter(item => {
     const matchesFilter = selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -1869,9 +1914,23 @@ const LeasingListingsSection = () => {
 
 // ─── Resources Section ────────────────────────────────────────────────────────
 const ResourcesSection = () => {
-  const [adminResources] = useState<AdminResourceItem[]>(() =>
+  const [adminResources, setAdminResources] = useState<AdminResourceItem[]>(() =>
     loadFromStorage<AdminResourceItem[]>(STORAGE_KEYS.RESOURCES, INITIAL_RESOURCES)
   );
+
+  useEffect(() => {
+    const sync = () => {
+      setAdminResources(loadFromStorage<AdminResourceItem[]>(STORAGE_KEYS.RESOURCES, INITIAL_RESOURCES));
+    };
+    window.addEventListener('storage', sync);
+    window.addEventListener('nkomazi_storage_update', sync);
+    window.addEventListener('focus', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('nkomazi_storage_update', sync);
+      window.removeEventListener('focus', sync);
+    };
+  }, []);
 
   const displayResources: ResourceItem[] = useMemo(() => {
     if (!adminResources || adminResources.length === 0) return RESOURCES;

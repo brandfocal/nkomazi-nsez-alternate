@@ -4,8 +4,9 @@ import { Menu, X, ChevronRight, Search, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
-import { loadFromStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
-import { TenderItem } from '../../admin/types';
+import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
+import { TenderItem, InquiryItem } from '../../admin/types';
+import { apiClient } from '../../admin/services/apiClient';
 
 // --- Constants & Styling ---
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -789,6 +790,49 @@ const OpportunityCard = ({
   };
   const ss = statusStyles[item.status];
   const catColor = getCategoryColor(item.category);
+  const recordTenderAccess = (tenderTitle: string, docUrl?: string) => {
+    // 1. Audit / Inquiry tracking in local storage
+    try {
+      const existingInquiries = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
+      const newInquiry: InquiryItem = {
+        id: `inq-tender-${Date.now()}`,
+        name: 'Prospective Tenderer',
+        email: 'procurement-download@nkomazisez.co.za',
+        phone: 'N/A',
+        company: 'Public Portal Viewer',
+        type: 'TENDER_QUERY',
+        subject: `Tender Document Access: ${tenderTitle}`,
+        message: `User downloaded official procurement documentation (${docUrl || 'tender-pack'}) from the public portal.`,
+        submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+        status: 'NEW',
+        priority: 'MEDIUM'
+      };
+      saveToStorage(STORAGE_KEYS.INQUIRIES, [newInquiry, ...existingInquiries]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
+
+      // 2. Call backend if online
+      apiClient.submitInquiry({
+        name: newInquiry.name,
+        email: newInquiry.email,
+        phone: newInquiry.phone,
+        organization: newInquiry.company,
+        type: newInquiry.type,
+        subject: newInquiry.subject,
+        message: newInquiry.message,
+        priority: newInquiry.priority
+      }).catch(() => {});
+    } catch {
+      // Local tracking silent recovery
+    }
+  };
+
+  const handleOpenDoc = () => {
+    recordTenderAccess(item.title, item.pdfUrl);
+    if (item.pdfUrl) {
+      window.open(item.pdfUrl, '_blank');
+    }
+  };
+
   return <motion.div ref={ref} initial={{
     opacity: 0,
     y: 24
@@ -801,11 +845,7 @@ const OpportunityCard = ({
     ease: 'easeOut'
   }} whileHover={{
     scale: 1.005
-  }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={() => {
-    if (item.pdfUrl) {
-      window.open(item.pdfUrl, '_blank');
-    }
-  }} style={{
+  }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={handleOpenDoc} style={{
     background: '#FAFAF8',
     border: '1px solid rgba(2, 58, 35,0.1)',
     borderRadius: '20px',
@@ -924,9 +964,7 @@ const OpportunityCard = ({
           <motion.a href="#" onClick={e => {
             e.preventDefault();
             e.stopPropagation();
-            if (item.pdfUrl) {
-              window.open(item.pdfUrl, '_blank');
-            }
+            handleOpenDoc();
           }} className="flex items-center gap-2 no-underline" style={{
           fontFamily: BODY_FONT,
           fontSize: '11px',
@@ -1189,10 +1227,12 @@ export const TendersPage = () => {
       setAdminTenders(loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS));
     };
     window.addEventListener('storage', sync);
+    window.addEventListener('nkomazi_storage_update', sync);
     window.addEventListener('focus', sync);
     sync();
     return () => {
       window.removeEventListener('storage', sync);
+      window.removeEventListener('nkomazi_storage_update', sync);
       window.removeEventListener('focus', sync);
     };
   }, []);

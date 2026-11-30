@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { AuditLog } from '../types';
 import {
   STORAGE_KEYS,
   INITIAL_AUDIT_LOGS,
   loadFromStorage,
+  saveToStorage,
 } from '../mockData';
+import { apiClient } from '../services/apiClient';
 import {
   ShieldCheck,
   Search,
@@ -39,8 +41,41 @@ export const AdminAuditLogsPage: React.FC = () => {
   const [actionCategoryFilter, setActionCategoryFilter] = useState('ALL');
 
   const refreshLogs = () => {
-    setLogs(loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, INITIAL_AUDIT_LOGS));
+    // Check live API first, fallback to local storage
+    apiClient.getAuditLogs().then((apiLogs) => {
+      if (Array.isArray(apiLogs) && apiLogs.length > 0) {
+        const mapped: AuditLog[] = apiLogs.map((l: any) => ({
+          id: l.id,
+          timestamp: l.timestamp || l.createdAt,
+          userId: l.userId || 'admin',
+          userName: l.userName || l.userEmail,
+          userRole: l.role || 'ADMIN',
+          action: l.action,
+          target: l.target || l.details || '',
+          ipAddress: l.ipAddress || '127.0.0.1'
+        }));
+        setLogs(mapped);
+        saveToStorage(STORAGE_KEYS.AUDIT_LOGS, mapped);
+      } else {
+        setLogs(loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, INITIAL_AUDIT_LOGS));
+      }
+    }).catch(() => {
+      setLogs(loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, INITIAL_AUDIT_LOGS));
+    });
   };
+
+  useEffect(() => {
+    refreshLogs();
+    const handleStorageUpdate = () => {
+      setLogs(loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, INITIAL_AUDIT_LOGS));
+    };
+    window.addEventListener('storage', handleStorageUpdate);
+    window.addEventListener('nkomazi_storage_update', handleStorageUpdate);
+    return () => {
+      window.removeEventListener('storage', handleStorageUpdate);
+      window.removeEventListener('nkomazi_storage_update', handleStorageUpdate);
+    };
+  }, []);
 
   // Export to CSV
   const handleExportCSV = () => {

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import {
   ApprovalRequest,
   OpportunityItem,
@@ -43,10 +44,27 @@ export const AdminApprovalsPage: React.FC = () => {
   const [rejectReason, setRejectReason] = useState('');
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
 
-  const handleApprove = (req: ApprovalRequest) => {
+  useEffect(() => {
+    // Sync approvals from API if backend is active
+    apiClient.getApprovals().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        setApprovals(data);
+        saveToStorage(STORAGE_KEYS.APPROVALS, data);
+      }
+    }).catch(() => {});
+  }, []);
+
+  const handleApprove = async (req: ApprovalRequest) => {
     if (!isSuperAdmin) {
       alert('Only Super Administrators have authority to approve state-level changes.');
       return;
+    }
+
+    // Try server API execution
+    try {
+      await apiClient.approveRequest(req.id);
+    } catch {
+      // Offline / sandboxed fallback continues locally
     }
 
     // 1. Process side effects based on itemType & action
@@ -104,6 +122,9 @@ export const AdminApprovalsPage: React.FC = () => {
       `Approved ${req.action} request for "${req.itemTitle}" submitted by ${req.requestedBy}`
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
+
+    // Dispatch global sync event for public & admin views
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
   };
 
   const openRejectModal = (req: ApprovalRequest) => {
@@ -112,8 +133,15 @@ export const AdminApprovalsPage: React.FC = () => {
     setIsRejectModalOpen(true);
   };
 
-  const handleConfirmReject = () => {
+  const handleConfirmReject = async () => {
     if (!activeItem) return;
+
+    // Try server API execution
+    try {
+      await apiClient.rejectRequest(activeItem.id, rejectReason);
+    } catch {
+      // Offline fallback continues
+    }
 
     const updatedApprovals = approvals.map((a) =>
       a.id === activeItem.id
@@ -139,6 +167,9 @@ export const AdminApprovalsPage: React.FC = () => {
       `Rejected request "${activeItem.itemTitle}". Note: ${rejectReason || 'No notes'}`
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
+
+    // Dispatch global sync event
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     setIsRejectModalOpen(false);
     setActiveItem(null);
