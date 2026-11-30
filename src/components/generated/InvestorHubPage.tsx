@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
-import { loadFromStorage, STORAGE_KEYS, INITIAL_RESOURCES, INITIAL_OPPORTUNITIES } from '../../admin/mockData';
-import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityItem } from '../../admin/types';
+import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_RESOURCES, INITIAL_OPPORTUNITIES } from '../../admin/mockData';
+import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityItem, InquiryItem } from '../../admin/types';
+import { apiClient } from '../../admin/services/apiClient';
 
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search } from 'lucide-react';
@@ -37,10 +38,13 @@ interface OpportunityItem {
   description: string;
 }
 interface ResourceItem {
+  id?: string;
   title: string;
   description?: string;
   href: string;
   index: string;
+  fileSize?: string;
+  format?: string;
 }
 interface SocialLinkItem {
   Icon: React.FC;
@@ -1932,16 +1936,60 @@ const ResourcesSection = () => {
     };
   }, []);
 
+  const handleDownloadResource = (resource: ResourceItem) => {
+    // 1. Audit / inquiry logging & download count update
+    try {
+      const stored = loadFromStorage<AdminResourceItem[]>(STORAGE_KEYS.RESOURCES, INITIAL_RESOURCES);
+      const updated = stored.map(r => r.title === resource.title ? { ...r, downloadsCount: (r.downloadsCount || 0) + 1 } : r);
+      saveToStorage(STORAGE_KEYS.RESOURCES, updated);
+
+      const existingInquiries = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
+      const newInquiry: InquiryItem = {
+        id: `inq-doc-${Date.now()}`,
+        name: 'Prospective Investor / Stakeholder',
+        email: 'downloads@nkomazisez.co.za',
+        company: 'Investor Portal Visitor',
+        type: 'INVESTOR_LEAD',
+        subject: `Document Downloaded: ${resource.title}`,
+        message: `Resource pack "${resource.title}" was downloaded by a site visitor from Investor Resources.`,
+        submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+        status: 'NEW',
+        priority: 'LOW'
+      };
+      saveToStorage(STORAGE_KEYS.INQUIRIES, [newInquiry, ...existingInquiries]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
+
+      apiClient.submitInquiry({
+        name: newInquiry.name,
+        email: newInquiry.email,
+        organization: newInquiry.company,
+        type: newInquiry.type,
+        subject: newInquiry.subject,
+        message: newInquiry.message,
+        priority: newInquiry.priority
+      }).catch(() => {});
+    } catch {
+      // offline fallback
+    }
+
+    // Trigger download of official documentation
+    const targetUrl = resource.href && resource.href !== '#' ? resource.href : '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf';
+    window.open(targetUrl, '_blank');
+  };
+
   const displayResources: ResourceItem[] = useMemo(() => {
     if (!adminResources || adminResources.length === 0) return RESOURCES;
     const published = adminResources.filter(r => r.status === 'PUBLISHED');
     if (published.length === 0) return RESOURCES;
 
     return published.map((r, idx) => ({
+      id: r.id,
       index: String(idx + 1).padStart(2, '0'),
       title: r.title,
       description: r.description || `${r.category} document (${r.format} • ${r.fileSize})`,
-      href: '#'
+      href: '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf',
+      fileSize: r.fileSize,
+      format: r.format
     }));
   }, [adminResources]);
 
@@ -1973,7 +2021,10 @@ const ResourcesSection = () => {
             borderTop: idx === 0 ? '1px solid rgba(2, 58, 35,0.12)' : 'none',
             borderBottom: '1px solid rgba(2, 58, 35,0.12)'
           }}>
-            <a href={resource.href} onClick={e => e.preventDefault()} className="group no-underline py-6 sm:py-8 px-4 sm:px-6 gap-4 sm:gap-8" style={{
+            <a href={resource.href} onClick={e => {
+              e.preventDefault();
+              handleDownloadResource(resource);
+            }} className="group no-underline py-6 sm:py-8 px-4 sm:px-6 gap-4 sm:gap-8 cursor-pointer" style={{
               color: 'inherit',
               display: 'flex',
               alignItems: 'flex-start',

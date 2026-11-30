@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { SiteSettings, AuditLog } from '../types';
 import {
@@ -8,6 +8,7 @@ import {
   saveToStorage,
   createAuditLog,
 } from '../mockData';
+import { apiClient } from '../services/apiClient';
 import {
   Settings,
   Phone,
@@ -79,6 +80,12 @@ export const AdminSettingsPage: React.FC = () => {
 
     setSettings(updated);
     saveToStorage(STORAGE_KEYS.SETTINGS, updated);
+
+    // Call API if server is running
+    apiClient.updateSettings(updated).catch(() => {});
+
+    // Broadcast update across windows & tabs
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     // Audit log
     const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);

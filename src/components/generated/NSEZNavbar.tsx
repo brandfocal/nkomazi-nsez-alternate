@@ -102,9 +102,23 @@ export function NSEZNavbar() {
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Dynamic Site Settings from Admin Store
-  const [siteSettings] = useState<SiteSettings>(() =>
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() =>
     loadFromStorage<SiteSettings>(STORAGE_KEYS.SETTINGS, INITIAL_SETTINGS)
   );
+
+  useEffect(() => {
+    const syncSettings = () => {
+      setSiteSettings(loadFromStorage<SiteSettings>(STORAGE_KEYS.SETTINGS, INITIAL_SETTINGS));
+    };
+    window.addEventListener('storage', syncSettings);
+    window.addEventListener('nkomazi_storage_update', syncSettings);
+    window.addEventListener('focus', syncSettings);
+    return () => {
+      window.removeEventListener('storage', syncSettings);
+      window.removeEventListener('nkomazi_storage_update', syncSettings);
+      window.removeEventListener('focus', syncSettings);
+    };
+  }, []);
 
   const dynamicSocialLinks = [
     {
