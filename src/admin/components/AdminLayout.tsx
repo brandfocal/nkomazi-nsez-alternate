@@ -364,13 +364,13 @@ export const AdminLayout: React.FC = () => {
             {/* Super Admin / Standard Admin banner */}
             <div
               className={`text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 ${isSuperAdmin
- ? 'bg-amber-50 text-amber-800 '
- : 'bg-emerald-50 text-emerald-800 '
+                ? 'bg-[#E77227]/10 text-[#E77227]'
+                : 'bg-emerald-50 text-emerald-800'
                 }`}
             >
               {isSuperAdmin ? (
                 <>
-                  <ShieldCheck size={14} className="text-[#F2AE37]" />
+                  <ShieldCheck size={14} className="text-[#E77227]" />
                   <span>Super Admin Authority (Full Sign-off)</span>
                 </>
               ) : (
