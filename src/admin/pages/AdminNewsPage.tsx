@@ -22,6 +22,8 @@ import {
   FileCheck2,
   Eye,
   CheckCircle2,
+  Upload,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 export const AdminNewsPage: React.FC = () => {
@@ -46,6 +48,8 @@ export const AdminNewsPage: React.FC = () => {
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [image, setImage] = useState('https://images.unsplash.com/photo-1465447142348-e9952c393450?w=800&q=80');
   const [link, setLink] = useState('');
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   // Deletion modal
   const [deleteModalItem, setDeleteModalItem] = useState<NewsArticleItem | null>(null);
@@ -86,6 +90,36 @@ export const AdminNewsPage: React.FC = () => {
       }
     }).catch(() => {});
   }, []);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadError(null);
+    setIsUploadingImage(true);
+
+    try {
+      const result = await apiClient.uploadFile(file);
+      if (result?.url) {
+        setImage(result.url);
+      }
+    } catch {
+      // Offline / Frontend Sandbox fallback: embed as Data URL
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setImage(reader.result);
+        }
+      };
+      reader.onerror = () => {
+        setUploadError('Could not read the selected image file.');
+      };
+      reader.readAsDataURL(file);
+    } finally {
+      setIsUploadingImage(false);
+      e.target.value = '';
+    }
+  };
 
   const openCreateModal = () => {
     setEditingItem(null);
@@ -454,32 +488,63 @@ export const AdminNewsPage: React.FC = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-                    Cover Image URL
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700">
+                    Cover Image (URL or Upload)
                   </label>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#023A23]/10 hover:bg-[#023A23]/15 text-[#023A23] text-xs font-semibold cursor-pointer transition-colors">
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>{isUploadingImage ? 'Uploading...' : 'Upload Image'}</span>
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp"
+                      onChange={handleImageUpload}
+                      disabled={isUploadingImage}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-16 h-12 rounded-lg border border-gray-200 bg-gray-50 overflow-hidden flex items-center justify-center flex-shrink-0">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt="Cover preview"
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <ImageIcon className="w-5 h-5 text-gray-400" />
+                    )}
+                  </div>
                   <input
-                    type="url"
-                    placeholder="https://images.unsplash.com/..."
+                    type="text"
+                    placeholder="https://images.unsplash.com/... or upload a file"
                     value={image}
                     onChange={(e) => setImage(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
                   />
                 </div>
+                {uploadError && (
+                  <p className="text-xs text-red-600">{uploadError}</p>
+                )}
+              </div>
 
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
-                    External Link / Full Story URL
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={link}
-                    onChange={(e) => setLink(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  External Link / Full Story URL
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://..."
+                  value={link}
+                  onChange={(e) => setLink(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                />
               </div>
 
               <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
