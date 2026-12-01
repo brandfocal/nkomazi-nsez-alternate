@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { apiClient } from '../services/apiClient';
 import {
   Briefcase,
   Plus,
@@ -58,12 +59,34 @@ export const AdminOpportunitiesPage: React.FC = () => {
   const syncOpportunities = (updated: OpportunityItem[]) => {
     setOpportunities(updated);
     saveToStorage('opportunities', updated);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
   };
 
   const syncApprovals = (updated: ApprovalRequest[]) => {
     setApprovals(updated);
     saveToStorage('approvals', updated);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
   };
+
+  useEffect(() => {
+    apiClient.getListings().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: OpportunityItem[] = data.map((d: any) => ({
+          id: d.id,
+          title: d.title,
+          sector: d.sector || 'Agro-processing',
+          investmentValue: d.value || d.investmentValue || 'TBD',
+          hectares: d.hectares || 'Serviced Parcel',
+          status: d.status === 'PUBLISHED' ? 'ACTIVE' : (d.status || 'ACTIVE'),
+          location: d.location || 'Komatipoort Precinct',
+          description: d.description || '',
+          dateAdded: d.createdAt ? String(d.createdAt).split('T')[0] : new Date().toISOString().split('T')[0]
+        }));
+        setOpportunities(mapped);
+        saveToStorage('opportunities', mapped);
+      }
+    }).catch(() => {});
+  }, []);
 
   const addAuditLog = (action: string, target: string) => {
     const logs = loadFromStorage<AuditLog[]>('audit_logs', INITIAL_AUDIT_LOGS);
@@ -111,6 +134,13 @@ export const AdminOpportunitiesPage: React.FC = () => {
           : o
       );
       syncOpportunities(updated);
+      apiClient.updateListing(editingItem.id, {
+        title: formTitle,
+        sector: formSector,
+        value: formValue,
+        location: formLocation,
+        description: formDescription
+      }).catch(() => {});
       addAuditLog('EDITED_OPPORTUNITY', `Opportunity ${formTitle}`);
       showNotification(`"${formTitle}" successfully updated.`);
       setEditingItem(null);
@@ -149,6 +179,14 @@ export const AdminOpportunitiesPage: React.FC = () => {
       }
 
       syncOpportunities([newItem, ...opportunities]);
+      apiClient.createListing({
+        title: newItem.title,
+        sector: newItem.sector,
+        value: newItem.investmentValue,
+        location: newItem.location,
+        description: newItem.description,
+        status: newItem.status === 'ACTIVE' ? 'PUBLISHED' : 'PENDING_APPROVAL'
+      }).catch(() => {});
       addAuditLog(isSuperAdmin ? 'CREATED_OPPORTUNITY' : 'SUBMITTED_OPPORTUNITY', `Opportunity ${formTitle}`);
       setIsCreateOpen(false);
     }
@@ -175,6 +213,7 @@ export const AdminOpportunitiesPage: React.FC = () => {
       // Super Admin: Direct permanent deletion
       const updated = opportunities.filter(o => o.id !== deletionTarget.id);
       syncOpportunities(updated);
+      apiClient.deleteListing(deletionTarget.id, deletionReason).catch(() => {});
       addAuditLog('DELETED_OPPORTUNITY_PERMANENT', `Removed ${deletionTarget.title}`);
       showNotification(`Opportunity "${deletionTarget.title}" permanently removed from live website.`);
     } else {
@@ -183,6 +222,7 @@ export const AdminOpportunitiesPage: React.FC = () => {
         o.id === deletionTarget.id ? { ...o, status: 'PENDING_APPROVAL' as const, pendingAction: 'DELETE' as const } : o
       );
       syncOpportunities(updatedOpps);
+      apiClient.deleteListing(deletionTarget.id, deletionReason).catch(() => {});
 
       const newApproval: ApprovalRequest = {
         id: `appr-${Date.now()}`,

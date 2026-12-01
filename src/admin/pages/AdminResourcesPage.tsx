@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import {
   ResourceItem,
   ApprovalRequest,
@@ -53,6 +54,7 @@ export const AdminResourcesPage: React.FC = () => {
   const updateResources = (newResources: ResourceItem[], auditAction: string, detail: string) => {
     setResources(newResources);
     saveToStorage(STORAGE_KEYS.RESOURCES, newResources);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
     const newLog = createAuditLog(
@@ -64,6 +66,26 @@ export const AdminResourcesPage: React.FC = () => {
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
   };
+
+  useEffect(() => {
+    apiClient.getResources().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: ResourceItem[] = data.map((r: any) => ({
+          id: r.id,
+          title: r.title,
+          description: r.description || '',
+          category: r.category || 'Investment Guides',
+          format: r.format || 'PDF',
+          fileSize: r.fileSize || '2.4 MB',
+          downloadsCount: r.downloadsCount || 0,
+          status: r.status || 'PUBLISHED',
+          updatedAt: r.updatedAt ? String(r.updatedAt).split('T')[0] : new Date().toISOString().split('T')[0]
+        }));
+        setResources(mapped);
+        saveToStorage(STORAGE_KEYS.RESOURCES, mapped);
+      }
+    }).catch(() => {});
+  }, []);
 
   const openCreateModal = () => {
     setEditingItem(null);
@@ -116,6 +138,14 @@ export const AdminResourcesPage: React.FC = () => {
         updatedAt: new Date().toISOString().split('T')[0],
       };
       updateResources([newItem, ...resources], 'CREATE', `Published new publication/document "${title}"`);
+      apiClient.createResource({
+        title: newItem.title,
+        description: newItem.description,
+        category: newItem.category,
+        format: newItem.format,
+        fileSize: newItem.fileSize,
+        status: newItem.status
+      }).catch(() => {});
     }
 
     setIsModalOpen(false);
@@ -132,6 +162,7 @@ export const AdminResourcesPage: React.FC = () => {
     if (isSuperAdmin) {
       const filtered = resources.filter((r) => r.id !== deleteModalItem.id);
       updateResources(filtered, 'DELETE', `Super Admin permanently deleted resource "${deleteModalItem.title}"`);
+      apiClient.deleteResource(deleteModalItem.id).catch(() => {});
       setDeleteModalItem(null);
     } else {
       // Standard admin must queue approval
@@ -150,6 +181,8 @@ export const AdminResourcesPage: React.FC = () => {
       };
 
       saveToStorage(STORAGE_KEYS.APPROVALS, [newApproval, ...approvals]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
+      apiClient.deleteResource(deleteModalItem.id).catch(() => {});
 
       const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
       const newLog = createAuditLog(

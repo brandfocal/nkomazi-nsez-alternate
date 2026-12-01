@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import { NewsArticleItem, ApprovalRequest, AuditLog } from '../types';
 import {
   STORAGE_KEYS,
@@ -53,6 +54,7 @@ export const AdminNewsPage: React.FC = () => {
   const updateArticles = (newArticles: NewsArticleItem[], auditAction: string, detail: string) => {
     setArticles(newArticles);
     saveToStorage(STORAGE_KEYS.NEWS, newArticles);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
     const newLog = createAuditLog(
@@ -64,6 +66,26 @@ export const AdminNewsPage: React.FC = () => {
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
   };
+
+  useEffect(() => {
+    apiClient.getNews().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: NewsArticleItem[] = data.map((a: any) => ({
+          id: a.id,
+          title: a.title,
+          category: a.category || 'Featured Article',
+          excerpt: a.excerpt || '',
+          authorOrSource: a.authorOrSource || 'Corporate Communications',
+          date: a.date || (a.createdAt ? String(a.createdAt).split('T')[0] : new Date().toISOString().split('T')[0]),
+          image: a.image || 'https://images.unsplash.com/photo-1465447142348-e9952c393450?w=800&q=80',
+          link: a.link || undefined,
+          published: a.published !== false
+        }));
+        setArticles(mapped);
+        saveToStorage(STORAGE_KEYS.NEWS, mapped);
+      }
+    }).catch(() => {});
+  }, []);
 
   const openCreateModal = () => {
     setEditingItem(null);
@@ -108,6 +130,15 @@ export const AdminNewsPage: React.FC = () => {
           : a
       );
       updateArticles(updated, 'UPDATE', `Updated article "${title}"`);
+      apiClient.updateNews(editingItem.id, {
+        title,
+        category,
+        excerpt,
+        authorOrSource,
+        date,
+        image,
+        link: link || null
+      }).catch(() => {});
     } else {
       const newItem: NewsArticleItem = {
         id: `news-${Date.now()}`,
@@ -121,6 +152,16 @@ export const AdminNewsPage: React.FC = () => {
         published: true,
       };
       updateArticles([newItem, ...articles], 'CREATE', `Published news article "${title}"`);
+      apiClient.createNews({
+        title: newItem.title,
+        category: newItem.category,
+        excerpt: newItem.excerpt,
+        authorOrSource: newItem.authorOrSource,
+        date: newItem.date,
+        image: newItem.image,
+        link: newItem.link || null,
+        published: true
+      }).catch(() => {});
     }
 
     setIsModalOpen(false);
@@ -137,6 +178,7 @@ export const AdminNewsPage: React.FC = () => {
     if (isSuperAdmin) {
       const filtered = articles.filter((a) => a.id !== deleteModalItem.id);
       updateArticles(filtered, 'DELETE', `Super Admin permanently deleted article "${deleteModalItem.title}"`);
+      apiClient.deleteNews(deleteModalItem.id).catch(() => {});
       setDeleteModalItem(null);
     } else {
       const approvals = loadFromStorage<ApprovalRequest[]>(STORAGE_KEYS.APPROVALS, []);
@@ -154,6 +196,7 @@ export const AdminNewsPage: React.FC = () => {
       };
 
       saveToStorage(STORAGE_KEYS.APPROVALS, [newApproval, ...approvals]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
 
       const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
       const newLog = createAuditLog(

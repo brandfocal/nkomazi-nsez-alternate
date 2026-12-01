@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { apiClient } from '../services/apiClient';
 import {
   FileText,
   Plus,
@@ -58,12 +59,33 @@ export const AdminTendersPage: React.FC = () => {
   const syncTenders = (updated: TenderItem[]) => {
     setTenders(updated);
     saveToStorage('tenders', updated);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
   };
 
   const syncApprovals = (updated: ApprovalRequest[]) => {
     setApprovals(updated);
     saveToStorage('approvals', updated);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
   };
+
+  useEffect(() => {
+    apiClient.getTenders().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: TenderItem[] = data.map((t: any) => ({
+          id: t.id,
+          refNo: t.refNo,
+          title: t.title,
+          category: t.category || 'Infrastructure & Civils',
+          closingDate: t.closingDate,
+          status: t.status || 'OPEN',
+          documentCount: t.documentCount || 1,
+          dateAdded: t.createdAt ? String(t.createdAt).split('T')[0] : new Date().toISOString().split('T')[0]
+        }));
+        setTenders(mapped);
+        saveToStorage('tenders', mapped);
+      }
+    }).catch(() => {});
+  }, []);
 
   const addAuditLog = (action: string, target: string) => {
     const logs = loadFromStorage<AuditLog[]>('audit_logs', INITIAL_AUDIT_LOGS);
@@ -106,6 +128,13 @@ export const AdminTendersPage: React.FC = () => {
           : t
       );
       syncTenders(updated);
+      apiClient.updateTender(editingItem.id, {
+        refNo: formRefNo,
+        title: formTitle,
+        category: formCategory,
+        closingDate: formClosingDate,
+        status: formStatus
+      }).catch(() => {});
       addAuditLog('EDITED_TENDER', `Tender ${formRefNo}`);
       showNotification(`Tender "${formRefNo}" updated successfully.`);
       setEditingItem(null);
@@ -124,6 +153,13 @@ export const AdminTendersPage: React.FC = () => {
       showNotification(`Tender "${newItem.refNo}" published to live website.`);
 
       syncTenders([newItem, ...tenders]);
+      apiClient.createTender({
+        refNo: newItem.refNo,
+        title: newItem.title,
+        category: newItem.category,
+        closingDate: newItem.closingDate,
+        status: newItem.status
+      }).catch(() => {});
       addAuditLog('PUBLISHED_TENDER', `Tender ${newItem.refNo}`);
       setIsCreateOpen(false);
     }
@@ -139,6 +175,7 @@ export const AdminTendersPage: React.FC = () => {
     if (isSuperAdmin) {
       const updated = tenders.filter(t => t.id !== deletionTarget.id);
       syncTenders(updated);
+      apiClient.deleteTender(deletionTarget.id, deletionReason).catch(() => {});
       addAuditLog('DELETED_TENDER_PERMANENT', `Deleted ${deletionTarget.refNo}`);
       showNotification(`Tender "${deletionTarget.refNo}" permanently deleted.`);
     } else {
@@ -146,6 +183,7 @@ export const AdminTendersPage: React.FC = () => {
         t.id === deletionTarget.id ? { ...t, status: 'PENDING_APPROVAL' as const, pendingAction: 'DELETE' as const } : t
       );
       syncTenders(updatedTenders);
+      apiClient.deleteTender(deletionTarget.id, deletionReason).catch(() => {});
 
       const newApproval: ApprovalRequest = {
         id: `appr-${Date.now()}`,

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import { InquiryItem, AuditLog } from '../types';
 import {
   STORAGE_KEYS,
@@ -43,10 +44,37 @@ export const AdminInquiriesPage: React.FC = () => {
   );
 
   useEffect(() => {
+    const syncFromApi = () => {
+      apiClient.getInquiries().then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped: InquiryItem[] = data.map((i: any) => ({
+            id: i.id,
+            type: i.type || 'GENERAL_CONTACT',
+            name: i.name,
+            email: i.email,
+            phone: i.phone || undefined,
+            company: i.organization || i.company || undefined,
+            sector: i.sector || undefined,
+            subject: i.subject,
+            message: i.message,
+            submittedAt: i.submittedAt || (i.createdAt ? String(i.createdAt).replace('T', ' ').substring(0, 16) : ''),
+            status: i.status === 'IN_PROGRESS' ? 'IN_REVIEW' : i.status === 'RESOLVED' ? 'RESPONDED' : (i.status || 'NEW'),
+            priority: i.priority || 'MEDIUM',
+            assignedTo: i.assignedTo || undefined,
+            internalNotes: i.internalNotes || undefined
+          }));
+          setInquiries(mapped);
+          saveToStorage(STORAGE_KEYS.INQUIRIES, mapped);
+        }
+      }).catch(() => {});
+    };
+
     const handleSync = () => {
       const fresh = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, INITIAL_INQUIRIES);
       setInquiries(fresh);
     };
+
+    syncFromApi();
     window.addEventListener('storage', handleSync);
     window.addEventListener('nkomazi_storage_update', handleSync);
     window.addEventListener('focus', handleSync);
@@ -120,6 +148,8 @@ export const AdminInquiriesPage: React.FC = () => {
       'UPDATE_INQUIRY',
       `Updated inquiry from ${selectedInquiry.name} (Status: ${editStatus}, Assigned: ${editAssignedTo || 'Unassigned'})`
     );
+    const apiStatus = editStatus === 'IN_REVIEW' ? 'IN_PROGRESS' : editStatus === 'RESPONDED' ? 'RESOLVED' : editStatus;
+    apiClient.updateInquiryStatus(selectedInquiry.id, apiStatus).catch(() => {});
     setSelectedInquiry(null);
   };
 
@@ -133,6 +163,8 @@ export const AdminInquiriesPage: React.FC = () => {
       'QUICK_STATUS_INQUIRY',
       `Changed status of inquiry from ${item?.name || 'User'} to ${newStatus}`
     );
+    const apiStatus = newStatus === 'IN_REVIEW' ? 'IN_PROGRESS' : newStatus === 'RESPONDED' ? 'RESOLVED' : newStatus;
+    apiClient.updateInquiryStatus(id, apiStatus).catch(() => {});
   };
 
   const handleDeleteInquiry = (id: string, name: string) => {

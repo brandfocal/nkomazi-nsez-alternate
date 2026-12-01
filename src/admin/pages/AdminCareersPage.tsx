@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import { CareerItem, ApprovalRequest, AuditLog } from '../types';
 import {
   STORAGE_KEYS,
@@ -62,6 +63,7 @@ export const AdminCareersPage: React.FC = () => {
   const updateCareers = (newCareers: CareerItem[], auditAction: string, detail: string) => {
     setCareers(newCareers);
     saveToStorage(STORAGE_KEYS.CAREERS, newCareers);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
     const newLog = createAuditLog(
@@ -73,6 +75,27 @@ export const AdminCareersPage: React.FC = () => {
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
   };
+
+  useEffect(() => {
+    apiClient.getCareers().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: CareerItem[] = data.map((c: any) => ({
+          id: c.id,
+          title: c.title,
+          category: c.category || 'Vacancy',
+          department: c.department || 'Corporate Services',
+          location: c.location || 'Mbombela & Komatipoort',
+          closingDate: c.closingDate || '15 Dec 2026',
+          type: c.type || 'Permanent',
+          status: c.status || 'OPEN',
+          description: c.description || '',
+          pdfUrl: c.pdfUrl || undefined
+        }));
+        setCareers(mapped);
+        saveToStorage(STORAGE_KEYS.CAREERS, mapped);
+      }
+    }).catch(() => {});
+  }, []);
 
   const openCreateModal = () => {
     setEditingItem(null);
@@ -123,6 +146,17 @@ export const AdminCareersPage: React.FC = () => {
           : c
       );
       updateCareers(updated, 'UPDATE_CAREER', `Updated career listing: ${title}`);
+      apiClient.updateCareer(editingItem.id, {
+        title,
+        category,
+        department,
+        location,
+        closingDate,
+        type,
+        status,
+        description,
+        pdfUrl: pdfUrl.trim() || null
+      }).catch(() => {});
     } else {
       const newItem: CareerItem = {
         id: `career-${Date.now()}`,
@@ -137,6 +171,17 @@ export const AdminCareersPage: React.FC = () => {
         pdfUrl: pdfUrl.trim() || undefined,
       };
       updateCareers([newItem, ...careers], 'CREATE_CAREER', `Created new career listing: ${title}`);
+      apiClient.createCareer({
+        title: newItem.title,
+        category: newItem.category,
+        department: newItem.department,
+        location: newItem.location,
+        closingDate: newItem.closingDate,
+        type: newItem.type,
+        status: newItem.status,
+        description: newItem.description,
+        pdfUrl: newItem.pdfUrl || null
+      }).catch(() => {});
     }
 
     setIsModalOpen(false);
@@ -152,6 +197,7 @@ export const AdminCareersPage: React.FC = () => {
       'TOGGLE_CAREER_STATUS',
       `Changed status of "${item.title}" to ${nextStatus}`
     );
+    apiClient.updateCareer(item.id, { status: nextStatus }).catch(() => {});
   };
 
   const promptDelete = (item: CareerItem) => {
@@ -169,6 +215,7 @@ export const AdminCareersPage: React.FC = () => {
         'DELETE_CAREER',
         `Direct Super Admin removal of career listing: ${deleteModalItem.title}`
       );
+      apiClient.deleteCareer(deleteModalItem.id).catch(() => {});
     } else {
       // Standard Admin creates approval request
       const approvals = loadFromStorage<ApprovalRequest[]>(STORAGE_KEYS.APPROVALS, []);
@@ -185,6 +232,7 @@ export const AdminCareersPage: React.FC = () => {
         status: 'PENDING',
       };
       saveToStorage(STORAGE_KEYS.APPROVALS, [newApproval, ...approvals]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
 
       const updated = careers.map((c) =>
         c.id === deleteModalItem.id ? { ...c, pendingAction: 'DELETE' as const } : c

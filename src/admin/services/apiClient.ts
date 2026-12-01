@@ -229,5 +229,120 @@ export const apiClient = {
     });
     if (!res.ok) throw new Error('Failed to update inquiry status');
     return res.json();
+  },
+
+  // Resources
+  async getResources() {
+    const res = await fetch(`${API_BASE}/resources`);
+    if (!res.ok) throw new Error('Failed to fetch resources');
+    return res.json();
+  },
+
+  async createResource(data: any) {
+    const res = await fetch(`${API_BASE}/resources`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to create resource');
+    return res.json();
+  },
+
+  async deleteResource(id: string) {
+    const res = await fetch(`${API_BASE}/resources/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to delete resource');
+    return res.json();
+  },
+
+  // News & Media
+  async getNews() {
+    const res = await fetch(`${API_BASE}/news`);
+    if (!res.ok) throw new Error('Failed to fetch news');
+    return res.json();
+  },
+
+  async createNews(data: any) {
+    const res = await fetch(`${API_BASE}/news`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to publish news');
+    return res.json();
+  },
+
+  async updateNews(id: string, data: any) {
+    const res = await fetch(`${API_BASE}/news/${id}`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to update news');
+    return res.json();
+  },
+
+  async deleteNews(id: string) {
+    const res = await fetch(`${API_BASE}/news/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to delete news');
+    return res.json();
+  },
+
+  // Careers
+  async getCareers() {
+    const res = await fetch(`${API_BASE}/careers`);
+    if (!res.ok) throw new Error('Failed to fetch careers');
+    return res.json();
+  },
+
+  async createCareer(data: any) {
+    const res = await fetch(`${API_BASE}/careers`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to create career opening');
+    return res.json();
+  },
+
+  async updateCareer(id: string, data: any) {
+    const res = await fetch(`${API_BASE}/careers/${id}`, {
+      method: 'PUT',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to update career opening');
+    return res.json();
+  },
+
+  async deleteCareer(id: string) {
+    const res = await fetch(`${API_BASE}/careers/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to delete career opening');
+    return res.json();
+  },
+
+  // Users (Super Admin)
+  async getUsers() {
+    const res = await fetch(`${API_BASE}/users`, { headers: getHeaders() });
+    if (!res.ok) throw new Error('Failed to fetch users');
+    return res.json();
+  },
+
+  async createUser(data: any) {
+    const res = await fetch(`${API_BASE}/users`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to provision user');
+    return res.json();
   }
 };

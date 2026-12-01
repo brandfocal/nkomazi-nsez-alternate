@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
+import { apiClient } from '../services/apiClient';
 import { AdminUser, AdminRole, AuditLog } from '../types';
 import {
   STORAGE_KEYS,
@@ -39,6 +40,7 @@ export const AdminUsersPage: React.FC = () => {
   const updateUsers = (newUsers: AdminUser[], actionDetail: string) => {
     setUsers(newUsers);
     saveToStorage(STORAGE_KEYS.USERS, newUsers);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     const logs = loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT_LOGS, []);
     const newLog = createAuditLog(
@@ -50,6 +52,25 @@ export const AdminUsersPage: React.FC = () => {
     );
     saveToStorage(STORAGE_KEYS.AUDIT_LOGS, [newLog, ...logs]);
   };
+
+  useEffect(() => {
+    if (!isSuperAdmin) return;
+    apiClient.getUsers().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: AdminUser[] = data.map((u: any) => ({
+          id: u.id,
+          name: u.name,
+          email: u.email,
+          role: u.role,
+          department: u.department || 'Operations',
+          status: u.status === 'SUSPENDED' ? 'INACTIVE' : 'ACTIVE',
+          lastLogin: u.lastLogin || 'Active'
+        }));
+        setUsers(mapped);
+        saveToStorage(STORAGE_KEYS.USERS, mapped);
+      }
+    }).catch(() => {});
+  }, [isSuperAdmin]);
 
   const handleToggleStatus = (targetUser: AdminUser) => {
     if (!isSuperAdmin) {
@@ -109,6 +130,13 @@ export const AdminUsersPage: React.FC = () => {
     };
 
     updateUsers([newUser, ...users], `Invited new administrator ${newName} (${newRole})`);
+    apiClient.createUser({
+      name: newName,
+      email: newEmail,
+      department: newDepartment,
+      role: newRole,
+      password: 'TempPassword@2026!'
+    }).catch(() => {});
     setIsInviteModalOpen(false);
     setNewName('');
     setNewEmail('');
