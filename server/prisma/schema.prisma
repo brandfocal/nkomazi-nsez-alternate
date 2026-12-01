@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
@@ -67,7 +67,7 @@ model InvestmentListing {
   title       String
   sector      String
   value       String
-  description String        @db.Text
+  description String
   location    String
   roi         String
   impact      String
@@ -112,8 +112,8 @@ model NewsArticle {
   category  String
   date      String
   readTime  String
-  excerpt   String   @db.Text
-  content   String   @db.Text
+  excerpt   String
+  content   String
   imageUrl  String?
   status    String   @default("PUBLISHED")
   createdAt DateTime @default(now())
@@ -127,7 +127,7 @@ model CareerOpening {
   department   String
   location     String
   closingDate  String
-  requirements String   @db.Text
+  requirements String
   status       String   @default("OPEN")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -140,7 +140,7 @@ model Inquiry {
   email     String
   phone     String
   company   String?
-  message   String        @db.Text
+  message   String
   status    InquiryStatus @default(NEW)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
@@ -154,7 +154,7 @@ model ApprovalRequest {
   action      ApprovalAction
   requestedBy String
   requestedAt String
-  reason      String?        @db.Text
+  reason      String?
   status      ApprovalStatus @default(PENDING)
   reviewedBy  String?
   reviewedAt  String?
@@ -171,7 +171,7 @@ model AuditLog {
   role      String
   timestamp String
   ipAddress String
-  details   String?  @db.Text
+  details   String?
   createdAt DateTime @default(now())
 }
 
