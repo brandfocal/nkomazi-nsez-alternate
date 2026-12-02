@@ -114,10 +114,10 @@ export const CookieConsentBanner: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReject}
-                className="text-white/40 hover:text-white transition-colors p-1 -mr-1 -mt-1 rounded-lg"
-                aria-label="Close"
+                className="text-white/80 hover:text-white transition-colors min-w-[32px] min-h-[32px] flex items-center justify-center -mr-1 -mt-1 rounded-lg cursor-pointer"
+                aria-label="Close cookie consent banner"
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 

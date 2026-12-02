@@ -156,8 +156,18 @@ export function NSEZNavbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setAboutDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const location = useLocation();
@@ -243,9 +253,9 @@ export function NSEZNavbar() {
                 justifyContent: 'center',
                 color: '#023A23',
                 transition: 'color 0.2s',
-                width: '16px',
-                height: '16px',
-                opacity: 0.75
+                minWidth: '24px',
+                minHeight: '24px',
+                opacity: 0.85
               }}
               onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.opacity = '1'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.opacity = '0.75'; }}
@@ -258,6 +268,7 @@ export function NSEZNavbar() {
 
       {/* Sticky Navigation */}
       <nav
+        aria-label="Main navigation"
         className="fixed left-0 right-0 z-[9999] px-4 sm:px-6"
         style={{
           top: '36px',
@@ -313,9 +324,13 @@ export function NSEZNavbar() {
                       className="relative"
                       onMouseEnter={handleDropdownEnter}
                       onMouseLeave={handleDropdownLeave}
+                      onFocus={handleDropdownEnter}
                     >
                       <a
                         href={link.href}
+                        aria-haspopup="true"
+                        aria-expanded={aboutDropdownOpen}
+                        aria-current={active ? 'page' : undefined}
                         className="flex items-center gap-1 text-white text-[13px] xl:text-[14px] font-medium rounded-lg px-2 xl:px-2.5 py-2 hover:bg-white/10 transition-all duration-300 no-underline tracking-[0.01em] whitespace-nowrap"
                         style={{
                           fontFamily: BODY_FONT,
@@ -408,6 +423,7 @@ export function NSEZNavbar() {
                   <a
                     key={link.label}
                     href={link.href}
+                    aria-current={active ? 'page' : undefined}
                     className="text-white text-[13px] xl:text-[14px] font-medium rounded-lg px-2 xl:px-2.5 py-2 hover:bg-white/10 transition-all duration-300 no-underline tracking-[0.01em] whitespace-nowrap"
                     style={{
                       fontFamily: BODY_FONT,
@@ -429,11 +445,14 @@ export function NSEZNavbar() {
                 <GreenButton label="Get In Touch" href="/contact" />
               </div>
               <button
+                type="button"
                 className="lg:hidden flex items-center justify-center w-11 h-11 rounded-full bg-[#28B674] text-white flex-shrink-0 border-none cursor-pointer"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle menu"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-drawer"
               >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                {mobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
               </button>
             </div>
           </div>
@@ -443,6 +462,7 @@ export function NSEZNavbar() {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
+              id="mobile-navigation-drawer"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}

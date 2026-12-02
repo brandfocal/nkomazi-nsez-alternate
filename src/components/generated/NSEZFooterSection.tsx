@@ -127,7 +127,7 @@ export function NSEZFooterSection() {
                 fontFamily: BODY_FONT,
                 fontSize: '14px',
                 lineHeight: 1.7,
-                color: 'rgba(255,255,255,0.65)',
+                color: 'rgba(255,255,255,0.85)',
                 margin: 0,
                 maxWidth: '320px'
               }}
@@ -201,7 +201,7 @@ export function NSEZFooterSection() {
                     style={{
                       fontFamily: BODY_FONT,
                       fontSize: '13px',
-                      color: 'rgba(255,255,255,0.65)',
+                      color: 'rgba(255,255,255,0.85)',
                       textDecoration: 'none',
                       transition: 'color 0.2s'
                     }}
@@ -239,7 +239,7 @@ export function NSEZFooterSection() {
                     style={{
                       fontFamily: BODY_FONT,
                       fontSize: '13px',
-                      color: 'rgba(255,255,255,0.65)',
+                      color: 'rgba(255,255,255,0.85)',
                       textDecoration: 'none',
                       transition: 'color 0.2s'
                     }}
@@ -269,7 +269,7 @@ export function NSEZFooterSection() {
             </span>
             <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Telephone
                 </span>
                 <a
@@ -282,7 +282,7 @@ export function NSEZFooterSection() {
                 </a>
               </div>
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Investment Enquiries
                 </span>
                 <a
@@ -295,7 +295,7 @@ export function NSEZFooterSection() {
                 </a>
               </div>
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   General Enquiries
                 </span>
                 <a
@@ -308,7 +308,7 @@ export function NSEZFooterSection() {
                 </a>
               </div>
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Procurement Enquiries
                 </span>
                 <a
@@ -321,7 +321,7 @@ export function NSEZFooterSection() {
                 </a>
               </div>
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Physical Address
                 </span>
                 <span style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
@@ -329,7 +329,7 @@ export function NSEZFooterSection() {
                 </span>
               </div>
               <div className="flex flex-col gap-1">
-                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                <span style={{ fontFamily: BODY_FONT, fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Office Hours
                 </span>
                 <span style={{ fontFamily: BODY_FONT, fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>
@@ -344,31 +344,31 @@ export function NSEZFooterSection() {
       {/* BOTTOM BAR */}
       <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
         <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.4)', margin: 0 }}>
+          <p style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.8)', margin: 0 }}>
             <span>© 2026 Nkomazi Special Economic Zone. All rights reserved.</span>
           </p>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
             <a
               href="/privacy-policy"
-              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
+              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', transition: 'color 0.2s' }}
               onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.4)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.8)'; }}
             >
               Privacy Policy
             </a>
             <a
               href="/cookie-policy"
-              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
+              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', transition: 'color 0.2s' }}
               onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.4)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.8)'; }}
             >
               Cookie Policy
             </a>
             <a
               href="mailto:whistleblower@nkomazisez.gov.za"
-              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
+              style={{ fontFamily: BODY_FONT, fontSize: '12px', color: 'rgba(255,255,255,0.8)', textDecoration: 'none', transition: 'color 0.2s' }}
               onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.4)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.8)'; }}
             >
               Whistleblower
             </a>

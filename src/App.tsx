@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useMemo, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { Container, Theme } from './settings/types';
 import { AirCargoPage } from './components/generated/AirCargoPage';
 import { Home2Page } from './components/generated/Home2Page';
@@ -71,11 +72,16 @@ function App() {
   }, []);
 
   return (
-    <BrowserRouter>
-      <AdminAuthProvider>
-        <SEOHead />
-        <ScrollToTopOnNavigation />
-        <Routes>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <AdminAuthProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <SEOHead />
+          <ScrollToTopOnNavigation />
+          <div id="main-content" tabIndex={-1} className="outline-none w-full">
+            <Routes>
           {/* Public Website Routes */}
           <Route path="/" element={<Homev2Page />} />
           <Route path="/air-cargo" element={<AirCargoPage />} />
@@ -123,10 +129,12 @@ function App() {
             <Route path="audit-logs" element={<AdminAuditLogsPage />} />
             <Route path="users" element={<AdminUsersPage />} />
           </Route>
-        </Routes>
-        <CookieConsentBanner />
-      </AdminAuthProvider>
-    </BrowserRouter>
+          </Routes>
+          </div>
+          <CookieConsentBanner />
+        </AdminAuthProvider>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

@@ -199,3 +199,67 @@ img.broken-image-fallback {
     opacity: 1;
   }
 }
+
+/* ─── WCAG 2.2 AA Accessibility Enhancements ─────────────────────────────────── */
+
+/* SC 2.4.1 Bypass Blocks: Skip to main content link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100000;
+  background: #023A23;
+  color: #ffffff;
+  border: 2px solid #F2AE37;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid #F2AE37;
+  outline-offset: 2px;
+}
+
+/* SC 2.4.7 & 2.4.13 Focus Visible & Focus Appearance */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #F2AE37 !important;
+  outline-offset: 2px !important;
+}
+
+/* SC 2.4.11 Focus Not Obscured (Minimum): offset fixed navbar + top banner */
+[id],
+section,
+a,
+button,
+input,
+select,
+textarea {
+  scroll-margin-top: 128px;
+}
+
+/* SC 2.3.3 Animation from Interactions: Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
