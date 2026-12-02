@@ -1,20 +1,40 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, ArrowLeft, CheckCircle2, ShieldCheck, KeyRound } from 'lucide-react';
+import { Mail, ArrowLeft, CheckCircle2, ShieldCheck, KeyRound, ExternalLink, AlertCircle } from 'lucide-react';
+import { apiClient } from '../services/apiClient';
 
 export const AdminForgotPasswordPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+  const [devResetUrl, setDevResetUrl] = useState<string | null>(null);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
-    setTimeout(() => {
+    setStatusNote(null);
+    setDevResetUrl(null);
+
+    try {
+      const res = await apiClient.forgotPassword(email);
+      setEmailSent(Boolean(res?.emailSent));
+      if (res?.devResetUrl) {
+        setDevResetUrl(res.devResetUrl);
+      }
+      if (!res?.emailSent && res?.emailReason) {
+        setStatusNote(res.emailReason);
+      }
+    } catch {
+      // Offline / Frontend Sandbox fallback
+      setEmailSent(false);
+      setStatusNote('Backend server offline (Frontend Sandbox mode).');
+    } finally {
       setLoading(false);
       setSubmitted(true);
-    }, 700);
+    }
   };
 
   return (
@@ -50,10 +70,35 @@ export const AdminForgotPasswordPage: React.FC = () => {
           {submitted ? (
             <div className="text-center py-4">
               <CheckCircle2 size={48} className="text-[#28B674] mx-auto mb-3" />
-              <h2 className="text-base font-bold text-white mb-2">Reset Link Dispatched</h2>
-              <p className="text-xs text-white/70 leading-relaxed mb-6">
-                If an administrative account exists for <strong className="text-white">{email}</strong>, a single-use cryptographically signed reset token valid for 30 minutes has been sent to your inbox.
+              <h2 className="text-base font-bold text-white mb-2">
+                {emailSent ? 'Reset Link Dispatched' : 'Recovery Request Processed'}
+              </h2>
+              <p className="text-xs text-white/70 leading-relaxed mb-4">
+                If an administrative account exists for <strong className="text-white">{email}</strong>, a single-use cryptographically signed reset token valid for 30 minutes has been generated.
               </p>
+
+              {!emailSent && statusNote && (
+                <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-400/20 text-left text-[11px] text-amber-200 flex items-start gap-2">
+                  <AlertCircle size={14} className="text-[#F2AE37] shrink-0 mt-0.5" />
+                  <span>Email delivery skipped ({statusNote})</span>
+                </div>
+              )}
+
+              {devResetUrl && (
+                <div className="mb-5 p-3 rounded-lg bg-[#081B12] border border-white/10 text-left">
+                  <p className="text-[10px] uppercase tracking-wider text-[#F2AE37] font-semibold mb-1.5">
+                    Development Recovery Link
+                  </p>
+                  <a
+                    href={devResetUrl}
+                    className="text-xs text-[#28B674] hover:underline inline-flex items-center gap-1 break-all"
+                  >
+                    <span>Open Password Reset Page</span>
+                    <ExternalLink size={12} className="shrink-0" />
+                  </a>
+                </div>
+              )}
+
               <Link
                 to="/admin/login"
  className="inline-flex items-center justify-center gap-2 bg-[#28B674] hover:bg-[#22a166] text-[#023A23] font-bold text-xs uppercase tracking-wider py-2.5 px-5 rounded-lg no-underline transition-colors"

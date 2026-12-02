@@ -63,6 +63,32 @@ export const apiClient = {
     return data;
   },
 
+  async forgotPassword(email: string) {
+    const res = await fetch(`${API_BASE}/auth/forgot-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, origin: window.location.origin })
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({ error: 'Request failed' }));
+      throw new Error(error.error || 'Failed to dispatch reset link');
+    }
+    return res.json();
+  },
+
+  async resetPassword(token: string, newPassword: string) {
+    const res = await fetch(`${API_BASE}/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, newPassword })
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({ error: 'Reset failed' }));
+      throw new Error(error.error || 'Failed to reset password');
+    }
+    return res.json();
+  },
+
   // Tenders
   async getTenders(status?: string) {
     const url = status ? `${API_BASE}/tenders?status=${status}` : `${API_BASE}/tenders`;

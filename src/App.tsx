@@ -24,6 +24,7 @@ import { AdminProtectedRoute } from './admin/components/AdminProtectedRoute';
 import { AdminLayout } from './admin/components/AdminLayout';
 import { AdminLoginPage } from './admin/pages/AdminLoginPage';
 import { AdminForgotPasswordPage } from './admin/pages/AdminForgotPasswordPage';
+import { AdminResetPasswordPage } from './admin/pages/AdminResetPasswordPage';
 import { AdminDashboardPage } from './admin/pages/AdminDashboardPage';
 import { AdminOpportunitiesPage } from './admin/pages/AdminOpportunitiesPage';
 import { AdminTendersPage } from './admin/pages/AdminTendersPage';
@@ -97,6 +98,7 @@ function App() {
           {/* Admin Auth Routes */}
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin/forgot-password" element={<AdminForgotPasswordPage />} />
+          <Route path="/admin/reset-password" element={<AdminResetPasswordPage />} />
 
           {/* Admin Protected Dashboard & Management Routes */}
           <Route
