@@ -17,6 +17,7 @@ import { AboutNSEZPage } from './components/generated/AboutNSEZPage';
 import { PrivacyPolicyPage } from './components/generated/PrivacyPolicyPage';
 import { CookiePolicyPage } from './components/generated/CookiePolicyPage';
 import { CookieConsentBanner } from './components/generated/CookieConsentBanner';
+import { SEOHead } from './components/SEOHead';
 
 // Admin Portal Imports
 import { AdminAuthProvider } from './admin/context/AdminAuthContext';
@@ -72,6 +73,7 @@ function App() {
   return (
     <BrowserRouter>
       <AdminAuthProvider>
+        <SEOHead />
         <ScrollToTopOnNavigation />
         <Routes>
           {/* Public Website Routes */}
