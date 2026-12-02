@@ -23,6 +23,8 @@ import {
   Check,
   CheckCircle2,
   AlertCircle,
+  Trash2,
+  AlertTriangle,
 } from 'lucide-react';
 
 export const AdminUsersPage: React.FC = () => {
@@ -43,6 +45,7 @@ export const AdminUsersPage: React.FC = () => {
     emailReason?: string;
   } | null>(null);
   const [copiedCredentials, setCopiedCredentials] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
 
   // Form State
   const [newName, setNewName] = useState('');
@@ -105,6 +108,7 @@ export const AdminUsersPage: React.FC = () => {
       updated,
       `${newStatus === 'ACTIVE' ? 'Activated' : 'Suspended'} user account for ${targetUser.name} (${targetUser.email})`
     );
+    apiClient.updateUser(targetUser.id, { status: newStatus === 'ACTIVE' ? 'ACTIVE' : 'SUSPENDED' }).catch(() => {});
   };
 
   const handleToggleRole = (targetUser: AdminUser) => {
@@ -126,6 +130,24 @@ export const AdminUsersPage: React.FC = () => {
       updated,
       `Changed role for ${targetUser.name} to ${newRole}`
     );
+    apiClient.updateUser(targetUser.id, { role: newRole }).catch(() => {});
+  };
+
+  const handleConfirmDeleteUser = () => {
+    if (!isSuperAdmin || !deleteTarget) return;
+    if (deleteTarget.id === user?.id) {
+      alert('You cannot remove your own active account.');
+      setDeleteTarget(null);
+      return;
+    }
+
+    const updated = users.filter((u) => u.id !== deleteTarget.id);
+    updateUsers(
+      updated,
+      `Permanently removed administrator account for ${deleteTarget.name} (${deleteTarget.email})`
+    );
+    apiClient.deleteUser(deleteTarget.id).catch(() => {});
+    setDeleteTarget(null);
   };
 
   const handleInviteSubmit = async (e: React.FormEvent) => {
@@ -336,11 +358,18 @@ export const AdminUsersPage: React.FC = () => {
                             onClick={() => handleToggleStatus(u)}
                             className={`text-xs px-2 py-1 rounded border transition-colors ${
                               userStatus === 'ACTIVE'
- ? ' text-red-600 hover:bg-red-50'
+ ? ' text-amber-700 hover:bg-amber-50'
  : ' text-emerald-700 hover:bg-emerald-50'
                             }`}
                           >
                             {userStatus === 'ACTIVE' ? 'Suspend' : 'Activate'}
+                          </button>
+                          <button
+                            onClick={() => setDeleteTarget(u)}
+                            className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
+                            title={`Remove ${u.name}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
                       ) : (
@@ -530,6 +559,42 @@ export const AdminUsersPage: React.FC = () => {
                   className="px-4 py-2 rounded-lg bg-[#023A23] text-white text-xs font-semibold hover:bg-[#023A23]/90 transition-colors"
                 >
                   Done
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Delete Admin Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="p-6">
+              <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                <AlertTriangle className="w-6 h-6" />
+              </div>
+
+              <h3 className="text-lg font-bold text-[#023A23]">
+                Remove Administrator Account?
+              </h3>
+              <p className="text-sm text-gray-600 mt-2">
+                You are about to permanently remove <span className="font-semibold text-gray-900">{deleteTarget.name}</span> ({deleteTarget.email}). They will immediately lose all access to the Admin Portal.
+              </p>
+
+              <div className="mt-6 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setDeleteTarget(null)}
+                  className="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmDeleteUser}
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold transition-colors"
+                >
+                  Remove Account
                 </button>
               </div>
             </div>

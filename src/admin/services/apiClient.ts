@@ -344,5 +344,24 @@ export const apiClient = {
     });
     if (!res.ok) throw new Error('Failed to provision user');
     return res.json();
+  },
+
+  async updateUser(id: string, data: { role?: string; status?: string }) {
+    const res = await fetch(`${API_BASE}/users/${id}`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error('Failed to update user');
+    return res.json();
+  },
+
+  async deleteUser(id: string) {
+    const res = await fetch(`${API_BASE}/users/${id}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to delete user');
+    return res.json();
   }
 };
