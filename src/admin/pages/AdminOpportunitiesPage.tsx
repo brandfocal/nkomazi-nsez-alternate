@@ -23,6 +23,7 @@ import {
   INITIAL_AUDIT_LOGS
 } from '../mockData';
 import { OpportunityItem, ApprovalRequest, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 
 export const AdminOpportunitiesPage: React.FC = () => {
   const { user, isSuperAdmin } = useAdminAuth();
@@ -35,6 +36,11 @@ export const AdminOpportunitiesPage: React.FC = () => {
   );
   const [search, setSearch] = useState('');
   const [sectorFilter, setSectorFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, sectorFilter]);
 
   // Modal states
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -344,7 +350,7 @@ export const AdminOpportunitiesPage: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                filtered.map(opp => (
+                paginateItems(filtered, currentPage).map(opp => (
  <tr key={opp.id} className="hover:bg-gray-50/70 transition-colors">
                     <td className="py-3.5 px-4 font-semibold text-[#023A23] max-w-xs">
                       <div>{opp.title}</div>
@@ -403,6 +409,11 @@ export const AdminOpportunitiesPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filtered.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* ─── Create / Edit Modal ────────────────────────────────────────── */}

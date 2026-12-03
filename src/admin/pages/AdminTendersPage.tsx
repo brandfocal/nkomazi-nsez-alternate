@@ -24,6 +24,7 @@ import {
   INITIAL_AUDIT_LOGS
 } from '../mockData';
 import { TenderItem, ApprovalRequest, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 
 export const AdminTendersPage: React.FC = () => {
   const { user, isSuperAdmin } = useAdminAuth();
@@ -36,6 +37,11 @@ export const AdminTendersPage: React.FC = () => {
   );
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, categoryFilter]);
 
   // Modal states
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -293,7 +299,7 @@ export const AdminTendersPage: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {filtered.map(t => (
+              {paginateItems(filtered, currentPage).map(t => (
  <tr key={t.id} className="hover:bg-gray-50/70 transition-colors">
                   <td className="py-3.5 px-4 font-bold text-[#023A23]">{t.refNo}</td>
                   <td className="py-3.5 px-4 font-semibold text-gray-800 max-w-sm">{t.title}</td>
@@ -349,6 +355,11 @@ export const AdminTendersPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filtered.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* ─── Modal Form ──────────────────────────────────────────────── */}

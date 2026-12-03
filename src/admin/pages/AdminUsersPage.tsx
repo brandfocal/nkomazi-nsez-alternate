@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { AdminUser, AdminRole, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_USERS,
@@ -37,6 +38,11 @@ export const AdminUsersPage: React.FC = () => {
   );
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [inviteResult, setInviteResult] = useState<{
     name: string;
@@ -391,7 +397,7 @@ export const AdminUsersPage: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {filteredUsers.map((u) => {
+              {paginateItems(filteredUsers, currentPage).map((u) => {
                 const userStatus = u.status || 'ACTIVE';
                 return (
  <tr key={u.id} className="hover:bg-gray-50 transition-colors">
@@ -510,6 +516,11 @@ export const AdminUsersPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filteredUsers.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Invite Modal */}

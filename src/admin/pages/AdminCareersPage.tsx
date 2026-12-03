@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { CareerItem, ApprovalRequest, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_CAREERS,
@@ -40,6 +41,11 @@ export const AdminCareersPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, categoryFilter, statusFilter]);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -393,7 +399,7 @@ export const AdminCareersPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {filtered.map((item) => (
+                {paginateItems(filtered, currentPage).map((item) => (
  <tr key={item.id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="py-4 px-4 sm:px-6 max-w-md">
                       <div className="font-semibold text-gray-900 mb-1" style={{ fontFamily: HEADING_FONT }}>
@@ -501,6 +507,11 @@ export const AdminCareersPage: React.FC = () => {
             </table>
           </div>
         )}
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filtered.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Create / Edit Modal */}

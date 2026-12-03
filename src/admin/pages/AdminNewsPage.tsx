@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { NewsArticleItem, ApprovalRequest, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_NEWS,
@@ -35,6 +36,11 @@ export const AdminNewsPage: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, categoryFilter]);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -331,7 +337,7 @@ export const AdminNewsPage: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                filteredArticles.map((item) => (
+                paginateItems(filteredArticles, currentPage).map((item) => (
  <tr key={item.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-4 max-w-md">
                       <div className="flex items-start gap-3">
@@ -395,6 +401,11 @@ export const AdminNewsPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filteredArticles.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Create / Edit Modal */}

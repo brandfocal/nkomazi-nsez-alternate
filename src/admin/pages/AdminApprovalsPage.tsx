@@ -8,6 +8,7 @@ import {
   ResourceItem,
   AuditLog,
 } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_APPROVALS,
@@ -40,6 +41,11 @@ export const AdminApprovalsPage: React.FC = () => {
   );
 
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterStatus]);
   const [activeItem, setActiveItem] = useState<ApprovalRequest | null>(null);
   const [rejectReason, setRejectReason] = useState('');
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
@@ -256,7 +262,7 @@ export const AdminApprovalsPage: React.FC = () => {
             </p>
           </div>
         ) : (
-          filteredApprovals.map((req) => (
+          paginateItems(filteredApprovals, currentPage).map((req) => (
             <div
               key={req.id}
  className={`bg-white rounded-xl shadow-sm p-5 transition-all ${
@@ -363,6 +369,12 @@ export const AdminApprovalsPage: React.FC = () => {
           ))
         )}
       </div>
+
+      <AdminPagination
+        currentPage={currentPage}
+        totalItems={filteredApprovals.length}
+        onPageChange={setCurrentPage}
+      />
 
       {/* Rejection Modal */}
       {isRejectModalOpen && activeItem && (

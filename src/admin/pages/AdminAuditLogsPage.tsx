@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_AUDIT_LOGS,
@@ -39,6 +40,11 @@ export const AdminAuditLogsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState('ALL');
   const [actionCategoryFilter, setActionCategoryFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, roleFilter, actionCategoryFilter]);
 
   const refreshLogs = () => {
     // Check live API first, fallback to local storage
@@ -282,7 +288,7 @@ export const AdminAuditLogsPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 font-mono text-xs">
-                {filteredLogs.map((log) => (
+                {paginateItems(filteredLogs, currentPage).map((log) => (
  <tr key={log.id} className="hover:bg-gray-50/75 transition-colors">
                     <td className="py-4 px-4 sm:px-6 whitespace-nowrap">
                       <div className="flex items-center gap-1.5 font-semibold text-gray-800">
@@ -332,6 +338,11 @@ export const AdminAuditLogsPage: React.FC = () => {
             </table>
           </div>
         )}
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filteredLogs.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
     </div>
   );

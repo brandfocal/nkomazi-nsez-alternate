@@ -6,6 +6,7 @@ import {
   ApprovalRequest,
   AuditLog,
 } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_RESOURCES,
@@ -34,6 +35,11 @@ export const AdminResourcesPage: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, categoryFilter]);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -283,7 +289,7 @@ export const AdminResourcesPage: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                filteredResources.map((item) => (
+                paginateItems(filteredResources, currentPage).map((item) => (
  <tr key={item.id} className="hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-start gap-3">
@@ -341,6 +347,11 @@ export const AdminResourcesPage: React.FC = () => {
             </tbody>
           </table>
         </div>
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filteredResources.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Edit / Create Modal */}

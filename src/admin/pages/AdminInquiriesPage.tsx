@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { InquiryItem, AuditLog } from '../types';
+import { AdminPagination, paginateItems } from '../components/AdminPagination';
 import {
   STORAGE_KEYS,
   INITIAL_INQUIRIES,
@@ -89,6 +90,11 @@ export const AdminInquiriesPage: React.FC = () => {
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [priorityFilter, setPriorityFilter] = useState('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, typeFilter, statusFilter, priorityFilter]);
 
   // Detail Modal / Slide-over State
   const [selectedInquiry, setSelectedInquiry] = useState<InquiryItem | null>(null);
@@ -414,7 +420,7 @@ export const AdminInquiriesPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {filtered.map((item) => {
+                {paginateItems(filtered, currentPage).map((item) => {
                   const typeBadge = getTypeBadge(item.type);
                   return (
                     <tr
@@ -552,6 +558,11 @@ export const AdminInquiriesPage: React.FC = () => {
             </table>
           </div>
         )}
+        <AdminPagination
+          currentPage={currentPage}
+          totalItems={filtered.length}
+          onPageChange={setCurrentPage}
+        />
       </div>
 
       {/* Detail Slide-over / Modal */}
