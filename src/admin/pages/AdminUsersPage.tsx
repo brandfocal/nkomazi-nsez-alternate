@@ -25,6 +25,8 @@ import {
   AlertCircle,
   Trash2,
   AlertTriangle,
+  Edit,
+  KeyRound,
 } from 'lucide-react';
 
 export const AdminUsersPage: React.FC = () => {
@@ -46,6 +48,19 @@ export const AdminUsersPage: React.FC = () => {
   } | null>(null);
   const [copiedCredentials, setCopiedCredentials] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<AdminUser | null>(null);
+
+  // Edit Admin Modal State
+  const [editingUser, setEditingUser] = useState<AdminUser | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editEmail, setEditEmail] = useState('');
+  const [editDepartment, setEditDepartment] = useState('Investment Promotion');
+  const [editRole, setEditRole] = useState<AdminRole>('STANDARD_ADMIN');
+
+  // Reset Password Modal State
+  const [resetTarget, setResetTarget] = useState<AdminUser | null>(null);
+  const [resetPasswordValue, setResetPasswordValue] = useState('');
+  const [resetSubmitting, setResetSubmitting] = useState(false);
+  const [resetStatusMsg, setResetStatusMsg] = useState<string | null>(null);
 
   // Form State
   const [newName, setNewName] = useState('');
@@ -148,6 +163,101 @@ export const AdminUsersPage: React.FC = () => {
     );
     apiClient.deleteUser(deleteTarget.id).catch(() => {});
     setDeleteTarget(null);
+  };
+
+  const handleOpenEditUser = (target: AdminUser) => {
+    setEditingUser(target);
+    setEditName(target.name);
+    setEditEmail(target.email);
+    setEditDepartment(target.department || 'Investment Promotion');
+    setEditRole(target.role);
+  };
+
+  const handleSaveEditUser = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isSuperAdmin || !editingUser) return;
+
+    const isSelf = editingUser.id === user?.id;
+    const updated = users.map((u) =>
+      u.id === editingUser.id
+        ? {
+            ...u,
+            name: editName.trim(),
+            email: editEmail.trim(),
+            department: editDepartment,
+            role: isSelf ? u.role : editRole
+          }
+        : u
+    );
+
+    updateUsers(
+      updated,
+      `Updated administrator details for ${editName.trim()} (${editEmail.trim()})`
+    );
+
+    apiClient
+      .updateUser(editingUser.id, {
+        name: editName.trim(),
+        email: editEmail.trim(),
+        department: editDepartment,
+        ...(isSelf ? {} : { role: editRole })
+      })
+      .catch(() => {});
+
+    setEditingUser(null);
+  };
+
+  const handleOpenResetPassword = (target: AdminUser) => {
+    setResetTarget(target);
+    setResetPasswordValue(`Nsez@${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
+    setResetStatusMsg(null);
+  };
+
+  const handleConfirmDirectPasswordReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isSuperAdmin || !resetTarget || resetPasswordValue.length < 8) return;
+
+    setResetSubmitting(true);
+    setResetStatusMsg(null);
+    let emailSent = false;
+    let emailReason = 'Backend offline (Frontend Sandbox mode).';
+
+    try {
+      const res = await apiClient.adminResetUserPassword(resetTarget.id, resetPasswordValue);
+      emailSent = Boolean(res?.emailSent);
+      emailReason = res?.emailReason;
+    } catch {
+      // Sandbox fallback
+    } finally {
+      setResetSubmitting(false);
+    }
+
+    updateUsers(users, `Reset password for administrator ${resetTarget.name} (${resetTarget.email})`);
+    setResetStatusMsg(
+      emailSent
+        ? `Password updated and emailed to ${resetTarget.email}.`
+        : `Password updated (${emailReason || 'SMTP not configured'}). Share the temporary password below.`
+    );
+  };
+
+  const handleSendPasswordResetLink = async () => {
+    if (!isSuperAdmin || !resetTarget) return;
+    setResetSubmitting(true);
+    setResetStatusMsg(null);
+    try {
+      const res = await apiClient.forgotPassword(resetTarget.email);
+      if (res?.emailSent) {
+        setResetStatusMsg(`A 30-minute password reset link has been emailed to ${resetTarget.email}.`);
+      } else if (res?.devResetUrl) {
+        setResetStatusMsg(`SMTP not configured. Dev reset link: ${res.devResetUrl}`);
+      } else {
+        setResetStatusMsg(`Reset link generated (${res?.emailReason || 'SMTP not configured'}).`);
+      }
+    } catch {
+      setResetStatusMsg('Backend server offline (Frontend Sandbox mode).');
+    } finally {
+      setResetSubmitting(false);
+    }
   };
 
   const handleInviteSubmit = async (e: React.FormEvent) => {
@@ -346,36 +456,52 @@ export const AdminUsersPage: React.FC = () => {
                       {u.lastLogin || 'Never logged in'}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      {isSuperAdmin && u.id !== user?.id ? (
-                        <div className="flex items-center justify-end gap-2">
+                      {isSuperAdmin ? (
+                        <div className="flex items-center justify-end gap-1.5">
                           <button
-                            onClick={() => handleToggleRole(u)}
- className="text-xs text-gray-600 hover:text-[#023A23] px-2 py-1 rounded hover:bg-gray-100 transition-colors"
+                            onClick={() => handleOpenEditUser(u)}
+                            className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+                            title={`Edit ${u.name}`}
                           >
-                            Switch to {u.role === 'SUPER_ADMIN' ? 'Standard' : 'Super'}
+                            <Edit className="w-4 h-4" />
                           </button>
                           <button
-                            onClick={() => handleToggleStatus(u)}
-                            className={`text-xs px-2 py-1 rounded border transition-colors ${
-                              userStatus === 'ACTIVE'
- ? ' text-amber-700 hover:bg-amber-50'
- : ' text-emerald-700 hover:bg-emerald-50'
-                            }`}
+                            onClick={() => handleOpenResetPassword(u)}
+                            className="p-1.5 text-gray-500 hover:text-[#E77227] hover:bg-[#E77227]/10 rounded-md transition-colors cursor-pointer"
+                            title={`Reset password for ${u.name}`}
                           >
-                            {userStatus === 'ACTIVE' ? 'Suspend' : 'Activate'}
+                            <KeyRound className="w-4 h-4" />
                           </button>
-                          <button
-                            onClick={() => setDeleteTarget(u)}
-                            className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
-                            title={`Remove ${u.name}`}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
+                          {u.id !== user?.id && (
+                            <>
+                              <button
+                                onClick={() => handleToggleRole(u)}
+                                className="text-xs text-gray-600 hover:text-[#023A23] px-2 py-1 rounded hover:bg-gray-100 transition-colors cursor-pointer"
+                              >
+                                Switch to {u.role === 'SUPER_ADMIN' ? 'Standard' : 'Super'}
+                              </button>
+                              <button
+                                onClick={() => handleToggleStatus(u)}
+                                className={`text-xs px-2 py-1 rounded border transition-colors cursor-pointer ${
+                                  userStatus === 'ACTIVE'
+                                    ? 'text-amber-700 hover:bg-amber-50'
+                                    : 'text-emerald-700 hover:bg-emerald-50'
+                                }`}
+                              >
+                                {userStatus === 'ACTIVE' ? 'Suspend' : 'Activate'}
+                              </button>
+                              <button
+                                onClick={() => setDeleteTarget(u)}
+                                className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                                title={`Remove ${u.name}`}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </>
+                          )}
                         </div>
                       ) : (
-                        <span className="text-xs text-gray-400 italic">
-                          {u.id === user?.id ? 'Current session' : 'Protected'}
-                        </span>
+                        <span className="text-xs text-gray-400 italic">Protected</span>
                       )}
                     </td>
                   </tr>
@@ -598,6 +724,178 @@ export const AdminUsersPage: React.FC = () => {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Administrator Modal */}
+      {editingUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="px-6 py-4 flex items-center justify-between bg-gray-50/70 border-b border-gray-100">
+              <h3 className="font-bold text-[#023A23] text-lg">
+                Edit Administrator Account
+              </h3>
+              <button
+                onClick={() => setEditingUser(null)}
+                className="text-gray-400 hover:text-gray-600 p-1 rounded-md"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveEditUser} className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Official Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={editEmail}
+                  onChange={(e) => setEditEmail(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Department *
+                </label>
+                <select
+                  value={editDepartment}
+                  onChange={(e) => setEditDepartment(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                >
+                  <option value="Investment Promotion">Investment Promotion</option>
+                  <option value="Supply Chain & Procurement">Supply Chain &amp; Procurement</option>
+                  <option value="Enterprise & OSS Desk">Enterprise &amp; OSS Desk</option>
+                  <option value="Executive Management">Executive Management</option>
+                  <option value="Executive Governance & Investments">Executive Governance &amp; Investments</option>
+                  <option value="Legal & Compliance">Legal &amp; Compliance</option>
+                </select>
+              </div>
+
+              {editingUser.id !== user?.id && (
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                    Assigned Privilege Level *
+                  </label>
+                  <select
+                    value={editRole}
+                    onChange={(e) => setEditRole(e.target.value as AdminRole)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                  >
+                    <option value="STANDARD_ADMIN">Standard Admin</option>
+                    <option value="SUPER_ADMIN">Super Admin</option>
+                  </select>
+                </div>
+              )}
+
+              <div className="pt-4 border-t border-gray-100 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setEditingUser(null)}
+                  className="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-[#023A23] hover:bg-[#023A23]/90 text-white rounded-lg text-sm font-semibold transition-colors"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Reset Administrator Password Modal */}
+      {resetTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="px-6 py-4 flex items-center justify-between bg-gray-50/70 border-b border-gray-100">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-5 h-5 text-[#E77227]" />
+                <h3 className="font-bold text-[#023A23] text-base">
+                  Reset Password — {resetTarget.name}
+                </h3>
+              </div>
+              <button
+                onClick={() => setResetTarget(null)}
+                className="text-gray-400 hover:text-gray-600 p-1 rounded-md"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleConfirmDirectPasswordReset} className="p-6 space-y-4">
+              <p className="text-xs text-gray-600 m-0">
+                Set a new temporary password for <strong>{resetTarget.email}</strong> or dispatch a 30-minute self-service reset link.
+              </p>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  New Temporary Password (min 8 chars) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  minLength={8}
+                  value={resetPasswordValue}
+                  onChange={(e) => setResetPasswordValue(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+                />
+              </div>
+
+              {resetStatusMsg && (
+                <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 break-words">
+                  {resetStatusMsg}
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-3 border-t border-gray-100">
+                <button
+                  type="button"
+                  disabled={resetSubmitting}
+                  onClick={handleSendPasswordResetLink}
+                  className="px-3 py-2 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Send Reset Link Email
+                </button>
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setResetTarget(null)}
+                    className="px-3 py-2 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-50"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={resetSubmitting}
+                    className="px-4 py-2 bg-[#E77227] hover:bg-[#d1631d] text-white rounded-lg text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {resetSubmitting ? 'Updating...' : 'Set New Password'}
+                  </button>
+                </div>
+              </div>
+            </form>
           </div>
         </div>
       )}

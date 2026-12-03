@@ -86,13 +86,13 @@ router.post('/', authenticateToken, requireSuperAdmin, async (req: Authenticated
   }
 });
 
-// PATCH /api/users/:id (Super Admin only — role or status update)
+// PATCH /api/users/:id (Super Admin only — profile, role, or status update)
 router.patch('/:id', authenticateToken, requireSuperAdmin, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const id = req.params.id as string;
-    const { role, status } = req.body;
+    const { name, email, department, role, status } = req.body;
 
-    if (req.user?.id === id) {
+    if (req.user?.id === id && (role || status)) {
       res.status(400).json({ error: 'You cannot modify your own active role or status.' });
       return;
     }
@@ -100,6 +100,9 @@ router.patch('/:id', authenticateToken, requireSuperAdmin, async (req: Authentic
     const updated = await prisma.user.update({
       where: { id },
       data: {
+        ...(name ? { name } : {}),
+        ...(email ? { email } : {}),
+        ...(department ? { department } : {}),
         ...(role ? { role } : {}),
         ...(status ? { status } : {})
       },
@@ -123,7 +126,7 @@ router.patch('/:id', authenticateToken, requireSuperAdmin, async (req: Authentic
         role: req.user!.role,
         timestamp: new Date().toISOString(),
         ipAddress: req.ip || '127.0.0.1',
-        details: `Updated role=${updated.role}, status=${updated.status}`
+        details: `Updated profile/access (role=${updated.role}, status=${updated.status})`
       }
     });
 
@@ -131,6 +134,63 @@ router.patch('/:id', authenticateToken, requireSuperAdmin, async (req: Authentic
   } catch (error) {
     console.error('Update user error:', error);
     res.status(500).json({ error: 'Failed to update admin user.' });
+  }
+});
+
+// POST /api/users/:id/reset-password (Super Admin only — directly set/reset temporary password)
+router.post('/:id/reset-password', authenticateToken, requireSuperAdmin, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const id = req.params.id as string;
+    const { newPassword } = req.body;
+
+    if (!newPassword || String(newPassword).length < 8) {
+      res.status(400).json({ error: 'New password must be at least 8 characters.' });
+      return;
+    }
+
+    const hashedPassword = await bcrypt.hash(String(newPassword), 10);
+    const updated = await prisma.user.update({
+      where: { id },
+      data: { password: hashedPassword },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        department: true,
+        role: true
+      }
+    });
+
+    const mailResult = await sendAdminInviteEmail({
+      toEmail: updated.email,
+      name: updated.name,
+      department: updated.department,
+      role: updated.role,
+      tempPassword: String(newPassword),
+      invitedBy: `${req.user?.name || 'Super Admin'} (Password Reset)`
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'ADMIN_PASSWORD_RESET',
+        target: `${updated.name} (${updated.email})`,
+        userEmail: req.user!.email,
+        userName: req.user!.name,
+        role: req.user!.role,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: mailResult.sent ? 'Password reset and emailed via SMTP' : 'Password reset (SMTP not configured)'
+      }
+    });
+
+    res.json({
+      message: 'Password reset successfully.',
+      emailSent: mailResult.sent,
+      emailReason: mailResult.reason
+    });
+  } catch (error) {
+    console.error('Reset user password error:', error);
+    res.status(500).json({ error: 'Failed to reset administrator password.' });
   }
 });
 

@@ -372,13 +372,26 @@ export const apiClient = {
     return res.json();
   },
 
-  async updateUser(id: string, data: { role?: string; status?: string }) {
+  async updateUser(
+    id: string,
+    data: { name?: string; email?: string; department?: string; role?: string; status?: string }
+  ) {
     const res = await fetch(`${API_BASE}/users/${id}`, {
       method: 'PATCH',
       headers: getHeaders(),
       body: JSON.stringify(data)
     });
     if (!res.ok) throw new Error('Failed to update user');
+    return res.json();
+  },
+
+  async adminResetUserPassword(id: string, newPassword: string) {
+    const res = await fetch(`${API_BASE}/users/${id}/reset-password`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify({ newPassword })
+    });
+    if (!res.ok) throw new Error('Failed to reset user password');
     return res.json();
   },
 

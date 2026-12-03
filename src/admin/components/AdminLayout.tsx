@@ -380,36 +380,6 @@ export const AdminLayout: React.FC = () => {
                       )}
                     </div>
 
-                    {/* Account Navigation Links */}
-                    <div className="py-1.5 border-b border-gray-100">
-                      <Link
-                        to="/admin/settings"
-                        onClick={() => setAccountMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
-                      >
-                        <Settings size={14} className="text-gray-400" />
-                        <span>Site Settings &amp; Directory</span>
-                      </Link>
-                      <Link
-                        to="/admin/audit-logs"
-                        onClick={() => setAccountMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
-                      >
-                        <ShieldCheck size={14} className="text-gray-400" />
-                        <span>Audit Trail &amp; Compliance</span>
-                      </Link>
-                      {isSuperAdmin && (
-                        <Link
-                          to="/admin/users"
-                          onClick={() => setAccountMenuOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
-                        >
-                          <Users size={14} className="text-gray-400" />
-                          <span>Admins &amp; Permissions</span>
-                        </Link>
-                      )}
-                    </div>
-
                     {/* Role Switcher */}
                     <div className="px-4 py-2.5 border-b border-gray-100 bg-gray-50/50">
                       <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
