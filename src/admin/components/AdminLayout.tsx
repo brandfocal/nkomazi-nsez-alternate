@@ -8,7 +8,7 @@ import {
   CheckSquare,
   Users,
   LogOut,
-  ExternalLink,
+  Globe,
   ShieldCheck,
   ShieldAlert,
   Menu,
@@ -38,7 +38,7 @@ import {
 import { ApprovalRequest, InquiryItem, OpportunityItem, TenderItem, NewsArticleItem, CareerItem } from '../types';
 
 export const AdminLayout: React.FC = () => {
-  const { user, isSuperAdmin, logout, switchRole, backendConnected } = useAdminAuth();
+  const { user, isSuperAdmin, logout, switchRole } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -173,10 +173,6 @@ export const AdminLayout: React.FC = () => {
           <span className="text-[10px] bg-[#28B674]/20 text-[#28B674] font-semibold px-1.5 py-0.5 rounded">
             Admin
           </span>
-          <span
-            className={`w-2 h-2 rounded-full ${backendConnected ? 'bg-emerald-400 animate-pulse' : 'bg-blue-400'}`}
-            title={backendConnected ? 'API Connected (PostgreSQL)' : 'Frontend Sandbox Mode'}
-          />
         </Link>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -314,82 +310,24 @@ export const AdminLayout: React.FC = () => {
       {/* ─── Main Content Canvas ───────────────────────────────────── */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Top Header Bar */}
- <header className="hidden lg:flex bg-white px-8 py-3.5 items-center justify-between sticky top-0 z-30 shadow-sm">
+        <header className="hidden lg:flex bg-white px-8 py-3.5 items-center justify-between sticky top-0 z-30 shadow-sm">
           <div className="flex items-center gap-3">
             <span className="text-xs font-bold text-[#023A23] uppercase tracking-wider">
               Mpumalanga Nkomazi SEZ
             </span>
-
-            {/* Quick Command Search Trigger */}
-            <button
-              onClick={() => {
-                setCommandOpen(true);
-                setCommandQuery('');
-              }}
- className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-900 text-xs transition-colors cursor-pointer ml-4"
-              title="Search across all modules (Ctrl + K)"
-            >
-              <Search size={13} className="text-gray-400" />
-              <span>Quick search...</span>
- <kbd className="px-1.5 py-0.5 rounded bg-white text-[10px] font-mono text-gray-500">
-                Ctrl K
-              </kbd>
-            </button>
           </div>
 
-          <div className="flex items-center gap-4">
-            {/* Backend API Connection Indicator */}
-            <div
-              className={`text-[11px] px-2.5 py-1 rounded-full font-semibold flex items-center gap-1.5 transition-colors ${
-                backendConnected
-                  ? 'bg-emerald-50 text-emerald-800'
-                  : 'bg-blue-50 text-blue-800'
-              }`}
-              title={
-                backendConnected
-                  ? 'Connected to bespoke Express API & PostgreSQL database'
-                  : 'Running in frontend sandbox mode with local data store'
-              }
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  backendConnected
-                    ? 'bg-emerald-500 animate-pulse'
-                    : 'bg-blue-500'
-                }`}
-              />
-              <span>{backendConnected ? 'PostgreSQL Active' : 'Frontend Sandbox'}</span>
-            </div>
-
-            {/* Super Admin / Standard Admin banner */}
-            <div
-              className={`text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 ${isSuperAdmin
-                ? 'bg-[#E77227]/10 text-[#E77227]'
-                : 'bg-emerald-50 text-emerald-800'
-                }`}
-            >
-              {isSuperAdmin ? (
-                <>
-                  <ShieldCheck size={14} className="text-[#E77227]" />
-                  <span>Super Admin Authority (Full Sign-off)</span>
-                </>
-              ) : (
-                <>
-                  <ShieldAlert size={14} className="text-[#28B674]" />
-                  <span>Standard Admin (Edits Queue for Review)</span>
-                </>
-              )}
-            </div>
-
-            {/* View Live Website link */}
+          <div className="flex items-center gap-3">
+            {/* View Live Website icon */}
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
- className="flex items-center gap-1.5 text-xs font-semibold text-[#023A23] hover:text-[#28B674] no-underline px-3 py-1.5 rounded-md hover:bg-black/5 transition-colors"
+              title="View Live Website"
+              aria-label="View Live Website"
+              className="flex items-center justify-center w-9 h-9 text-[#023A23] hover:text-[#28B674] no-underline rounded-lg hover:bg-black/5 transition-colors"
             >
-              <span>View Live Website</span>
-              <ExternalLink size={13} />
+              <Globe size={18} aria-hidden="true" />
             </a>
           </div>
         </header>
