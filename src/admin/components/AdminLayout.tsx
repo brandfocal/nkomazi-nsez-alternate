@@ -22,7 +22,9 @@ import {
   Inbox,
   Search,
   Command,
-  FileCheck2
+  FileCheck2,
+  User,
+  ChevronDown
 } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import {
@@ -43,6 +45,7 @@ export const AdminLayout: React.FC = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [commandQuery, setCommandQuery] = useState('');
 
   // Keyboard shortcut for Command Palette (Ctrl+K or Cmd+K)
@@ -310,14 +313,8 @@ export const AdminLayout: React.FC = () => {
       {/* ─── Main Content Canvas ───────────────────────────────────── */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         {/* Top Header Bar */}
-        <header className="hidden lg:flex bg-white px-8 py-3.5 items-center justify-between sticky top-0 z-30 shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-bold text-[#023A23] uppercase tracking-wider">
-              Mpumalanga Nkomazi SEZ
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
+        <header className="hidden lg:flex bg-white px-8 py-3 items-center justify-end sticky top-0 z-30 shadow-sm">
+          <div className="flex items-center gap-2">
             {/* View Live Website icon */}
             <a
               href="/"
@@ -329,6 +326,136 @@ export const AdminLayout: React.FC = () => {
             >
               <Globe size={18} aria-hidden="true" />
             </a>
+
+            {/* Admin Account Icon + Hover Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setAccountMenuOpen(true)}
+              onMouseLeave={() => setAccountMenuOpen(false)}
+              onFocus={() => setAccountMenuOpen(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') setAccountMenuOpen(false);
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setAccountMenuOpen((prev) => !prev)}
+                aria-haspopup="true"
+                aria-expanded={accountMenuOpen}
+                aria-label="Admin account options"
+                className="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1.5 rounded-full hover:bg-black/5 transition-colors cursor-pointer"
+              >
+                <span className="w-8 h-8 rounded-full bg-[#023A23] text-[#F2AE37] flex items-center justify-center shadow-sm">
+                  <User size={16} aria-hidden="true" />
+                </span>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className={`text-gray-500 transition-transform duration-200 ${accountMenuOpen ? 'rotate-180 text-[#023A23]' : ''}`}
+                />
+              </button>
+
+              {accountMenuOpen && (
+                <div className="absolute right-0 top-full pt-2 w-72 z-50">
+                  <div className="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
+                    {/* User Identity Header */}
+                    <div className="px-4 py-3.5 bg-gray-50 border-b border-gray-100">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-xs font-bold text-[#023A23] truncate">
+                          {user?.name || 'Administrator'}
+                        </span>
+                        <span
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+                            isSuperAdmin
+                              ? 'bg-[#E77227]/15 text-[#E77227]'
+                              : 'bg-emerald-50 text-emerald-700'
+                          }`}
+                        >
+                          {isSuperAdmin ? 'Super Admin' : 'Standard Admin'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-gray-500 truncate m-0">{user?.email}</p>
+                      {user?.department && (
+                        <p className="text-[10px] text-gray-400 truncate mt-0.5 m-0">{user.department}</p>
+                      )}
+                    </div>
+
+                    {/* Account Navigation Links */}
+                    <div className="py-1.5 border-b border-gray-100">
+                      <Link
+                        to="/admin/settings"
+                        onClick={() => setAccountMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
+                      >
+                        <Settings size={14} className="text-gray-400" />
+                        <span>Site Settings &amp; Directory</span>
+                      </Link>
+                      <Link
+                        to="/admin/audit-logs"
+                        onClick={() => setAccountMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
+                      >
+                        <ShieldCheck size={14} className="text-gray-400" />
+                        <span>Audit Trail &amp; Compliance</span>
+                      </Link>
+                      {isSuperAdmin && (
+                        <Link
+                          to="/admin/users"
+                          onClick={() => setAccountMenuOpen(false)}
+                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:text-[#023A23] no-underline transition-colors"
+                        >
+                          <Users size={14} className="text-gray-400" />
+                          <span>Admins &amp; Permissions</span>
+                        </Link>
+                      )}
+                    </div>
+
+                    {/* Role Switcher */}
+                    <div className="px-4 py-2.5 border-b border-gray-100 bg-gray-50/50">
+                      <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
+                        Switch Role View
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => switchRole('SUPER_ADMIN')}
+                          className={`text-[11px] py-1.5 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
+                            isSuperAdmin
+                              ? 'bg-[#E77227] text-white'
+                              : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100'
+                          }`}
+                        >
+                          Super Admin
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => switchRole('STANDARD_ADMIN')}
+                          className={`text-[11px] py-1.5 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
+                            !isSuperAdmin
+                              ? 'bg-[#28B674] text-white'
+                              : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100'
+                          }`}
+                        >
+                          Standard
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Sign Out */}
+                    <div className="p-1.5">
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      >
+                        <LogOut size={14} />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
