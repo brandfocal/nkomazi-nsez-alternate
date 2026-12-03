@@ -164,7 +164,7 @@ export const AdminLayout: React.FC = () => {
   ];
 
   return (
- <div className="min-h-screen bg-[#F4F6F4] text-[#1A2621] flex flex-col lg:flex-row font-['Poppins',system-ui,sans-serif]">
+ <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F4F6F4] text-[#1A2621] flex flex-col lg:flex-row font-['Poppins',system-ui,sans-serif]">
       {/* ─── Mobile Header ─────────────────────────────────────────── */}
       <header className="lg:hidden bg-[#023A23] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
         <Link to="/admin" className="flex items-center gap-2.5 no-underline">
@@ -187,7 +187,7 @@ export const AdminLayout: React.FC = () => {
 
       {/* ─── Sidebar Navigation ────────────────────────────────────── */}
       <aside
- className={`fixed inset-y-0 left-0 z-40 w-72 bg-[#081B12] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-screen ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-40 w-72 shrink-0 bg-[#081B12] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
         {/* Brand identity */}
@@ -254,7 +254,7 @@ export const AdminLayout: React.FC = () => {
       </aside>
 
       {/* ─── Main Content Canvas ───────────────────────────────────── */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <div className="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-y-auto">
         {/* Top Header Bar */}
         <header className="hidden lg:flex bg-white px-8 py-3 items-center justify-end sticky top-0 z-30 shadow-sm">
           <div className="flex items-center gap-2">
