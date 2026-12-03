@@ -251,63 +251,6 @@ export const AdminLayout: React.FC = () => {
             );
           })}
         </nav>
-
-        {/* Active User Card & Demo Role Switcher */}
- <div className="p-4 bg-[#022A1A]/50">
-          <div className="flex items-center justify-between mb-2">
-            <div className="text-[10px] uppercase font-bold text-white/50 tracking-wider">
-              Signed in as
-            </div>
-            <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded ${isSuperAdmin
- ? 'bg-[#F2AE37]/20 text-[#F2AE37] '
- : 'bg-[#28B674]/20 text-[#28B674] '
-                }`}
-            >
-              {isSuperAdmin ? 'Super Admin' : 'Standard Admin'}
-            </span>
-          </div>
-
-          <div className="text-xs font-bold text-white truncate">{user?.name}</div>
-          <div className="text-[11px] text-white/60 truncate mb-3">{user?.email}</div>
-
-          {/* Quick Interactive Role Switcher for Demo */}
- <div className="mb-3 p-2 rounded-lg bg-black/40">
-            <div className="text-[10px] text-[#F2AE37] font-semibold flex items-center gap-1 mb-1.5">
-              <Sparkles size={11} /> Test Permission Levels:
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                onClick={() => switchRole('SUPER_ADMIN')}
-                className={`text-[10px] py-1 px-1.5 rounded font-bold transition-all ${isSuperAdmin
- ? 'bg-[#F2AE37] text-[#023A23]'
- : 'bg-white/5 text-white/70 hover:bg-white/15'
-                  }`}
-              >
-                Super Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => switchRole('STANDARD_ADMIN')}
-                className={`text-[10px] py-1 px-1.5 rounded font-bold transition-all ${!isSuperAdmin
- ? 'bg-[#28B674] text-[#023A23]'
- : 'bg-white/5 text-white/70 hover:bg-white/15'
-                  }`}
-              >
-                Standard Admin
-              </button>
-            </div>
-          </div>
-
-          <button
-            onClick={handleLogout}
- className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-medium text-red-300 hover:text-white hover:bg-red-500/20 transition-colors"
-          >
-            <LogOut size={14} />
-            <span>Sign Out</span>
-          </button>
-        </div>
       </aside>
 
       {/* ─── Main Content Canvas ───────────────────────────────────── */}
