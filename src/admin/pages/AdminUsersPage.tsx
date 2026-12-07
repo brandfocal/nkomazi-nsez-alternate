@@ -476,19 +476,6 @@ export const AdminUsersPage: React.FC = () => {
                 </div>
               </td>
               <td className="py-3.5 px-4 whitespace-nowrap">
-                {u.twoFactorEnabled ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    Activated
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
-                    Not Activated
-                  </span>
-                )}
-              </td>
-              <td className="py-3.5 px-4 whitespace-nowrap">
                 {u.role === 'SUPER_ADMIN' ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#023A23] text-[#F2AE37]">
                     <ShieldCheck className="w-3.5 h-3.5" />

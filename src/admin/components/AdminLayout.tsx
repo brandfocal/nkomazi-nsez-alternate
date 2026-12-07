@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+import QRCode from 'qrcode';
 import {
   LayoutDashboard,
   Briefcase,
@@ -58,6 +59,7 @@ export const AdminLayout: React.FC = () => {
   const [twoFactorCode, setTwoFactorCode] = useState('');
   const [twoFactorError, setTwoFactorError] = useState<string | null>(null);
   const [twoFactorLoading, setTwoFactorLoading] = useState(false);
+  const [twoFactorFallbackMode, setTwoFactorFallbackMode] = useState(false);
 
   const syncUserTwoFactorInStore = (enabled: boolean) => {
     updateTwoFactorStatus(enabled);
@@ -77,18 +79,37 @@ export const AdminLayout: React.FC = () => {
     setTwoFactorModalOpen(true);
     setTwoFactorError(null);
     setTwoFactorCode('');
+    setTwoFactorQr(null);
+    setTwoFactorSecret('');
+    setTwoFactorFallbackMode(false);
 
     if (user?.twoFactorEnabled) return;
+
+    const buildOtpUri = (secret: string) => {
+      const account = encodeURIComponent(user?.email || 'admin@nkomazisez.co.za');
+      const issuer = encodeURIComponent('Mpumalanga Nkomazi SEZ');
+      return `otpauth://totp/${issuer}:${account}?secret=${secret}&issuer=${issuer}&algorithm=SHA1&digits=6&period=30`;
+    };
 
     setTwoFactorLoading(true);
     try {
       const data = await apiClient.setupTwoFactor();
-      setTwoFactorQr(data.qrCodeDataUrl || null);
-      setTwoFactorSecret(data.secret || '');
+      const secret = data.secret || '';
+      const qr =
+        data.qrCodeDataUrl ||
+        (secret ? await QRCode.toDataURL(data.otpauthUrl || buildOtpUri(secret), { width: 220, margin: 1 }) : null);
+      setTwoFactorQr(qr);
+      setTwoFactorSecret(secret);
     } catch {
-      // Sandbox fallback demo secret
-      setTwoFactorQr(null);
-      setTwoFactorSecret('JBSWY3DPEHPK3PXP');
+      // Client-side fallback when backend JWT is missing/expired or server is offline
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      const fallbackSecret = Array.from(bytes, (b) => alphabet[b % 32]).join('');
+      const fallbackQr = await QRCode.toDataURL(buildOtpUri(fallbackSecret), { width: 220, margin: 1 }).catch(() => null);
+      setTwoFactorQr(fallbackQr);
+      setTwoFactorSecret(fallbackSecret);
+      setTwoFactorFallbackMode(true);
     } finally {
       setTwoFactorLoading(false);
     }
@@ -687,9 +708,20 @@ export const AdminLayout: React.FC = () => {
                     Scan this QR code with <strong>Google Authenticator</strong>, <strong>Microsoft Authenticator</strong>, or any TOTP app, then enter the 6-digit code below to activate 2FA.
                   </p>
 
-                  {twoFactorQr && (
+                  {twoFactorLoading && !twoFactorQr ? (
+                    <div className="flex flex-col items-center justify-center p-8 bg-gray-50 rounded-xl border border-gray-200 text-xs text-gray-500">
+                      <div className="w-7 h-7 border-2 border-[#023A23] border-t-transparent rounded-full animate-spin mb-2" />
+                      Generating QR code...
+                    </div>
+                  ) : twoFactorQr ? (
                     <div className="flex justify-center p-3 bg-gray-50 rounded-xl border border-gray-200">
                       <img src={twoFactorQr} alt="2FA Authenticator QR Code" className="w-44 h-44" />
+                    </div>
+                  ) : null}
+
+                  {twoFactorFallbackMode && (
+                    <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800 leading-relaxed">
+                      Running in local sandbox mode (your backend session token is missing or expired). Sign out and sign back in to sync 2FA with the backend database.
                     </div>
                   )}
 

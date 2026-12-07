@@ -4,7 +4,9 @@
  * Automatically attaches JWT session tokens to requests.
  */
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL
+  ? `${String(import.meta.env.VITE_API_URL).replace(/\/$/, '')}/api`
+  : '/api';
 
 export const getAuthToken = (): string | null => {
   return localStorage.getItem('nsez_auth_token');
