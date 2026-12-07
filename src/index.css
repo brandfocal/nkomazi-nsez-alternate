@@ -230,9 +230,6 @@ img.broken-image-fallback {
 /* SC 2.4.7 & 2.4.13 Focus Visible & Focus Appearance */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
 [tabindex]:focus-visible,
 [role="button"]:focus-visible {
   outline: 3px solid #F2AE37 !important;

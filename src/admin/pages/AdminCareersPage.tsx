@@ -718,7 +718,7 @@ export const AdminCareersPage: React.FC = () => {
                   placeholder="e.g. Candidate appointed, closing window lapsed, or position withdrawn..."
                   value={deleteJustification}
                   onChange={(e) => setDeleteJustification(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
+                  className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
                 />
               </div>
             )}

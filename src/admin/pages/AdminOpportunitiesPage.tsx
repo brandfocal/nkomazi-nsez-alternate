@@ -561,7 +561,7 @@ export const AdminOpportunitiesPage: React.FC = () => {
                   placeholder="e.g. Investor has withdrawn application; superseded by new parcel..."
                   value={deletionReason}
                   onChange={e => setDeletionReason(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg p-2.5 text-xs focus:outline-none focus:border-red-500"
+                  className="w-full border border-gray-300 rounded-lg p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
                 />
               </div>
             )}
