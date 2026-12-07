@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { NewsArticleItem, ApprovalRequest, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_NEWS,
@@ -317,96 +318,80 @@ export const AdminNewsPage: React.FC = () => {
       </div>
 
       {/* Articles Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
- <tr className="bg-gray-50 text-gray-600 font-semibold text-xs uppercase tracking-wider">
-                <th className="py-3 px-4">Article</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Source / Author</th>
-                <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filteredArticles.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-8 text-center text-gray-500">
-                    No articles found matching criteria.
-                  </td>
-                </tr>
-              ) : (
-                paginateItems(filteredArticles, currentPage).map((item) => (
- <tr key={item.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="py-3 px-4 max-w-md">
-                      <div className="flex items-start gap-3">
-                        <img
-                          src={item.image}
-                          alt=""
- className="w-12 h-12 rounded-lg object-cover bg-gray-100 shrink-0"
-                        />
-                        <div>
-                          <div className="font-semibold text-gray-900 line-clamp-1">{item.title}</div>
-                          <div className="text-xs text-gray-500 line-clamp-2 mt-0.5">{item.excerpt}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
- <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#023A23]/10 text-[#023A23]">
-                        {item.category}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-xs text-gray-700 font-medium">
-                      {item.authorOrSource}
-                    </td>
-                    <td className="py-3 px-4 text-xs text-gray-500">
-                      <div className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                        <span>{item.date}</span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        {item.link && (
-                          <a
-                            href={item.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
- className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors"
-                            title="Open external media"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
-                        )}
-                        <button
-                          onClick={() => openEditModal(item)}
- className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors"
-                          title="Edit Article"
-                        >
-                          <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteClick(item)}
- className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
-                          title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion'}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filteredArticles.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+      <AdminTableCard
+        columns={[
+          { label: 'Article' },
+          { label: 'Category' },
+          { label: 'Source / Author' },
+          { label: 'Date' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filteredArticles.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No articles found matching criteria."
+      >
+        {paginateItems(filteredArticles, currentPage).map((item) => (
+          <tr key={item.id} className="hover:bg-gray-50/80 transition-colors">
+            <td className="py-3.5 px-4 max-w-md">
+              <div className="flex items-start gap-3">
+                <img
+                  src={item.image}
+                  alt=""
+                  className="w-12 h-12 rounded-lg object-cover bg-gray-100 shrink-0"
+                />
+                <div>
+                  <div className="font-semibold text-[#023A23] line-clamp-1">{item.title}</div>
+                  <div className="text-xs text-gray-500 line-clamp-2 mt-0.5">{item.excerpt}</div>
+                </div>
+              </div>
+            </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#023A23]/10 text-[#023A23]">
+                {item.category}
+              </span>
+            </td>
+            <td className="py-3.5 px-4 text-xs text-gray-700 font-medium">
+              {item.authorOrSource}
+            </td>
+            <td className="py-3.5 px-4 text-xs text-gray-500 whitespace-nowrap">
+              <div className="flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                <span>{item.date}</span>
+              </div>
+            </td>
+            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-1.5">
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors"
+                    title="Open external media"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                <button
+                  onClick={() => openEditModal(item)}
+                  className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+                  title="Edit Article"
+                >
+                  <Edit className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handleDeleteClick(item)}
+                  className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                  title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion'}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
 
       {/* Create / Edit Modal */}
       {isModalOpen && (

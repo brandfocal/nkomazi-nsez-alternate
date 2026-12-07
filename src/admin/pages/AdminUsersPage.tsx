@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { AdminUser, AdminRole, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_USERS,
@@ -382,146 +383,138 @@ export const AdminUsersPage: React.FC = () => {
         </div>
       </div>
 
-      {/* User Roster Cards / Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
- <tr className="bg-gray-50 text-gray-600 font-semibold text-xs uppercase tracking-wider">
-                <th className="py-3 px-4">User</th>
-                <th className="py-3 px-4">Department</th>
-                <th className="py-3 px-4">Assigned Role</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Last Active</th>
-                <th className="py-3 px-4 text-right">RBAC Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {paginateItems(filteredUsers, currentPage).map((u) => {
-                const userStatus = u.status || 'ACTIVE';
-                return (
- <tr key={u.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-3">
- <div className="w-9 h-9 rounded-full bg-[#023A23] text-[#F2AE37] font-bold text-xs flex items-center justify-center shrink-0">
-                          {u.name
-                            .split(' ')
-                            .map((n) => n[0])
-                            .join('')
-                            .substring(0, 2)}
-                        </div>
-                        <div>
-                          <div className="font-semibold text-gray-900 flex items-center gap-1.5">
-                            {u.name}
-                            {u.id === user?.id && (
- <span className="text-[10px] bg-[#023A23]/10 text-[#023A23] px-1.5 py-0.2 rounded font-normal">
-                                You
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-xs text-gray-500 flex items-center gap-1">
-                            <Mail className="w-3 h-3 text-gray-400" />
-                            {u.email}
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-gray-700 text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <Building2 className="w-3.5 h-3.5 text-gray-400" />
-                        {u.department}
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
-                      {u.role === 'SUPER_ADMIN' ? (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#023A23] text-[#F2AE37]">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          Super Admin
-                        </span>
-                      ) : (
- <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
-                          <Shield className="w-3.5 h-3.5 text-gray-400" />
-                          Standard Admin
+      {/* User Roster Table */}
+      <AdminTableCard
+        columns={[
+          { label: 'User' },
+          { label: 'Department' },
+          { label: 'Assigned Role' },
+          { label: 'Status' },
+          { label: 'Last Active' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filteredUsers.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No administrator accounts match your search."
+      >
+        {paginateItems(filteredUsers, currentPage).map((u) => {
+          const userStatus = u.status || 'ACTIVE';
+          return (
+            <tr key={u.id} className="hover:bg-gray-50/80 transition-colors">
+              <td className="py-3.5 px-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#023A23] text-[#F2AE37] font-bold text-xs flex items-center justify-center shrink-0">
+                    {u.name
+                      .split(' ')
+                      .map((n) => n[0])
+                      .join('')
+                      .substring(0, 2)}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-[#023A23] flex items-center gap-1.5">
+                      {u.name}
+                      {u.id === user?.id && (
+                        <span className="text-[10px] bg-[#023A23]/10 text-[#023A23] px-1.5 py-0.5 rounded font-normal">
+                          You
                         </span>
                       )}
-                    </td>
-                    <td className="py-3 px-4">
-                      {userStatus === 'ACTIVE' ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
- <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                          Active
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-red-600">
- <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                          Suspended
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3 px-4 text-xs text-gray-500">
-                      {u.lastLogin || 'Never logged in'}
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      {isSuperAdmin ? (
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => handleOpenEditUser(u)}
-                            className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
-                            title={`Edit ${u.name}`}
-                          >
-                            <Edit className="w-4 h-4" />
-                          </button>
-                          <button
-                            onClick={() => handleOpenResetPassword(u)}
-                            className="p-1.5 text-gray-500 hover:text-[#E77227] hover:bg-[#E77227]/10 rounded-md transition-colors cursor-pointer"
-                            title={`Reset password for ${u.name}`}
-                          >
-                            <KeyRound className="w-4 h-4" />
-                          </button>
-                          {u.id !== user?.id && (
-                            <>
-                              <button
-                                onClick={() => handleToggleRole(u)}
-                                className="text-xs text-gray-600 hover:text-[#023A23] px-2 py-1 rounded hover:bg-gray-100 transition-colors cursor-pointer"
-                              >
-                                Switch to {u.role === 'SUPER_ADMIN' ? 'Standard' : 'Super'}
-                              </button>
-                              <button
-                                onClick={() => handleToggleStatus(u)}
-                                className={`text-xs px-2 py-1 rounded border transition-colors cursor-pointer ${
-                                  userStatus === 'ACTIVE'
-                                    ? 'text-amber-700 hover:bg-amber-50'
-                                    : 'text-emerald-700 hover:bg-emerald-50'
-                                }`}
-                              >
-                                {userStatus === 'ACTIVE' ? 'Suspend' : 'Activate'}
-                              </button>
-                              <button
-                                onClick={() => setDeleteTarget(u)}
-                                className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
-                                title={`Remove ${u.name}`}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-xs text-gray-400 italic">Protected</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filteredUsers.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+                    </div>
+                    <div className="text-xs text-gray-500 flex items-center gap-1">
+                      <Mail className="w-3 h-3 text-gray-400" />
+                      {u.email}
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td className="py-3.5 px-4 text-gray-700 text-xs">
+                <div className="flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-gray-400" />
+                  {u.department}
+                </div>
+              </td>
+              <td className="py-3.5 px-4 whitespace-nowrap">
+                {u.role === 'SUPER_ADMIN' ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#023A23] text-[#F2AE37]">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Super Admin
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+                    <Shield className="w-3.5 h-3.5 text-gray-400" />
+                    Standard Admin
+                  </span>
+                )}
+              </td>
+              <td className="py-3.5 px-4 whitespace-nowrap">
+                {userStatus === 'ACTIVE' ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Active
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-red-600">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                    Suspended
+                  </span>
+                )}
+              </td>
+              <td className="py-3.5 px-4 text-xs text-gray-500 whitespace-nowrap">
+                {u.lastLogin || 'Never logged in'}
+              </td>
+              <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                {isSuperAdmin ? (
+                  <div className="flex items-center justify-end gap-1.5">
+                    <button
+                      onClick={() => handleOpenEditUser(u)}
+                      className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+                      title={`Edit ${u.name}`}
+                    >
+                      <Edit className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => handleOpenResetPassword(u)}
+                      className="p-1.5 text-gray-500 hover:text-[#E77227] hover:bg-[#E77227]/10 rounded-md transition-colors cursor-pointer"
+                      title={`Reset password for ${u.name}`}
+                    >
+                      <KeyRound className="w-4 h-4" />
+                    </button>
+                    {u.id !== user?.id && (
+                      <>
+                        <button
+                          onClick={() => handleToggleRole(u)}
+                          className="text-xs text-gray-600 hover:text-[#023A23] px-2 py-1 rounded hover:bg-gray-100 transition-colors cursor-pointer"
+                        >
+                          Switch to {u.role === 'SUPER_ADMIN' ? 'Standard' : 'Super'}
+                        </button>
+                        <button
+                          onClick={() => handleToggleStatus(u)}
+                          className={`text-xs px-2 py-1 rounded border transition-colors cursor-pointer ${
+                            userStatus === 'ACTIVE'
+                              ? 'text-amber-700 hover:bg-amber-50'
+                              : 'text-emerald-700 hover:bg-emerald-50'
+                          }`}
+                        >
+                          {userStatus === 'ACTIVE' ? 'Suspend' : 'Activate'}
+                        </button>
+                        <button
+                          onClick={() => setDeleteTarget(u)}
+                          className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                          title={`Remove ${u.name}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <span className="text-xs text-gray-400 italic">Protected</span>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </AdminTableCard>
 
       {/* Invite Modal */}
       {isInviteModalOpen && (

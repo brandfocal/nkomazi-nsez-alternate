@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_AUDIT_LOGS,
@@ -286,80 +287,65 @@ export const AdminAuditLogsPage: React.FC = () => {
       </div>
 
       {/* Audit Log Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        {filteredLogs.length === 0 ? (
-          <div className="p-12 text-center">
-            <Activity size={40} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-gray-500 font-medium">No audit events match your search filters.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
- <thead className="bg-gray-50/75 text-xs uppercase font-semibold text-gray-500 tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4 sm:px-6">Timestamp &amp; Host</th>
-                  <th className="py-3.5 px-4">Administrative User</th>
-                  <th className="py-3.5 px-4">Action Event</th>
-                  <th className="py-3.5 px-4">Target Entity &amp; Audit Notes</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100 font-mono text-xs">
-                {paginateItems(filteredLogs, currentPage).map((log) => (
- <tr key={log.id} className="hover:bg-gray-50/75 transition-colors">
-                    <td className="py-4 px-4 sm:px-6 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5 font-semibold text-gray-800">
-                        <Clock size={13} className="text-gray-400" />
-                        <span>{log.timestamp}</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] text-gray-400 mt-1">
-                        <Globe size={11} />
-                        <span>IP: {log.ipAddress || '196.25.1.42'}</span>
-                      </div>
-                    </td>
+      <AdminTableCard
+        columns={[
+          { label: 'Timestamp & Host' },
+          { label: 'Administrative User' },
+          { label: 'Action Event' },
+          { label: 'Target Entity & Audit Notes' }
+        ]}
+        totalItems={filteredLogs.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No audit events match your search filters."
+      >
+        {paginateItems(filteredLogs, currentPage).map((log) => (
+          <tr key={log.id} className="hover:bg-gray-50/80 transition-colors font-mono text-xs">
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <div className="flex items-center gap-1.5 font-semibold text-gray-800">
+                <Clock size={13} className="text-gray-400" />
+                <span>{log.timestamp}</span>
+              </div>
+              <div className="flex items-center gap-1 text-[11px] text-gray-400 mt-1">
+                <Globe size={11} />
+                <span>IP: {log.ipAddress || '196.25.1.42'}</span>
+              </div>
+            </td>
 
-                    <td className="py-4 px-4 whitespace-nowrap" style={{ fontFamily: BODY_FONT }}>
-                      <div className="font-semibold text-gray-900">{log.userName}</div>
-                      <span
-                        className={`inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase ${
-                          log.userRole === 'SUPER_ADMIN'
- ? 'bg-amber-100 text-amber-800'
- : 'bg-emerald-100 text-emerald-800'
-                        }`}
-                      >
-                        {log.userRole.replace('_', ' ')}
-                      </span>
-                    </td>
+            <td className="py-3.5 px-4 whitespace-nowrap" style={{ fontFamily: BODY_FONT }}>
+              <div className="font-semibold text-[#023A23]">{log.userName}</div>
+              <span
+                className={`inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase ${
+                  log.userRole === 'SUPER_ADMIN'
+                    ? 'bg-amber-100 text-amber-800'
+                    : 'bg-emerald-100 text-emerald-800'
+                }`}
+              >
+                {log.userRole.replace('_', ' ')}
+              </span>
+            </td>
 
-                    <td className="py-4 px-4 whitespace-nowrap">
-                      <span
-                        className={`inline-block px-2.5 py-1 rounded-md text-xs font-semibold border ${getActionBadge(
-                          log.action
-                        )}`}
-                      >
-                        {log.action}
-                      </span>
-                    </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span
+                className={`inline-block px-2.5 py-1 rounded-md text-xs font-semibold border ${getActionBadge(
+                  log.action
+                )}`}
+              >
+                {log.action}
+              </span>
+            </td>
 
-                    <td className="py-4 px-4" style={{ fontFamily: BODY_FONT }}>
-                      <div className="text-xs text-gray-700 leading-relaxed font-medium">
-                        {log.target}
-                      </div>
-                      <div className="text-[11px] text-gray-400 font-mono mt-0.5">
-                        Audit ID: {log.id}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filteredLogs.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+            <td className="py-3.5 px-4" style={{ fontFamily: BODY_FONT }}>
+              <div className="text-xs text-gray-700 leading-relaxed font-medium">
+                {log.target}
+              </div>
+              <div className="text-[11px] text-gray-400 font-mono mt-0.5">
+                Audit ID: {log.id}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
     </div>
   );
 };

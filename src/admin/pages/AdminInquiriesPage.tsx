@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { InquiryItem, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_INQUIRIES,
@@ -400,170 +401,152 @@ export const AdminInquiriesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Inquiries List / Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        {filtered.length === 0 ? (
-          <div className="p-12 text-center">
-            <Inbox size={40} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-gray-500 font-medium">No inquiries or leads match your active filters.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
- <thead className="bg-gray-50/75 text-xs uppercase font-semibold text-gray-500 tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4 sm:px-6">Sender &amp; Organisation</th>
-                  <th className="py-3.5 px-4">Subject &amp; Message</th>
-                  <th className="py-3.5 px-4">Type &amp; Priority</th>
-                  <th className="py-3.5 px-4">Status &amp; Assigned</th>
-                  <th className="py-3.5 px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {paginateItems(filtered, currentPage).map((item) => {
-                  const typeBadge = getTypeBadge(item.type);
-                  return (
-                    <tr
-                      key={item.id}
- className={`hover:bg-gray-50/75 transition-colors cursor-pointer ${
- item.status === 'NEW' ? 'bg-amber-50/20 font-medium' : ''
-                      }`}
-                      onClick={() => handleOpenDetail(item)}
+      {/* Inquiries Table */}
+      <AdminTableCard
+        columns={[
+          { label: 'Sender & Organisation' },
+          { label: 'Subject & Message' },
+          { label: 'Type & Priority' },
+          { label: 'Status & Assigned' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filtered.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No inquiries or leads match your active filters."
+      >
+        {paginateItems(filtered, currentPage).map((item) => {
+          const typeBadge = getTypeBadge(item.type);
+          return (
+            <tr
+              key={item.id}
+              className={`hover:bg-gray-50/80 transition-colors cursor-pointer ${
+                item.status === 'NEW' ? 'bg-amber-50/20 font-medium' : ''
+              }`}
+              onClick={() => handleOpenDetail(item)}
+            >
+              <td className="py-3.5 px-4 max-w-xs">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-semibold text-[#023A23]">
+                    {item.name}
+                  </span>
+                  {item.status === 'NEW' && (
+                    <span className="w-2 h-2 rounded-full bg-[#e87326] shrink-0" />
+                  )}
+                </div>
+                {item.company && (
+                  <div className="flex items-center gap-1.5 text-xs text-gray-600 mb-1">
+                    <Building size={13} className="text-[#28B674]" />
+                    <span className="truncate">{item.company}</span>
+                  </div>
+                )}
+                <div className="text-xs text-gray-400 flex items-center gap-2">
+                  <span>{item.email}</span>
+                  <span>•</span>
+                  <span>{item.submittedAt}</span>
+                </div>
+              </td>
+
+              <td className="py-3.5 px-4 max-w-md">
+                <div className="font-medium text-gray-900 line-clamp-1 mb-1">
+                  {item.subject}
+                </div>
+                <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                  {item.message}
+                </p>
+              </td>
+
+              <td className="py-3.5 px-4 whitespace-nowrap">
+                <div className="space-y-1.5">
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${typeBadge.bg}`}
+                  >
+                    {typeBadge.label}
+                  </span>
+                  <div>
+                    <span
+                      className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${getPriorityBadge(
+                        item.priority
+                      )}`}
                     >
-                      <td className="py-4 px-4 sm:px-6 max-w-xs">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span
-                            className="font-semibold text-gray-900"
-                            style={{ fontFamily: HEADING_FONT }}
-                          >
-                            {item.name}
-                          </span>
-                          {item.status === 'NEW' && (
- <span className="w-2 h-2 rounded-full bg-[#e87326] shrink-0" />
-                          )}
-                        </div>
-                        {item.company && (
-                          <div className="flex items-center gap-1.5 text-xs text-gray-600 mb-1">
-                            <Building size={13} className="text-[#28B674]" />
-                            <span className="truncate">{item.company}</span>
-                          </div>
-                        )}
-                        <div className="text-xs text-gray-400 flex items-center gap-2">
-                          <span>{item.email}</span>
-                          <span>•</span>
-                          <span>{item.submittedAt}</span>
-                        </div>
-                      </td>
+                      {item.priority}
+                    </span>
+                  </div>
+                </div>
+              </td>
 
-                      <td className="py-4 px-4 max-w-md">
-                        <div className="font-medium text-gray-900 line-clamp-1 mb-1">
-                          {item.subject}
-                        </div>
-                        <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
-                          {item.message}
-                        </p>
-                      </td>
+              <td className="py-3.5 px-4 whitespace-nowrap">
+                <div className="space-y-1">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
+                      item.status === 'NEW'
+                        ? 'bg-amber-100 text-amber-800'
+                        : item.status === 'IN_REVIEW'
+                        ? 'bg-blue-100 text-blue-800'
+                        : item.status === 'RESPONDED'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : 'bg-gray-100 text-gray-600'
+                    }`}
+                  >
+                    {item.status === 'NEW' && <Clock size={12} />}
+                    {item.status === 'RESPONDED' && <CheckCircle2 size={12} />}
+                    {item.status === 'ARCHIVED' && <Archive size={12} />}
+                    {item.status.replace('_', ' ')}
+                  </span>
+                  <div className="text-[11px] text-gray-400">
+                    {item.assignedTo ? `Assigned: ${item.assignedTo}` : 'Unassigned'}
+                  </div>
+                </div>
+              </td>
 
-                      <td className="py-4 px-4 whitespace-nowrap">
-                        <div className="space-y-1.5">
-                          <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${typeBadge.bg}`}
-                          >
-                            {typeBadge.label}
-                          </span>
-                          <div>
-                            <span
-                              className={`inline-block px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${getPriorityBadge(
-                                item.priority
-                              )}`}
-                            >
-                              {item.priority}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-
-                      <td className="py-4 px-4 whitespace-nowrap">
-                        <div className="space-y-1">
-                          <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
-                              item.status === 'NEW'
- ? 'bg-amber-100 text-amber-800'
-                                : item.status === 'IN_REVIEW'
- ? 'bg-blue-100 text-blue-800'
-                                : item.status === 'RESPONDED'
- ? 'bg-emerald-100 text-emerald-800'
- : 'bg-gray-100 text-gray-600'
-                            }`}
-                          >
-                            {item.status === 'NEW' && <Clock size={12} />}
-                            {item.status === 'RESPONDED' && <CheckCircle2 size={12} />}
-                            {item.status === 'ARCHIVED' && <Archive size={12} />}
-                            {item.status.replace('_', ' ')}
-                          </span>
-                          <div className="text-[11px] text-gray-400">
-                            {item.assignedTo ? `Assigned: ${item.assignedTo}` : 'Unassigned'}
-                          </div>
-                        </div>
-                      </td>
-
-                      <td
-                        className="py-4 px-4 text-right whitespace-nowrap"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => handleOpenDetail(item)}
- className="p-1.5 rounded-lg text-gray-400 hover:text-[#023A23] hover:bg-gray-100 transition-colors"
-                            title="View Full Inquiry"
-                          >
-                            <MessageSquare size={16} />
-                          </button>
-                          <a
-                            href={`mailto:${item.email}?subject=Re: [Nkomazi SEZ] ${encodeURIComponent(
-                              item.subject
-                            )}`}
- className="p-1.5 rounded-lg text-gray-400 hover:text-[#28B674] hover:bg-gray-100 transition-colors"
-                            title="Reply by Email"
-                          >
-                            <Mail size={16} />
-                          </a>
-                          <button
-                            onClick={() =>
-                              handleQuickStatusChange(
-                                item.id,
-                                item.status === 'ARCHIVED' ? 'IN_REVIEW' : 'ARCHIVED'
-                              )
-                            }
- className="p-1.5 rounded-lg text-gray-400 hover:text-amber-600 hover:bg-gray-100 transition-colors"
-                            title={item.status === 'ARCHIVED' ? 'Unarchive' : 'Archive'}
-                          >
-                            <Archive size={16} />
-                          </button>
-                          {isSuperAdmin && (
-                            <button
-                              onClick={() => handleDeleteInquiry(item.id, item.name)}
- className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
-                              title="Delete Record"
-                            >
-                              <Trash2 size={16} />
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filtered.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+              <td
+                className="py-3.5 px-4 text-right whitespace-nowrap"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-end gap-1.5">
+                  <button
+                    onClick={() => handleOpenDetail(item)}
+                    className="p-1.5 rounded-md text-gray-500 hover:text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                    title="View Full Inquiry"
+                  >
+                    <MessageSquare size={16} />
+                  </button>
+                  <a
+                    href={`mailto:${item.email}?subject=Re: [Nkomazi SEZ] ${encodeURIComponent(
+                      item.subject
+                    )}`}
+                    className="p-1.5 rounded-md text-gray-500 hover:text-[#28B674] hover:bg-gray-100 transition-colors"
+                    title="Reply by Email"
+                  >
+                    <Mail size={16} />
+                  </a>
+                  <button
+                    onClick={() =>
+                      handleQuickStatusChange(
+                        item.id,
+                        item.status === 'ARCHIVED' ? 'IN_REVIEW' : 'ARCHIVED'
+                      )
+                    }
+                    className="p-1.5 rounded-md text-gray-500 hover:text-amber-600 hover:bg-gray-100 transition-colors cursor-pointer"
+                    title={item.status === 'ARCHIVED' ? 'Unarchive' : 'Archive'}
+                  >
+                    <Archive size={16} />
+                  </button>
+                  {isSuperAdmin && (
+                    <button
+                      onClick={() => handleDeleteInquiry(item.id, item.name)}
+                      className="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                      title="Delete Record"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  )}
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </AdminTableCard>
 
       {/* Detail Slide-over / Modal */}
       {selectedInquiry && (

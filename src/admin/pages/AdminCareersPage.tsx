@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
 import { CareerItem, ApprovalRequest, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_CAREERS,
@@ -379,140 +380,125 @@ export const AdminCareersPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Career Listings Table / Cards */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        {filtered.length === 0 ? (
-          <div className="p-12 text-center">
-            <Briefcase size={40} className="mx-auto text-gray-300 mb-3" />
-            <p className="text-gray-500 font-medium">No careers or vacancies match your filters.</p>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
- <thead className="bg-gray-50/75 text-xs uppercase font-semibold text-gray-500 tracking-wider">
-                <tr>
-                  <th className="py-3.5 px-4 sm:px-6">Position Details</th>
-                  <th className="py-3.5 px-4">Category &amp; Type</th>
-                  <th className="py-3.5 px-4">Location &amp; Closing</th>
-                  <th className="py-3.5 px-4">Status</th>
-                  <th className="py-3.5 px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {paginateItems(filtered, currentPage).map((item) => (
- <tr key={item.id} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="py-4 px-4 sm:px-6 max-w-md">
-                      <div className="font-semibold text-gray-900 mb-1" style={{ fontFamily: HEADING_FONT }}>
-                        {item.title}
-                      </div>
-                      <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
-                        <Building2 size={13} className="text-[#28B674]" />
-                        <span>{item.department}</span>
-                      </div>
-                      <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
-                        {item.description}
-                      </p>
-                      {item.pdfUrl && (
-                        <a
-                          href={item.pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#023A23] hover:text-[#28B674] mt-2 transition-colors"
-                        >
-                          <FileText size={12} />
-                          <span>View Job Spec / Advert</span>
-                          <ExternalLink size={10} />
-                        </a>
-                      )}
-                    </td>
+      {/* Career Listings Table */}
+      <AdminTableCard
+        columns={[
+          { label: 'Position Details' },
+          { label: 'Category & Type' },
+          { label: 'Location & Closing' },
+          { label: 'Status' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filtered.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No careers or vacancies match your filters."
+      >
+        {paginateItems(filtered, currentPage).map((item) => (
+          <tr key={item.id} className="hover:bg-gray-50/80 transition-colors">
+            <td className="py-3.5 px-4 max-w-md">
+              <div className="font-semibold text-[#023A23] mb-1">
+                {item.title}
+              </div>
+              <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                <Building2 size={13} className="text-[#28B674]" />
+                <span>{item.department}</span>
+              </div>
+              <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
+                {item.description}
+              </p>
+              {item.pdfUrl && (
+                <a
+                  href={item.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#023A23] hover:text-[#28B674] mt-2 transition-colors"
+                >
+                  <FileText size={12} />
+                  <span>View Job Spec / Advert</span>
+                  <ExternalLink size={10} />
+                </a>
+              )}
+            </td>
 
-                    <td className="py-4 px-4 whitespace-nowrap">
-                      <div className="space-y-1.5">
- <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800">
-                          {item.category}
-                        </span>
-                        <div>
- <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600">
-                            {item.type}
-                          </span>
-                        </div>
-                      </div>
-                    </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <div className="space-y-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800">
+                  {item.category}
+                </span>
+                <div>
+                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-600">
+                    {item.type}
+                  </span>
+                </div>
+              </div>
+            </td>
 
-                    <td className="py-4 px-4 whitespace-nowrap">
-                      <div className="space-y-1 text-xs">
-                        <div className="flex items-center gap-1.5 text-gray-700">
-                          <MapPin size={13} className="text-gray-400" />
-                          <span>{item.location}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Clock size={13} className="text-[#F2AE37]" />
-                          <span>Closes: {item.closingDate}</span>
-                        </div>
-                      </div>
-                    </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <div className="space-y-1 text-xs">
+                <div className="flex items-center gap-1.5 text-gray-700">
+                  <MapPin size={13} className="text-gray-400" />
+                  <span>{item.location}</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-gray-500">
+                  <Clock size={13} className="text-[#F2AE37]" />
+                  <span>Closes: {item.closingDate}</span>
+                </div>
+              </div>
+            </td>
 
-                    <td className="py-4 px-4 whitespace-nowrap">
-                      {item.pendingAction ? (
- <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">
-                          <AlertTriangle size={12} />
-                          Pending Delete
-                        </span>
-                      ) : (
-                        <button
-                          onClick={() => handleToggleStatus(item)}
-                          title="Click to toggle status"
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all ${
-                            item.status === 'OPEN'
- ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
- : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
- item.status === 'OPEN' ? 'bg-[#28B674]' : 'bg-gray-400'
-                            }`}
-                          />
-                          {item.status}
-                        </button>
-                      )}
-                    </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              {item.pendingAction ? (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700">
+                  <AlertTriangle size={12} />
+                  Pending Delete
+                </span>
+              ) : (
+                <button
+                  onClick={() => handleToggleStatus(item)}
+                  title="Click to toggle status"
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                    item.status === 'OPEN'
+                      ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      item.status === 'OPEN' ? 'bg-[#28B674]' : 'bg-gray-400'
+                    }`}
+                  />
+                  {item.status}
+                </button>
+              )}
+            </td>
 
-                    <td className="py-4 px-4 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          onClick={() => openEditModal(item)}
- className="p-1.5 rounded-lg text-gray-400 hover:text-[#023A23] hover:bg-gray-100 transition-colors"
-                          title="Edit Position"
-                        >
-                          <Edit size={16} />
-                        </button>
-                        <button
-                          onClick={() => promptDelete(item)}
-                          disabled={!!item.pendingAction}
-                          className={`p-1.5 rounded-lg transition-colors ${
-                            item.pendingAction
-                              ? 'text-gray-300 cursor-not-allowed'
- : 'text-gray-400 hover:text-red-600 hover:bg-red-50'
-                          }`}
-                          title={isSuperAdmin ? 'Delete Vacancy' : 'Request Deletion'}
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filtered.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-1.5">
+                <button
+                  onClick={() => openEditModal(item)}
+                  className="p-1.5 rounded-md text-gray-500 hover:text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                  title="Edit Position"
+                >
+                  <Edit size={16} />
+                </button>
+                <button
+                  onClick={() => promptDelete(item)}
+                  disabled={!!item.pendingAction}
+                  className={`p-1.5 rounded-md transition-colors ${
+                    item.pendingAction
+                      ? 'text-gray-300 cursor-not-allowed'
+                      : 'text-gray-500 hover:text-red-600 hover:bg-red-50 cursor-pointer'
+                  }`}
+                  title={isSuperAdmin ? 'Delete Vacancy' : 'Request Deletion'}
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
 
       {/* Create / Edit Modal */}
       {isModalOpen && (

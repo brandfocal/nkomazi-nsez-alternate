@@ -24,7 +24,8 @@ import {
   INITIAL_AUDIT_LOGS
 } from '../mockData';
 import { TenderItem, ApprovalRequest, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 
 export const AdminTendersPage: React.FC = () => {
   const { user, isSuperAdmin } = useAdminAuth();
@@ -285,82 +286,76 @@ export const AdminTendersPage: React.FC = () => {
       </div>
 
       {/* Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
- <thead className="bg-[#023A23] text-white uppercase text-[10px] tracking-wider font-bold">
-              <tr>
-                <th className="py-3 px-4">Ref Number</th>
-                <th className="py-3 px-4">Tender Title & Scope</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Closing Date</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {paginateItems(filtered, currentPage).map(t => (
- <tr key={t.id} className="hover:bg-gray-50/70 transition-colors">
-                  <td className="py-3.5 px-4 font-bold text-[#023A23]">{t.refNo}</td>
-                  <td className="py-3.5 px-4 font-semibold text-gray-800 max-w-sm">{t.title}</td>
-                  <td className="py-3.5 px-4 text-gray-600">{t.category}</td>
-                  <td className="py-3.5 px-4">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-gray-700">
-                      <Calendar size={13} className="text-gray-400" /> {t.closingDate}
-                    </span>
-                  </td>
-                  <td className="py-3.5 px-4">
-                    {t.status === 'OPEN' && (
- <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                        Open for Bids
-                      </span>
-                    )}
-                    {t.status === 'EVALUATING' && (
- <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F2AE37]/20 text-[#023A23]">
-                        In Evaluation
-                      </span>
-                    )}
-                    {t.status === 'PENDING_APPROVAL' && (
- <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                        Awaiting Approval
-                      </span>
-                    )}
-                    {t.status === 'CLOSED' && (
- <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
-                        Closed
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3.5 px-4 text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        onClick={() => handleStartEdit(t)}
- className="p-1.5 rounded text-gray-600 hover:text-[#023A23] hover:bg-black/5"
-                      >
-                        <Edit2 size={15} />
-                      </button>
-                      <button
-                        onClick={() => {
-                          setDeletionTarget(t);
-                          setDeletionReason('');
-                        }}
- className="p-1.5 rounded text-red-500 hover:text-red-700 hover:bg-red-50"
-                      >
-                        <Trash2 size={15} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filtered.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+      <AdminTableCard
+        columns={[
+          { label: 'Ref Number' },
+          { label: 'Tender Title & Scope' },
+          { label: 'Category' },
+          { label: 'Closing Date' },
+          { label: 'Status' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filtered.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No tenders match your criteria."
+      >
+        {paginateItems(filtered, currentPage).map(t => (
+          <tr key={t.id} className="hover:bg-gray-50/80 transition-colors">
+            <td className="py-3.5 px-4 font-bold text-[#023A23] whitespace-nowrap">{t.refNo}</td>
+            <td className="py-3.5 px-4 font-semibold text-gray-800 max-w-sm">{t.title}</td>
+            <td className="py-3.5 px-4 text-xs text-gray-600">{t.category}</td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700">
+                <Calendar size={13} className="text-gray-400" /> {t.closingDate}
+              </span>
+            </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              {t.status === 'OPEN' && (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  Open for Bids
+                </span>
+              )}
+              {t.status === 'EVALUATING' && (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F2AE37]/20 text-[#023A23]">
+                  In Evaluation
+                </span>
+              )}
+              {t.status === 'PENDING_APPROVAL' && (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                  Awaiting Approval
+                </span>
+              )}
+              {t.status === 'CLOSED' && (
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700">
+                  Closed
+                </span>
+              )}
+            </td>
+            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-1.5">
+                <button
+                  onClick={() => handleStartEdit(t)}
+                  title="Edit Tender"
+                  className="p-1.5 rounded-md text-gray-500 hover:text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                >
+                  <Edit2 size={15} />
+                </button>
+                <button
+                  onClick={() => {
+                    setDeletionTarget(t);
+                    setDeletionReason('');
+                  }}
+                  title={isSuperAdmin ? 'Delete Tender' : 'Request Deletion'}
+                  className="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
 
       {/* ─── Modal Form ──────────────────────────────────────────────── */}
       {(isCreateOpen || editingItem) && (

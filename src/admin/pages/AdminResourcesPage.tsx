@@ -6,7 +6,8 @@ import {
   ApprovalRequest,
   AuditLog,
 } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 import {
   STORAGE_KEYS,
   INITIAL_RESOURCES,
@@ -267,92 +268,76 @@ export const AdminResourcesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Table / Grid */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
- <tr className="bg-gray-50 text-gray-600 font-semibold text-xs uppercase tracking-wider">
-                <th className="py-3 px-4">Document Title</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Format & Size</th>
-                <th className="py-3 px-4">Downloads</th>
-                <th className="py-3 px-4">Last Updated</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filteredResources.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-8 text-center text-gray-500">
-                    No documentation found matching criteria.
-                  </td>
-                </tr>
-              ) : (
-                paginateItems(filteredResources, currentPage).map((item) => (
- <tr key={item.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="py-3 px-4">
-                      <div className="flex items-start gap-3">
- <div className="p-2 bg-[#023A23]/10 text-[#023A23] rounded-lg shrink-0 mt-0.5">
-                          <FileText className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-semibold text-gray-900">{item.title}</div>
-                          {item.description && (
-                            <div className="text-xs text-gray-500 line-clamp-1">{item.description}</div>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4">
- <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#023A23]/10 text-[#023A23]">
-                        {item.category}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="text-xs text-gray-700 font-medium">
-                        {item.format} • {item.fileSize}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4">
-                      <div className="flex items-center gap-1.5 text-gray-600 text-xs">
-                        <Download className="w-3.5 h-3.5 text-gray-400" />
-                        <span>{item.downloadsCount.toLocaleString()}</span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-xs text-gray-500">
-                      {item.updatedAt}
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        <button
-                          onClick={() => openEditModal(item)}
- className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors"
-                          title="Edit Document Info"
-                        >
-                          <Edit className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteClick(item)}
- className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
-                          title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion'}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filteredResources.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+      {/* Table */}
+      <AdminTableCard
+        columns={[
+          { label: 'Document Title' },
+          { label: 'Category' },
+          { label: 'Format & Size' },
+          { label: 'Downloads' },
+          { label: 'Last Updated' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filteredResources.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No documentation found matching criteria."
+      >
+        {paginateItems(filteredResources, currentPage).map((item) => (
+          <tr key={item.id} className="hover:bg-gray-50/80 transition-colors">
+            <td className="py-3.5 px-4">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-[#023A23]/10 text-[#023A23] rounded-lg shrink-0 mt-0.5">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="font-semibold text-[#023A23]">{item.title}</div>
+                  {item.description && (
+                    <div className="text-xs text-gray-500 line-clamp-1">{item.description}</div>
+                  )}
+                </div>
+              </div>
+            </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#023A23]/10 text-[#023A23]">
+                {item.category}
+              </span>
+            </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span className="text-xs text-gray-700 font-medium">
+                {item.format} • {item.fileSize}
+              </span>
+            </td>
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <div className="flex items-center gap-1.5 text-gray-600 text-xs">
+                <Download className="w-3.5 h-3.5 text-gray-400" />
+                <span>{item.downloadsCount.toLocaleString()}</span>
+              </div>
+            </td>
+            <td className="py-3.5 px-4 text-xs text-gray-500 whitespace-nowrap">
+              {item.updatedAt}
+            </td>
+            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-1.5">
+                <button
+                  onClick={() => openEditModal(item)}
+                  className="p-1.5 text-gray-500 hover:text-[#023A23] hover:bg-gray-100 rounded-md transition-colors cursor-pointer"
+                  title="Edit Document Info"
+                >
+                  <Edit className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => handleDeleteClick(item)}
+                  className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                  title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion'}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
 
       {/* Edit / Create Modal */}
       {isModalOpen && (

@@ -23,7 +23,8 @@ import {
   INITIAL_AUDIT_LOGS
 } from '../mockData';
 import { OpportunityItem, ApprovalRequest, AuditLog } from '../types';
-import { AdminPagination, paginateItems } from '../components/AdminPagination';
+import { paginateItems } from '../components/AdminPagination';
+import { AdminTableCard } from '../components/AdminTable';
 
 export const AdminOpportunitiesPage: React.FC = () => {
   const { user, isSuperAdmin } = useAdminAuth();
@@ -329,92 +330,76 @@ export const AdminOpportunitiesPage: React.FC = () => {
       </div>
 
       {/* Opportunities Data Table */}
- <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
- <thead className="bg-[#023A23] text-white uppercase text-[10px] tracking-wider font-bold">
-              <tr>
-                <th className="py-3 px-4">Opportunity</th>
-                <th className="py-3 px-4">Sector</th>
-                <th className="py-3 px-4">Value / Size</th>
-                <th className="py-3 px-4">Location</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filtered.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-8 text-center text-gray-400">
-                    No investment opportunities match your criteria.
-                  </td>
-                </tr>
-              ) : (
-                paginateItems(filtered, currentPage).map(opp => (
- <tr key={opp.id} className="hover:bg-gray-50/70 transition-colors">
-                    <td className="py-3.5 px-4 font-semibold text-[#023A23] max-w-xs">
-                      <div>{opp.title}</div>
-                      <div className="text-[11px] text-gray-400 line-clamp-1 mt-0.5 font-normal">
-                        {opp.description}
-                      </div>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span className="text-[11px] font-semibold text-gray-700">
-                        {opp.sector}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="font-bold text-[#023A23]">{opp.investmentValue}</div>
-                      <div className="text-[11px] text-gray-400">{opp.hectares}</div>
-                    </td>
-                    <td className="py-3.5 px-4 text-gray-600">{opp.location}</td>
-                    <td className="py-3.5 px-4">
-                      {opp.status === 'ACTIVE' && (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                          <CheckCircle2 size={11} /> Live Active
-                        </span>
-                      )}
-                      {opp.status === 'PENDING_APPROVAL' && (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                          <Clock size={11} /> Awaiting Sign-off
-                        </span>
-                      )}
-                      {opp.status === 'DRAFT' && (
- <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
-                          Draft
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <button
-                          onClick={() => handleStartEdit(opp)}
-                          title="Edit Opportunity"
- className="p-1.5 rounded text-gray-600 hover:text-[#023A23] hover:bg-black/5 transition-colors"
-                        >
-                          <Edit2 size={15} />
-                        </button>
-                        <button
-                          onClick={() => handleDeleteClick(opp)}
-                          title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion Approval'}
- className="p-1.5 rounded text-red-500 hover:text-red-700 hover:bg-red-50 transition-colors"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
+      <AdminTableCard
+        columns={[
+          { label: 'Opportunity' },
+          { label: 'Sector' },
+          { label: 'Value / Size' },
+          { label: 'Location' },
+          { label: 'Status' },
+          { label: 'Actions', align: 'right' }
+        ]}
+        totalItems={filtered.length}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        emptyMessage="No investment opportunities match your criteria."
+      >
+        {paginateItems(filtered, currentPage).map(opp => (
+          <tr key={opp.id} className="hover:bg-gray-50/80 transition-colors">
+            <td className="py-3.5 px-4 font-semibold text-[#023A23] max-w-xs">
+              <div>{opp.title}</div>
+              <div className="text-xs text-gray-500 line-clamp-1 mt-0.5 font-normal">
+                {opp.description}
+              </div>
+            </td>
+            <td className="py-3.5 px-4">
+              <span className="text-xs font-semibold text-gray-700">
+                {opp.sector}
+              </span>
+            </td>
+            <td className="py-3.5 px-4">
+              <div className="font-bold text-[#023A23]">{opp.investmentValue}</div>
+              <div className="text-xs text-gray-500">{opp.hectares}</div>
+            </td>
+            <td className="py-3.5 px-4 text-xs text-gray-600">{opp.location}</td>
+            <td className="py-3.5 px-4">
+              {opp.status === 'ACTIVE' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <CheckCircle2 size={11} /> Live Active
+                </span>
               )}
-            </tbody>
-          </table>
-        </div>
-        <AdminPagination
-          currentPage={currentPage}
-          totalItems={filtered.length}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+              {opp.status === 'PENDING_APPROVAL' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                  <Clock size={11} /> Awaiting Sign-off
+                </span>
+              )}
+              {opp.status === 'DRAFT' && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700">
+                  Draft
+                </span>
+              )}
+            </td>
+            <td className="py-3.5 px-4 text-right whitespace-nowrap">
+              <div className="flex items-center justify-end gap-1.5">
+                <button
+                  onClick={() => handleStartEdit(opp)}
+                  title="Edit Opportunity"
+                  className="p-1.5 rounded-md text-gray-500 hover:text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                >
+                  <Edit2 size={15} />
+                </button>
+                <button
+                  onClick={() => handleDeleteClick(opp)}
+                  title={isSuperAdmin ? 'Permanently Delete' : 'Request Deletion Approval'}
+                  className="p-1.5 rounded-md text-gray-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </AdminTableCard>
 
       {/* ─── Create / Edit Modal ────────────────────────────────────────── */}
       {(isCreateOpen || editingItem) && (
