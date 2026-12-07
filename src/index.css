@@ -236,6 +236,21 @@ button:focus-visible,
   outline-offset: 2px !important;
 }
 
+/* Admin Portal & Login: single clean green border on focus (no double ring/outline) */
+.admin-portal input:focus,
+.admin-portal input:focus-visible,
+.admin-portal select:focus,
+.admin-portal select:focus-visible,
+.admin-portal textarea:focus,
+.admin-portal textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: #28B674 !important;
+}
+
 /* SC 2.4.11 Focus Not Obscured (Minimum): offset fixed navbar + top banner */
 [id],
 section,

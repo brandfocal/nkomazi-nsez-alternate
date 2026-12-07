@@ -270,7 +270,7 @@ export const AdminLayout: React.FC = () => {
   ];
 
   return (
- <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F4F6F4] text-[#1A2621] flex flex-col lg:flex-row font-['Poppins',system-ui,sans-serif]">
+ <div className="admin-portal min-h-screen lg:h-screen lg:overflow-hidden bg-[#F4F6F4] text-[#1A2621] flex flex-col lg:flex-row font-['Poppins',system-ui,sans-serif]">
       {/* ─── Mobile Header ─────────────────────────────────────────── */}
       <header className="lg:hidden bg-[#023A23] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
         <Link to="/admin" className="flex items-center gap-2.5 no-underline">
