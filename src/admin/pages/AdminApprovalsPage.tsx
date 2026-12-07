@@ -31,6 +31,8 @@ import {
   Layers,
   ArrowRight,
   Filter,
+  Search,
+  Download,
 } from 'lucide-react';
 
 export const AdminApprovalsPage: React.FC = () => {
@@ -41,11 +43,14 @@ export const AdminApprovalsPage: React.FC = () => {
   );
 
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [itemTypeFilter, setItemTypeFilter] = useState<string>('ALL');
+  const [actionFilter, setActionFilter] = useState<string>('ALL');
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [filterStatus]);
+  }, [filterStatus, searchQuery, itemTypeFilter, actionFilter]);
   const [activeItem, setActiveItem] = useState<ApprovalRequest | null>(null);
   const [rejectReason, setRejectReason] = useState('');
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
@@ -182,9 +187,110 @@ export const AdminApprovalsPage: React.FC = () => {
   };
 
   const filteredApprovals = approvals.filter((a) => {
-    if (filterStatus === 'ALL') return true;
-    return a.status === filterStatus;
+    const matchesStatus = filterStatus === 'ALL' || a.status === filterStatus;
+    const matchesType = itemTypeFilter === 'ALL' || a.itemType === itemTypeFilter;
+    const matchesAction = actionFilter === 'ALL' || a.action === actionFilter;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      q === '' ||
+      a.itemTitle.toLowerCase().includes(q) ||
+      a.requestedBy.toLowerCase().includes(q) ||
+      a.requestedByEmail.toLowerCase().includes(q) ||
+      a.reason.toLowerCase().includes(q) ||
+      a.id.toLowerCase().includes(q);
+    return matchesStatus && matchesType && matchesAction && matchesSearch;
   });
+
+  const escapeHtml = (str: string) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const handleExportPDF = () => {
+    const printWindow = window.open('', '_blank', 'width=1024,height=768');
+    if (!printWindow) {
+      alert('Please allow pop-ups to export the Approval Centre report as PDF.');
+      return;
+    }
+
+    const generatedAt = new Date().toLocaleString('en-ZA');
+    const rowsHtml =
+      filteredApprovals.length === 0
+        ? `<tr><td colspan="7" style="text-align:center;padding:24px;color:#6b7280;">No approval requests match the current filters.</td></tr>`
+        : filteredApprovals
+            .map(
+              (req) => `
+          <tr>
+            <td>${escapeHtml(req.id)}</td>
+            <td><strong>${escapeHtml(req.itemTitle)}</strong><br/><span style="color:#6b7280;font-size:11px;">${escapeHtml(req.reason)}</span></td>
+            <td>${escapeHtml(req.itemType)}</td>
+            <td>${escapeHtml(req.action)}</td>
+            <td>${escapeHtml(req.status)}</td>
+            <td>${escapeHtml(req.requestedBy)}<br/><span style="color:#6b7280;font-size:11px;">${escapeHtml(req.requestedAt)}</span></td>
+            <td>${req.reviewedBy ? `${escapeHtml(req.reviewedBy)}<br/><span style="color:#6b7280;font-size:11px;">${escapeHtml(req.reviewedAt || '')}</span>` : '—'}</td>
+          </tr>
+        `
+            )
+            .join('');
+
+    printWindow.document.write(`
+      <!doctype html>
+      <html>
+        <head>
+          <meta charset="utf-8" />
+          <title>Mpumalanga Nkomazi SEZ — Approval Centre Report</title>
+          <style>
+            body { font-family: 'Poppins', Arial, sans-serif; color: #111827; margin: 32px; }
+            .header { border-bottom: 3px solid #023A23; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+            .title { font-size: 20px; font-weight: 700; color: #023A23; margin: 0; }
+            .subtitle { font-size: 12px; color: #4b5563; margin: 4px 0 0; }
+            .meta { text-align: right; font-size: 11px; color: #4b5563; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th { background: #023A23; color: #ffffff; text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+            td { border-bottom: 1px solid #e5e7eb; padding: 9px 10px; vertical-align: top; }
+            tr:nth-child(even) td { background: #f9fafb; }
+            @media print { body { margin: 16px; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <h1 class="title">Mpumalanga Nkomazi SEZ — Governance &amp; Approval Centre</h1>
+              <p class="subtitle">Dual-Control Sign-Off Report (${filteredApprovals.length} record${filteredApprovals.length === 1 ? '' : 's'})</p>
+            </div>
+            <div class="meta">
+              <div>Generated: ${escapeHtml(generatedAt)}</div>
+              <div>By: ${escapeHtml(user?.name || 'Administrator')}</div>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Item &amp; Justification</th>
+                <th>Module</th>
+                <th>Action</th>
+                <th>Status</th>
+                <th>Requested By</th>
+                <th>Reviewed By</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 250);
+            };
+          </script>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+  };
 
   const pendingCount = approvals.filter((a) => a.status === 'PENDING').length;
 
@@ -195,7 +301,7 @@ export const AdminApprovalsPage: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-[#023A23]">
-              Governance & Approval Center
+              Governance &amp; Approval Centre
             </h1>
             {pendingCount > 0 && (
  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F2AE37]/25 text-[#023A23]">
@@ -208,26 +314,82 @@ export const AdminApprovalsPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Status Filter Tabs */}
- <div className="flex items-center bg-white p-1 rounded-lg shadow-sm">
-          {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setFilterStatus(tab)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                filterStatus === tab
- ? 'bg-[#023A23] text-white shadow-xs'
- : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
-              }`}
-            >
-              {tab.charAt(0) + tab.slice(1).toLowerCase()}
-              {tab === 'PENDING' && pendingCount > 0 && (
- <span className="ml-1.5 px-1.5 py-0.2 bg-amber-400 text-[#081B12] rounded-full text-[10px] font-bold">
-                  {pendingCount}
-                </span>
-              )}
-            </button>
-          ))}
+        <div className="flex items-center gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={handleExportPDF}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#023A23] hover:bg-[#023A23]/90 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+          >
+            <Download className="w-4 h-4 text-[#28B674]" />
+            <span>Export via PDF</span>
+          </button>
+
+          {/* Status Filter Tabs */}
+          <div className="flex items-center bg-white p-1 rounded-lg shadow-sm">
+            {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setFilterStatus(tab)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  filterStatus === tab
+                    ? 'bg-[#023A23] text-white shadow-xs'
+                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                }`}
+              >
+                {tab.charAt(0) + tab.slice(1).toLowerCase()}
+                {tab === 'PENDING' && pendingCount > 0 && (
+                  <span className="ml-1.5 px-1.5 py-0.2 bg-amber-400 text-[#081B12] rounded-full text-[10px] font-bold">
+                    {pendingCount}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Search & Filter Toolbar */}
+      <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            placeholder="Search by title, requester, justification, or request ID..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-1.5 text-xs text-gray-500">
+            <Filter className="w-3.5 h-3.5 text-gray-400" />
+            <span className="font-medium">Filter:</span>
+          </div>
+          <select
+            aria-label="Filter by module"
+            value={itemTypeFilter}
+            onChange={(e) => setItemTypeFilter(e.target.value)}
+            className="px-3 py-2 border border-gray-300 rounded-lg text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+          >
+            <option value="ALL">All Modules</option>
+            <option value="OPPORTUNITY">Opportunities</option>
+            <option value="TENDER">Tenders</option>
+            <option value="RESOURCE">Resources</option>
+            <option value="NEWS">News &amp; Media</option>
+            <option value="CAREER">Careers</option>
+          </select>
+
+          <select
+            aria-label="Filter by action"
+            value={actionFilter}
+            onChange={(e) => setActionFilter(e.target.value)}
+            className="px-3 py-2 border border-gray-300 rounded-lg text-xs font-medium text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+          >
+            <option value="ALL">All Actions</option>
+            <option value="DELETE">Delete Requests</option>
+            <option value="PUBLISH">Publish Requests</option>
+          </select>
         </div>
       </div>
 

@@ -132,7 +132,7 @@ export const AdminLayout: React.FC = () => {
     },
     {
       to: '/admin/approvals',
-      label: 'Approval Center',
+      label: 'Approval Centre',
       icon: CheckSquare,
       badge: pendingCount > 0 ? pendingCount : null
     },
@@ -147,13 +147,13 @@ export const AdminLayout: React.FC = () => {
       icon: Inbox,
       badge: unreadInquiriesCount > 0 ? unreadInquiriesCount : null
     },
-    {
-      to: '/admin/audit-logs',
-      label: 'Audit Trail & Compliance',
-      icon: ShieldCheck
-    },
     ...(isSuperAdmin
       ? [
+        {
+          to: '/admin/audit-logs',
+          label: 'Audit Trail & Compliance',
+          icon: ShieldCheck
+        },
         {
           to: '/admin/users',
           label: 'Admins & Permissions',

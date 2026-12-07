@@ -150,6 +150,22 @@ export const AdminAuditLogsPage: React.FC = () => {
  return 'bg-blue-50 text-blue-700 ';
   };
 
+  if (!isSuperAdmin) {
+    return (
+      <div className="bg-white rounded-2xl shadow-sm p-10 text-center max-w-lg mx-auto mt-10" style={{ fontFamily: BODY_FONT }}>
+        <div className="w-14 h-14 rounded-full bg-amber-50 text-[#E77227] flex items-center justify-center mx-auto mb-4">
+          <Lock size={26} />
+        </div>
+        <h1 className="text-xl font-bold text-[#023A23] mb-2" style={{ fontFamily: HEADING_FONT }}>
+          Super Administrator Access Required
+        </h1>
+        <p className="text-sm text-gray-600 m-0">
+          The Audit Trail &amp; Compliance section is restricted to Super Administrators in accordance with internal governance policies.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6" style={{ fontFamily: BODY_FONT }}>
       {/* Header Banner */}
