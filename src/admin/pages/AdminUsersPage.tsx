@@ -29,6 +29,8 @@ import {
   AlertTriangle,
   Edit,
   KeyRound,
+  ShieldAlert,
+  ShieldOff,
 } from 'lucide-react';
 
 export const AdminUsersPage: React.FC = () => {
@@ -93,22 +95,51 @@ export const AdminUsersPage: React.FC = () => {
 
   useEffect(() => {
     if (!isSuperAdmin) return;
-    apiClient.getUsers().then((data) => {
-      if (Array.isArray(data) && data.length > 0) {
-        const mapped: AdminUser[] = data.map((u: any) => ({
-          id: u.id,
-          name: u.name,
-          email: u.email,
-          role: u.role,
-          department: u.department || 'Operations',
-          status: u.status === 'SUSPENDED' ? 'INACTIVE' : 'ACTIVE',
-          lastLogin: u.lastLogin || 'Active'
-        }));
-        setUsers(mapped);
-        saveToStorage(STORAGE_KEYS.USERS, mapped);
-      }
-    }).catch(() => {});
+    const fetchUsers = () => {
+      apiClient.getUsers().then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped: AdminUser[] = data.map((u: any) => ({
+            id: u.id,
+            name: u.name,
+            email: u.email,
+            role: u.role,
+            department: u.department || 'Operations',
+            status: u.status === 'SUSPENDED' ? 'INACTIVE' : 'ACTIVE',
+            lastLogin: u.lastLogin || 'Active',
+            twoFactorEnabled: Boolean(u.twoFactorEnabled),
+          }));
+          setUsers(mapped);
+          saveToStorage(STORAGE_KEYS.USERS, mapped);
+        }
+      }).catch(() => {});
+    };
+
+    fetchUsers();
+    window.addEventListener('nkomazi_storage_update', fetchUsers);
+    return () => window.removeEventListener('nkomazi_storage_update', fetchUsers);
   }, [isSuperAdmin]);
+
+  const handleResetUserTwoFactor = async (targetUser: AdminUser) => {
+    if (!isSuperAdmin) {
+      alert('Only Super Administrators can reset 2FA.');
+      return;
+    }
+    if (!window.confirm(`Reset Two-Factor Authentication for ${targetUser.name} (${targetUser.email})? They will need to set up 2FA again.`)) {
+      return;
+    }
+    try {
+      await apiClient.adminResetUserTwoFactor(targetUser.id);
+      const updated = users.map((u) =>
+        u.id === targetUser.id ? { ...u, twoFactorEnabled: false } : u
+      );
+      updateUsers(
+        updated,
+        `Reset Two-Factor Authentication for ${targetUser.name} (${targetUser.email})`
+      );
+    } catch (err: any) {
+      alert(err?.message || 'Failed to reset 2FA for this administrator.');
+    }
+  };
 
   const handleToggleStatus = (targetUser: AdminUser) => {
     if (!isSuperAdmin) {
@@ -378,8 +409,18 @@ export const AdminUsersPage: React.FC = () => {
             className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
           />
         </div>
-        <div className="text-xs text-gray-500 hidden md:block">
-          Showing <strong>{filteredUsers.length}</strong> active & registered staff
+        <div className="text-xs text-gray-500 hidden md:flex items-center gap-3">
+          <span>
+            <strong className="text-emerald-700">{users.filter((u) => u.twoFactorEnabled).length}</strong> 2FA Activated
+          </span>
+          <span className="text-gray-300">•</span>
+          <span>
+            <strong className="text-amber-700">{users.filter((u) => !u.twoFactorEnabled).length}</strong> Not Activated
+          </span>
+          <span className="text-gray-300">|</span>
+          <span>
+            Showing <strong>{filteredUsers.length}</strong> staff
+          </span>
         </div>
       </div>
 
@@ -389,6 +430,7 @@ export const AdminUsersPage: React.FC = () => {
           { label: 'User' },
           { label: 'Department' },
           { label: 'Assigned Role' },
+          { label: '2FA Status' },
           { label: 'Status' },
           { label: 'Last Active' },
           { label: 'Actions', align: 'right' }
@@ -434,6 +476,19 @@ export const AdminUsersPage: React.FC = () => {
                 </div>
               </td>
               <td className="py-3.5 px-4 whitespace-nowrap">
+                {u.twoFactorEnabled ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    Activated
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
+                    Not Activated
+                  </span>
+                )}
+              </td>
+              <td className="py-3.5 px-4 whitespace-nowrap">
                 {u.role === 'SUPER_ADMIN' ? (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#023A23] text-[#F2AE37]">
                     <ShieldCheck className="w-3.5 h-3.5" />
@@ -443,6 +498,19 @@ export const AdminUsersPage: React.FC = () => {
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
                     <Shield className="w-3.5 h-3.5 text-gray-400" />
                     Standard Admin
+                  </span>
+                )}
+              </td>
+              <td className="py-3.5 px-4 whitespace-nowrap">
+                {u.twoFactorEnabled ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    Activated
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                    <ShieldAlert className="w-3.5 h-3.5 text-amber-600" />
+                    Not Activated
                   </span>
                 )}
               </td>
@@ -479,6 +547,15 @@ export const AdminUsersPage: React.FC = () => {
                     >
                       <KeyRound className="w-4 h-4" />
                     </button>
+                    {u.twoFactorEnabled && (
+                      <button
+                        onClick={() => handleResetUserTwoFactor(u)}
+                        className="p-1.5 text-gray-500 hover:text-amber-700 hover:bg-amber-50 rounded-md transition-colors cursor-pointer"
+                        title={`Reset 2FA for ${u.name}`}
+                      >
+                        <ShieldOff className="w-4 h-4" />
+                      </button>
+                    )}
                     {u.id !== user?.id && (
                       <>
                         <button

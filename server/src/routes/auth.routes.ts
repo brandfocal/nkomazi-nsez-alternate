@@ -1,9 +1,11 @@
 import { Router, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import QRCode from 'qrcode';
 import { prisma } from '../db.js';
 import { authenticateToken, AuthenticatedRequest } from '../middleware/auth.js';
 import { sendPasswordResetEmail } from '../services/mailer.js';
+import { generateTotpSecret, buildOtpAuthUri, verifyTotpToken } from '../services/totp.js';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'nkomazi_sez_super_secret_jwt_key_2026_gov_za';
@@ -39,6 +41,24 @@ router.post('/login', async (req, res): Promise<void> => {
     // Role override for demo if provided
     const effectiveRole = role || user.role;
 
+    if (user.twoFactorEnabled && user.twoFactorSecret) {
+      const tempToken = jwt.sign(
+        {
+          id: user.id,
+          email: user.email,
+          role: effectiveRole,
+          purpose: '2fa-challenge',
+        },
+        JWT_SECRET,
+        { expiresIn: '5m' }
+      );
+      res.json({
+        requiresTwoFactor: true,
+        tempToken,
+      });
+      return;
+    }
+
     const token = jwt.sign(
       {
         id: user.id,
@@ -59,6 +79,7 @@ router.post('/login', async (req, res): Promise<void> => {
         name: user.name,
         department: user.department,
         role: effectiveRole,
+        twoFactorEnabled: user.twoFactorEnabled,
       },
     });
   } catch (error) {
@@ -69,7 +90,185 @@ router.post('/login', async (req, res): Promise<void> => {
 
 // GET /api/auth/me
 router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
-  res.json({ user: req.user });
+  try {
+    const dbUser = await prisma.user.findUnique({
+      where: { id: req.user!.id },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        department: true,
+        role: true,
+        twoFactorEnabled: true,
+      },
+    });
+    res.json({ user: dbUser || req.user });
+  } catch {
+    res.json({ user: req.user });
+  }
+});
+
+// POST /api/auth/login/verify-2fa
+router.post('/login/verify-2fa', async (req, res): Promise<void> => {
+  try {
+    const { tempToken, code } = req.body;
+    if (!tempToken || !code) {
+      res.status(400).json({ error: 'Verification token and 6-digit code are required.' });
+      return;
+    }
+
+    let decoded: any;
+    try {
+      decoded = jwt.verify(String(tempToken), JWT_SECRET);
+    } catch {
+      res.status(401).json({ error: '2FA session expired. Please sign in again.' });
+      return;
+    }
+
+    if (decoded?.purpose !== '2fa-challenge' || !decoded?.id) {
+      res.status(401).json({ error: 'Invalid 2FA verification token.' });
+      return;
+    }
+
+    const user = await prisma.user.findUnique({ where: { id: decoded.id } });
+    if (!user || !user.twoFactorEnabled || !user.twoFactorSecret) {
+      res.status(400).json({ error: '2FA is not enabled for this account.' });
+      return;
+    }
+
+    if (!verifyTotpToken(user.twoFactorSecret, String(code))) {
+      res.status(401).json({ error: 'Invalid 6-digit authenticator code.' });
+      return;
+    }
+
+    const effectiveRole = decoded.role || user.role;
+    const token = jwt.sign(
+      {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        department: user.department,
+        role: effectiveRole,
+      },
+      JWT_SECRET,
+      { expiresIn: '8h' }
+    );
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'LOGIN_2FA_VERIFIED',
+        target: user.email,
+        userEmail: user.email,
+        userName: user.name,
+        role: effectiveRole,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: 'Admin authenticated with TOTP 2FA',
+      },
+    });
+
+    res.json({
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        department: user.department,
+        role: effectiveRole,
+        twoFactorEnabled: user.twoFactorEnabled,
+      },
+    });
+  } catch (error) {
+    console.error('2FA login verification error:', error);
+    res.status(500).json({ error: 'Failed to verify 2FA code.' });
+  }
+});
+
+// POST /api/auth/2fa/setup (Authenticated Admin — generates QR & secret)
+router.post('/2fa/setup', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const secret = generateTotpSecret();
+    const otpauthUrl = buildOtpAuthUri(req.user!.email, secret);
+    const qrCodeDataUrl = await QRCode.toDataURL(otpauthUrl, { width: 220, margin: 1 });
+
+    res.json({ secret, otpauthUrl, qrCodeDataUrl });
+  } catch (error) {
+    console.error('2FA setup error:', error);
+    res.status(500).json({ error: 'Failed to initialize 2FA setup.' });
+  }
+});
+
+// POST /api/auth/2fa/enable (Authenticated Admin — verifies code & activates 2FA)
+router.post('/2fa/enable', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { secret, code } = req.body;
+    if (!secret || !code) {
+      res.status(400).json({ error: 'Secret key and 6-digit authenticator code are required.' });
+      return;
+    }
+
+    if (!verifyTotpToken(String(secret), String(code))) {
+      res.status(400).json({ error: 'Invalid 6-digit code. Please check your authenticator app and try again.' });
+      return;
+    }
+
+    await prisma.user.update({
+      where: { id: req.user!.id },
+      data: {
+        twoFactorEnabled: true,
+        twoFactorSecret: String(secret),
+      },
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'ENABLE_2FA',
+        target: req.user!.email,
+        userEmail: req.user!.email,
+        userName: req.user!.name,
+        role: req.user!.role,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: 'Activated TOTP Two-Factor Authentication',
+      },
+    });
+
+    res.json({ twoFactorEnabled: true, message: 'Two-factor authentication activated.' });
+  } catch (error) {
+    console.error('2FA enable error:', error);
+    res.status(500).json({ error: 'Failed to activate 2FA.' });
+  }
+});
+
+// POST /api/auth/2fa/disable (Authenticated Admin — disables own 2FA)
+router.post('/2fa/disable', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    await prisma.user.update({
+      where: { id: req.user!.id },
+      data: {
+        twoFactorEnabled: false,
+        twoFactorSecret: null,
+      },
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'DISABLE_2FA',
+        target: req.user!.email,
+        userEmail: req.user!.email,
+        userName: req.user!.name,
+        role: req.user!.role,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: 'Disabled TOTP Two-Factor Authentication',
+      },
+    });
+
+    res.json({ twoFactorEnabled: false, message: 'Two-factor authentication disabled.' });
+  } catch (error) {
+    console.error('2FA disable error:', error);
+    res.status(500).json({ error: 'Failed to disable 2FA.' });
+  }
 });
 
 // POST /api/auth/forgot-password

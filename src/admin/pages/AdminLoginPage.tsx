@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, KeyRound } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { AdminRole } from '../types';
 
 export const AdminLoginPage: React.FC = () => {
-  const { login } = useAdminAuth();
+  const { login, verifyTwoFactor } = useAdminAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -13,6 +13,10 @@ export const AdminLoginPage: React.FC = () => {
   const [roleSelection, setRoleSelection] = useState<AdminRole>('SUPER_ADMIN');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // 2FA Challenge State
+  const [twoFactorTempToken, setTwoFactorTempToken] = useState<string | null>(null);
+  const [totpCode, setTotpCode] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,10 +28,34 @@ export const AdminLoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      await login(email, password, roleSelection);
-      navigate('/admin');
+      const res = await login(email, password, roleSelection);
+      if (res.requiresTwoFactor && res.tempToken) {
+        setTwoFactorTempToken(res.tempToken);
+        setTotpCode('');
+      } else if (res.success) {
+        navigate('/admin');
+      }
     } catch {
       setError('Invalid credentials or unauthorized login attempt.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerify2FA = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!twoFactorTempToken || totpCode.trim().length !== 6) {
+      setError('Please enter the 6-digit code from your authenticator app.');
+      return;
+    }
+    setError(null);
+    setLoading(true);
+
+    try {
+      await verifyTwoFactor(twoFactorTempToken, totpCode.trim());
+      navigate('/admin');
+    } catch (err: any) {
+      setError(err?.message || 'Invalid 6-digit authenticator code.');
     } finally {
       setLoading(false);
     }
@@ -108,7 +136,56 @@ export const AdminLoginPage: React.FC = () => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {twoFactorTempToken ? (
+            <form onSubmit={handleVerify2FA} className="space-y-4">
+              <div className="flex items-center gap-2 text-[#F2AE37] text-xs font-semibold">
+                <KeyRound size={15} />
+                <span>Two-Factor Authentication Required</span>
+              </div>
+              <p className="text-xs text-white/70 m-0 leading-relaxed">
+                Enter the 6-digit verification code from your authenticator app for <strong className="text-white">{email}</strong>.
+              </p>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-white/70 mb-1.5">
+                  6-Digit Authenticator Code
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={totpCode}
+                  onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, ''))}
+                  placeholder="000000"
+                  required
+                  autoFocus
+                  className="w-full bg-[#081B12] rounded-lg py-3 px-4 text-center text-lg font-mono tracking-[0.4em] text-white placeholder-white/30 focus:outline-none focus:border-[#28B674] focus:ring-1 focus:ring-[#28B674] transition-colors"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading || totpCode.length !== 6}
+                className="w-full mt-2 bg-[#28B674] hover:bg-[#22a166] text-[#023A23] font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-[#28B674]/20 transition-all duration-200 cursor-pointer disabled:opacity-50"
+              >
+                <ShieldCheck size={15} />
+                <span>{loading ? 'Verifying...' : 'Verify & Sign In'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setTwoFactorTempToken(null);
+                  setTotpCode('');
+                  setError(null);
+                }}
+                className="w-full text-center text-xs text-white/60 hover:text-white pt-1 cursor-pointer"
+              >
+                ← Use a different account
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wider text-white/70 mb-1.5">
                 Corporate Email Address
@@ -160,6 +237,7 @@ export const AdminLoginPage: React.FC = () => {
               <ArrowRight size={15} />
             </button>
           </form>
+          )}
         </div>
 
         {/* Back to public site */}

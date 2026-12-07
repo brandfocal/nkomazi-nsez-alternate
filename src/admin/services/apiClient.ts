@@ -63,6 +63,54 @@ export const apiClient = {
     return data;
   },
 
+  async verifyTwoFactorLogin(tempToken: string, code: string) {
+    const res = await fetch(`${API_BASE}/auth/login/verify-2fa`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tempToken, code })
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({ error: '2FA verification failed' }));
+      throw new Error(error.error || 'Invalid 2FA code');
+    }
+    const data = await res.json();
+    if (data.token) {
+      setAuthToken(data.token);
+    }
+    return data;
+  },
+
+  async setupTwoFactor() {
+    const res = await fetch(`${API_BASE}/auth/2fa/setup`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to start 2FA setup');
+    return res.json();
+  },
+
+  async enableTwoFactor(secret: string, code: string) {
+    const res = await fetch(`${API_BASE}/auth/2fa/enable`, {
+      method: 'POST',
+      headers: getHeaders(),
+      body: JSON.stringify({ secret, code })
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({ error: 'Invalid code' }));
+      throw new Error(error.error || 'Failed to enable 2FA');
+    }
+    return res.json();
+  },
+
+  async disableTwoFactor() {
+    const res = await fetch(`${API_BASE}/auth/2fa/disable`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to disable 2FA');
+    return res.json();
+  },
+
   async forgotPassword(email: string) {
     const res = await fetch(`${API_BASE}/auth/forgot-password`, {
       method: 'POST',
@@ -392,6 +440,15 @@ export const apiClient = {
       body: JSON.stringify({ newPassword })
     });
     if (!res.ok) throw new Error('Failed to reset user password');
+    return res.json();
+  },
+
+  async adminResetUserTwoFactor(id: string) {
+    const res = await fetch(`${API_BASE}/users/${id}/2fa/reset`, {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (!res.ok) throw new Error('Failed to reset user 2FA');
     return res.json();
   },
 

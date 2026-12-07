@@ -9,6 +9,7 @@ export interface AdminUser {
   avatarUrl?: string;
   lastLogin: string;
   status?: 'ACTIVE' | 'INACTIVE';
+  twoFactorEnabled?: boolean;
 }
 
 export interface OpportunityItem {

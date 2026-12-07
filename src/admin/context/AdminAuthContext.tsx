@@ -3,13 +3,21 @@ import { AdminUser, AdminRole } from '../types';
 import { INITIAL_USERS } from '../mockData';
 import { apiClient, setAuthToken, clearAuthToken } from '../services/apiClient';
 
+interface LoginResult {
+  success: boolean;
+  requiresTwoFactor?: boolean;
+  tempToken?: string;
+}
+
 interface AdminAuthContextType {
   user: AdminUser | null;
   isAuthenticated: boolean;
   isSuperAdmin: boolean;
   backendConnected: boolean;
   checkBackendHealth: () => Promise<boolean>;
-  login: (email: string, password: string, preferredRole?: AdminRole) => Promise<boolean>;
+  login: (email: string, password: string, preferredRole?: AdminRole) => Promise<LoginResult>;
+  verifyTwoFactor: (tempToken: string, code: string) => Promise<boolean>;
+  updateTwoFactorStatus: (enabled: boolean) => void;
   logout: () => void;
   switchRole: (newRole: AdminRole) => void;
 }
@@ -64,10 +72,18 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   }, [user]);
 
-  const login = async (email: string, password: string, preferredRole?: AdminRole): Promise<boolean> => {
+  const login = async (email: string, password: string, preferredRole?: AdminRole): Promise<LoginResult> => {
     // 1. Attempt authentication against the bespoke Express API first
     try {
       const result = await apiClient.login(email, password, preferredRole);
+      if (result?.requiresTwoFactor && result?.tempToken) {
+        setBackendConnected(true);
+        return {
+          success: false,
+          requiresTwoFactor: true,
+          tempToken: result.tempToken
+        };
+      }
       if (result && result.user) {
         const liveUser: AdminUser = {
           id: result.user.id || `user-${Date.now()}`,
@@ -75,14 +91,15 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           email: result.user.email,
           role: result.user.role as AdminRole,
           department: result.user.department || 'Executive Governance',
-          lastLogin: 'Just now (PostgreSQL API)'
+          twoFactorEnabled: Boolean(result.user.twoFactorEnabled),
+          lastLogin: 'Just now (API)'
         };
         setUser(liveUser);
         setBackendConnected(true);
         if (result.token) {
           setAuthToken(result.token);
         }
-        return true;
+        return { success: true };
       }
     } catch (err) {
       console.info('Backend API unavailable or login fallback: running in local sandbox mode.', err);
@@ -93,7 +110,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     const matched = INITIAL_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
     if (matched) {
       setUser(matched);
-      return true;
+      return { success: true };
     }
 
     const demoUser: AdminUser = {
@@ -102,10 +119,37 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       email: email,
       role: preferredRole || 'SUPER_ADMIN',
       department: 'Nkomazi SEZ Management Unit',
+      twoFactorEnabled: false,
       lastLogin: 'Just now (Sandbox)'
     };
     setUser(demoUser);
-    return true;
+    return { success: true };
+  };
+
+  const verifyTwoFactor = async (tempToken: string, code: string): Promise<boolean> => {
+    const result = await apiClient.verifyTwoFactorLogin(tempToken, code);
+    if (result && result.user) {
+      const liveUser: AdminUser = {
+        id: result.user.id || `user-${Date.now()}`,
+        name: result.user.name,
+        email: result.user.email,
+        role: result.user.role as AdminRole,
+        department: result.user.department || 'Executive Governance',
+        twoFactorEnabled: Boolean(result.user.twoFactorEnabled),
+        lastLogin: 'Just now (2FA Verified)'
+      };
+      setUser(liveUser);
+      setBackendConnected(true);
+      if (result.token) {
+        setAuthToken(result.token);
+      }
+      return true;
+    }
+    return false;
+  };
+
+  const updateTwoFactorStatus = (enabled: boolean) => {
+    setUser((prev) => (prev ? { ...prev, twoFactorEnabled: enabled } : prev));
   };
 
   const logout = () => {
@@ -133,6 +177,8 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         backendConnected,
         checkBackendHealth,
         login,
+        verifyTwoFactor,
+        updateTwoFactorStatus,
         logout,
         switchRole
       }}

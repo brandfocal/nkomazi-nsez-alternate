@@ -17,6 +17,7 @@ router.get('/', authenticateToken, requireSuperAdmin, async (req: AuthenticatedR
         department: true,
         role: true,
         status: true,
+        twoFactorEnabled: true,
         createdAt: true,
       },
       orderBy: { createdAt: 'asc' }
@@ -113,6 +114,7 @@ router.patch('/:id', authenticateToken, requireSuperAdmin, async (req: Authentic
         department: true,
         role: true,
         status: true,
+        twoFactorEnabled: true,
         createdAt: true
       }
     });
@@ -191,6 +193,44 @@ router.post('/:id/reset-password', authenticateToken, requireSuperAdmin, async (
   } catch (error) {
     console.error('Reset user password error:', error);
     res.status(500).json({ error: 'Failed to reset administrator password.' });
+  }
+});
+
+// POST /api/users/:id/2fa/reset (Super Admin only — disable/reset 2FA if user lost device)
+router.post('/:id/2fa/reset', authenticateToken, requireSuperAdmin, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const id = req.params.id as string;
+    const updated = await prisma.user.update({
+      where: { id },
+      data: {
+        twoFactorEnabled: false,
+        twoFactorSecret: null
+      },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        twoFactorEnabled: true
+      }
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'RESET_ADMIN_2FA',
+        target: `${updated.name} (${updated.email})`,
+        userEmail: req.user!.email,
+        userName: req.user!.name,
+        role: req.user!.role,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: 'Super Admin reset Two-Factor Authentication'
+      }
+    });
+
+    res.json({ message: 'Two-factor authentication reset.', user: updated });
+  } catch (error) {
+    console.error('Reset 2FA error:', error);
+    res.status(500).json({ error: 'Failed to reset two-factor authentication.' });
   }
 });
 
