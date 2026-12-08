@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { AdminUser, AdminRole } from '../types';
 import { INITIAL_USERS } from '../mockData';
-import { apiClient, setAuthToken, clearAuthToken } from '../services/apiClient';
+import { apiClient, getAuthToken, setAuthToken, clearAuthToken } from '../services/apiClient';
 
 interface LoginResult {
   success: boolean;
@@ -30,6 +30,8 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const [user, setUser] = useState<AdminUser | null>(() => {
     try {
+      const token = getAuthToken();
+      if (!token) return null;
       const stored = localStorage.getItem('nkomazi_admin_session');
       if (stored) {
         const parsed = JSON.parse(stored);
@@ -38,8 +40,10 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
       }
       return INITIAL_USERS[0]; // defaults logged in as Super Admin for demo ease
+      return null;
     } catch {
       return INITIAL_USERS[0];
+      return null;
     }
   });
 
@@ -102,34 +106,16 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
         return { success: true };
       }
+      throw new Error('Unexpected response from authentication server.');
     } catch (err: any) {
       // If the backend responded with an auth/validation rejection (400/401/403), surface the error instead of falling back
       if (err?.status === 400 || err?.status === 401 || err?.status === 403) {
         setBackendConnected(true);
         throw err;
       }
-      console.info('Backend API unavailable or login fallback: running in local sandbox mode.', err);
       setBackendConnected(false);
+      throw new Error(err?.message || 'Unable to connect to the backend authentication server.');
     }
-
-    // 2. Seamless local demo fallback if API is not yet active
-    const matched = INITIAL_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (matched) {
-      setUser(matched);
-      return { success: true };
-    }
-
-    const demoUser: AdminUser = {
-      id: `user-${Date.now()}`,
-      name: email.split('@')[0] || 'Administrator',
-      email: email,
-      role: preferredRole || 'SUPER_ADMIN',
-      department: 'Nkomazi SEZ Management Unit',
-      twoFactorEnabled: false,
-      lastLogin: 'Just now (Sandbox)'
-    };
-    setUser(demoUser);
-    return { success: true };
   };
 
   const verifyTwoFactor = async (tempToken: string, code: string): Promise<boolean> => {
@@ -159,82 +145,62 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   };
 
   const updateProfile = async (updates: { name: string; email: string; department: string; password?: string }) => {
-    try {
-      const result = await apiClient.updateProfile(updates);
-      if (result?.user) {
-        setUser((prev) =>
-          prev
-            ? {
-                ...prev,
-                name: result.user.name,
-                email: result.user.email,
-                department: result.user.department,
-              }
-            : prev
-        );
-        return;
-      }
-    } catch (err: any) {
-      // Surface validation errors (e.g. duplicate email, short password) when backend responds
-      if (err?.message && !err.message.includes('Failed to fetch')) {
-        throw err;
-      }
+    const result = await apiClient.updateProfile(updates);
+    if (result?.user) {
+      setUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              name: result.user.name,
+              email: result.user.email,
+              department: result.user.department,
+            }
+          : prev
+      );
     }
+  };
 
-    // Offline/sandbox fallback
-    setUser((prev) =>
-      prev
-        ? {
-            ...prev,
-            name: updates.name,
-            email: updates.email,
-            department: updates.department,
-          }
-        : prev
+    const logout = () => {
+      clearAuthToken();
+      setUser(null);
+    };
+
+    const switchRole = (newRole: AdminRole) => {
+      if (!user) return;
+      const target = INITIAL_USERS.find(u => u.role === newRole) || {
+        ...user,
+        role: newRole,
+        name: newRole === 'SUPER_ADMIN' ? 'Dr. Sipho Ndlovu' : 'Thandi Modise',
+        email: newRole === 'SUPER_ADMIN' ? 'sipho.ndlovu@nkomazisez.gov.za' : 'thandi.m@nkomazisez.gov.za'
+      };
+      setUser(target);
+    };
+
+    return (
+      <AdminAuthContext.Provider
+        value={{
+          user,
+          isAuthenticated: !!user,
+          isSuperAdmin: user?.role === 'SUPER_ADMIN',
+          backendConnected,
+          checkBackendHealth,
+          login,
+          verifyTwoFactor,
+          updateTwoFactorStatus,
+          updateProfile,
+          logout,
+          switchRole
+        }}
+      >
+        {children}
+      </AdminAuthContext.Provider>
     );
   };
 
-  const logout = () => {
-    clearAuthToken();
-    setUser(null);
-  };
-
-  const switchRole = (newRole: AdminRole) => {
-    if (!user) return;
-    const target = INITIAL_USERS.find(u => u.role === newRole) || {
-      ...user,
-      role: newRole,
-      name: newRole === 'SUPER_ADMIN' ? 'Dr. Sipho Ndlovu' : 'Thandi Modise',
-      email: newRole === 'SUPER_ADMIN' ? 'sipho.ndlovu@nkomazisez.gov.za' : 'thandi.m@nkomazisez.gov.za'
-    };
-    setUser(target);
-  };
-
-  return (
-    <AdminAuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: !!user,
-        isSuperAdmin: user?.role === 'SUPER_ADMIN',
-        backendConnected,
-        checkBackendHealth,
-        login,
-        verifyTwoFactor,
-        updateTwoFactorStatus,
-        updateProfile,
-        logout,
-        switchRole
-      }}
-    >
-      {children}
-    </AdminAuthContext.Provider>
-  );
-};
-
-export function useAdminAuth() {
-  const context = useContext(AdminAuthContext);
-  if (!context) {
-    throw new Error('useAdminAuth must be used within an AdminAuthProvider');
+  export function useAdminAuth() {
+    const context = useContext(AdminAuthContext);
+    if (!context) {
+      throw new Error('useAdminAuth must be used within an AdminAuthProvider');
+    }
+    return context;
   }
-  return context;
-}

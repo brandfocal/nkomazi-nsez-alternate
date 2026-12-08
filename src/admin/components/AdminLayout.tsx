@@ -190,13 +190,7 @@ export const AdminLayout: React.FC = () => {
       syncUserTwoFactorInStore(true);
       setTwoFactorModalOpen(false);
     } catch (err: any) {
-      if (err?.message?.includes('Invalid')) {
-        setTwoFactorError(err.message);
-      } else {
-        // Sandbox fallback
-        syncUserTwoFactorInStore(true);
-        setTwoFactorModalOpen(false);
-      }
+      setTwoFactorError(err?.message || 'Failed to activate 2FA on the backend.');
     } finally {
       setTwoFactorLoading(false);
     }
@@ -207,12 +201,12 @@ export const AdminLayout: React.FC = () => {
     setTwoFactorError(null);
     try {
       await apiClient.disableTwoFactor();
-    } catch {
-      // Sandbox fallback
-    } finally {
       syncUserTwoFactorInStore(false);
-      setTwoFactorLoading(false);
       setTwoFactorModalOpen(false);
+    } catch (err: any) {
+      setTwoFactorError(err?.message || 'Failed to disable 2FA on the backend.');
+    } finally {
+      setTwoFactorLoading(false);
     }
   };
 
