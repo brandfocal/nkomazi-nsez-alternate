@@ -108,6 +108,82 @@ router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Resp
   }
 });
 
+// PATCH /api/auth/me (Authenticated Admin — update own profile)
+router.patch('/me', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+  try {
+    const { name, email, department, password } = req.body;
+    const updateData: Record<string, any> = {};
+
+    if (typeof name === 'string' && name.trim()) {
+      updateData.name = name.trim();
+    }
+    if (typeof email === 'string' && email.trim()) {
+      const normalizedEmail = email.trim().toLowerCase();
+      const existing = await prisma.user.findFirst({
+        where: { email: normalizedEmail, NOT: { id: req.user!.id } },
+      });
+      if (existing) {
+        res.status(400).json({ error: 'Another administrator already uses this email address.' });
+        return;
+      }
+      updateData.email = normalizedEmail;
+    }
+    if (typeof department === 'string' && department.trim()) {
+      updateData.department = department.trim();
+    }
+    if (typeof password === 'string' && password.length > 0) {
+      if (password.length < 6) {
+        res.status(400).json({ error: 'Password must be at least 6 characters.' });
+        return;
+      }
+      updateData.password = await bcrypt.hash(password, 10);
+    }
+
+    const updatedUser = await prisma.user.update({
+      where: { id: req.user!.id },
+      data: updateData,
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        department: true,
+        role: true,
+        twoFactorEnabled: true,
+      },
+    });
+
+    const token = jwt.sign(
+      {
+        id: updatedUser.id,
+        email: updatedUser.email,
+        name: updatedUser.name,
+        department: updatedUser.department,
+        role: req.user!.role || updatedUser.role,
+      },
+      JWT_SECRET,
+      { expiresIn: '8h' }
+    );
+
+    await prisma.auditLog.create({
+      data: {
+        action: 'UPDATE_OWN_PROFILE',
+        target: updatedUser.email,
+        userEmail: updatedUser.email,
+        userName: updatedUser.name,
+        role: req.user!.role || updatedUser.role,
+        timestamp: new Date().toISOString(),
+        ipAddress: req.ip || '127.0.0.1',
+        details: password ? 'Updated own profile details and password' : 'Updated own profile details',
+      },
+    });
+
+    res.json({ user: updatedUser, token });
+  } catch (error) {
+    console.error('Update own profile error:', error);
+    res.status(500).json({ error: 'Failed to update profile.' });
+  }
+});
+
 // POST /api/auth/login/verify-2fa
 router.post('/login/verify-2fa', async (req, res): Promise<void> => {
   try {

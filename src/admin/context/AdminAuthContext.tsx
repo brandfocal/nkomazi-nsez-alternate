@@ -18,6 +18,7 @@ interface AdminAuthContextType {
   login: (email: string, password: string, preferredRole?: AdminRole) => Promise<LoginResult>;
   verifyTwoFactor: (tempToken: string, code: string) => Promise<boolean>;
   updateTwoFactorStatus: (enabled: boolean) => void;
+  updateProfile: (updates: { name: string; email: string; department: string; password?: string }) => Promise<void>;
   logout: () => void;
   switchRole: (newRole: AdminRole) => void;
 }
@@ -152,6 +153,42 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setUser((prev) => (prev ? { ...prev, twoFactorEnabled: enabled } : prev));
   };
 
+  const updateProfile = async (updates: { name: string; email: string; department: string; password?: string }) => {
+    try {
+      const result = await apiClient.updateProfile(updates);
+      if (result?.user) {
+        setUser((prev) =>
+          prev
+            ? {
+                ...prev,
+                name: result.user.name,
+                email: result.user.email,
+                department: result.user.department,
+              }
+            : prev
+        );
+        return;
+      }
+    } catch (err: any) {
+      // Surface validation errors (e.g. duplicate email, short password) when backend responds
+      if (err?.message && !err.message.includes('Failed to fetch')) {
+        throw err;
+      }
+    }
+
+    // Offline/sandbox fallback
+    setUser((prev) =>
+      prev
+        ? {
+            ...prev,
+            name: updates.name,
+            email: updates.email,
+            department: updates.department,
+          }
+        : prev
+    );
+  };
+
   const logout = () => {
     clearAuthToken();
     setUser(null);
@@ -179,6 +216,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         login,
         verifyTwoFactor,
         updateTwoFactorStatus,
+        updateProfile,
         logout,
         switchRole
       }}

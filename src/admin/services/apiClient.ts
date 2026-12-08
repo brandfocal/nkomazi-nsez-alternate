@@ -113,6 +113,23 @@ export const apiClient = {
     return res.json();
   },
 
+  async updateProfile(data: { name?: string; email?: string; department?: string; password?: string }) {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) {
+      const error = await res.json().catch(() => ({ error: 'Failed to update profile' }));
+      throw new Error(error.error || 'Failed to update profile');
+    }
+    const result = await res.json();
+    if (result.token) {
+      setAuthToken(result.token);
+    }
+    return result;
+  },
+
   async forgotPassword(email: string) {
     const res = await fetch(`${API_BASE}/auth/forgot-password`, {
       method: 'POST',

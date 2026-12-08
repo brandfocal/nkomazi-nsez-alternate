@@ -26,7 +26,8 @@ import {
   FileCheck2,
   User,
   ChevronDown,
-  KeyRound
+  KeyRound,
+  Edit
 } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
@@ -44,7 +45,7 @@ import {
 import { ApprovalRequest, InquiryItem, OpportunityItem, TenderItem, NewsArticleItem, CareerItem, AdminUser } from '../types';
 
 export const AdminLayout: React.FC = () => {
-  const { user, isSuperAdmin, logout, switchRole, updateTwoFactorStatus } = useAdminAuth();
+  const { user, isSuperAdmin, logout, updateTwoFactorStatus, updateProfile } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -60,6 +61,67 @@ export const AdminLayout: React.FC = () => {
   const [twoFactorError, setTwoFactorError] = useState<string | null>(null);
   const [twoFactorLoading, setTwoFactorLoading] = useState(false);
   const [twoFactorFallbackMode, setTwoFactorFallbackMode] = useState(false);
+
+  // Edit Profile Modal State
+  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileName, setProfileName] = useState('');
+  const [profileEmail, setProfileEmail] = useState('');
+  const [profileDepartment, setProfileDepartment] = useState('');
+  const [profilePassword, setProfilePassword] = useState('');
+  const [profileError, setProfileError] = useState<string | null>(null);
+  const [profileSaving, setProfileSaving] = useState(false);
+
+  const handleOpenProfileModal = () => {
+    setAccountMenuOpen(false);
+    setProfileName(user?.name || '');
+    setProfileEmail(user?.email || '');
+    setProfileDepartment(user?.department || 'Operations');
+    setProfilePassword('');
+    setProfileError(null);
+    setProfileModalOpen(true);
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileName.trim() || !profileEmail.trim()) {
+      setProfileError('Name and email address are required.');
+      return;
+    }
+    if (profilePassword && profilePassword.length < 6) {
+      setProfileError('New password must be at least 6 characters.');
+      return;
+    }
+    setProfileError(null);
+    setProfileSaving(true);
+    try {
+      await updateProfile({
+        name: profileName.trim(),
+        email: profileEmail.trim(),
+        department: profileDepartment.trim() || 'Operations',
+        ...(profilePassword ? { password: profilePassword } : {}),
+      });
+      if (user) {
+        const storedUsers = loadFromStorage<AdminUser[]>(STORAGE_KEYS.USERS, []);
+        const updatedUsers = storedUsers.map((u) =>
+          u.id === user.id || u.email.toLowerCase() === user.email.toLowerCase()
+            ? {
+                ...u,
+                name: profileName.trim(),
+                email: profileEmail.trim().toLowerCase(),
+                department: profileDepartment.trim() || 'Operations',
+              }
+            : u
+        );
+        saveToStorage(STORAGE_KEYS.USERS, updatedUsers);
+        window.dispatchEvent(new Event('nkomazi_storage_update'));
+      }
+      setProfileModalOpen(false);
+    } catch (err: any) {
+      setProfileError(err?.message || 'Failed to update profile.');
+    } finally {
+      setProfileSaving(false);
+    }
+  };
 
   const syncUserTwoFactorInStore = (enabled: boolean) => {
     updateTwoFactorStatus(enabled);
@@ -405,59 +467,25 @@ export const AdminLayout: React.FC = () => {
               </button>
 
               {accountMenuOpen && (
-                <div className="absolute right-0 top-full pt-2 w-72 z-50">
+                <div className="absolute right-0 top-full pt-2 w-64 z-50">
                   <div className="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden">
-                    {/* User Identity Header */}
-                    <div className="px-4 py-3.5 bg-gray-50 border-b border-gray-100">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-xs font-bold text-[#023A23] truncate">
-                          {user?.name || 'Administrator'}
-                        </span>
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                            isSuperAdmin
-                              ? 'bg-[#E77227]/15 text-[#E77227]'
-                              : 'bg-emerald-50 text-emerald-700'
-                          }`}
-                        >
-                          {isSuperAdmin ? 'Super Admin' : 'Standard Admin'}
-                        </span>
+                    {/* User Identity Header (Profile Name Only) */}
+                    <div className="px-4 py-3 bg-gray-50 border-b border-gray-100">
+                      <div className="text-xs font-bold text-[#023A23] truncate">
+                        {user?.name || 'Administrator'}
                       </div>
-                      <p className="text-[11px] text-gray-500 truncate m-0">{user?.email}</p>
-                      {user?.department && (
-                        <p className="text-[10px] text-gray-400 truncate mt-0.5 m-0">{user.department}</p>
-                      )}
                     </div>
 
-                    {/* Role Switcher */}
-                    <div className="px-4 py-2.5 border-b border-gray-100 bg-gray-50/50">
-                      <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 mb-1.5">
-                        Switch Role View
-                      </div>
-                      <div className="grid grid-cols-2 gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => switchRole('SUPER_ADMIN')}
-                          className={`text-[11px] py-1.5 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
-                            isSuperAdmin
-                              ? 'bg-[#E77227] text-white'
-                              : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100'
-                          }`}
-                        >
-                          Super Admin
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => switchRole('STANDARD_ADMIN')}
-                          className={`text-[11px] py-1.5 px-2 rounded-md font-semibold transition-colors cursor-pointer ${
-                            !isSuperAdmin
-                              ? 'bg-[#28B674] text-white'
-                              : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-100'
-                          }`}
-                        >
-                          Standard
-                        </button>
-                      </div>
+                    {/* Edit Profile */}
+                    <div className="p-1.5 border-b border-gray-100">
+                      <button
+                        type="button"
+                        onClick={handleOpenProfileModal}
+                        className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                      >
+                        <Edit size={14} />
+                        <span>Edit Profile</span>
+                      </button>
                     </div>
 
                     {/* Two-Factor Authentication Row */}
@@ -777,6 +805,103 @@ export const AdminLayout: React.FC = () => {
                 </form>
               )}
             </div>
+          </div>
+        </div>
+      )}
+      {/* ─── Edit Own Profile Modal ────────────────────────────────── */}
+      {profileModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+            <div className="px-6 py-4 flex items-center justify-between bg-gray-50/70 border-b border-gray-100">
+              <div className="flex items-center gap-2">
+                <Edit className="w-5 h-5 text-[#023A23]" />
+                <h3 className="font-bold text-[#023A23] text-base">
+                  Edit Profile
+                </h3>
+              </div>
+              <button
+                onClick={() => setProfileModalOpen(false)}
+                className="text-gray-400 hover:text-gray-600 p-1 rounded-md cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveProfile} className="p-6 space-y-4 text-sm">
+              {profileError && (
+                <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                  {profileError}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={profileName}
+                  onChange={(e) => setProfileName(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={profileEmail}
+                  onChange={(e) => setProfileEmail(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  Department / Unit
+                </label>
+                <input
+                  type="text"
+                  value={profileDepartment}
+                  onChange={(e) => setProfileDepartment(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+                  New Password (Optional)
+                </label>
+                <input
+                  type="password"
+                  value={profilePassword}
+                  onChange={(e) => setProfilePassword(e.target.value)}
+                  placeholder="Leave blank to keep current password"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setProfileModalOpen(false)}
+                  className="px-4 py-2 rounded-lg text-xs font-medium text-gray-600 hover:bg-gray-100 cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={profileSaving}
+                  className="px-4 py-2 rounded-lg bg-[#023A23] hover:bg-[#023A23]/90 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {profileSaving ? 'Saving...' : 'Save Changes'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
