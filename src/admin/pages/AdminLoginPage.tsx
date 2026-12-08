@@ -34,8 +34,8 @@ export const AdminLoginPage: React.FC = () => {
       } else if (res.success) {
         navigate('/admin');
       }
-    } catch {
-      setError('Invalid credentials or unauthorized login attempt.');
+    } catch (err: any) {
+      setError(err?.message || 'Invalid credentials or unauthorized login attempt.');
     } finally {
       setLoading(false);
     }

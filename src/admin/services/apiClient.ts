@@ -56,7 +56,9 @@ export const apiClient = {
     });
     if (!res.ok) {
       const error = await res.json().catch(() => ({ error: 'Login failed' }));
-      throw new Error(error.error || 'Authentication error');
+      const err: any = new Error(error.error || 'Authentication error');
+      err.status = res.status;
+      throw err;
     }
     const data = await res.json();
     if (data.token) {

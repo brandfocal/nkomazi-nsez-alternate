@@ -102,7 +102,12 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         }
         return { success: true };
       }
-    } catch (err) {
+    } catch (err: any) {
+      // If the backend responded with an auth/validation rejection (400/401/403), surface the error instead of falling back
+      if (err?.status === 400 || err?.status === 401 || err?.status === 403) {
+        setBackendConnected(true);
+        throw err;
+      }
       console.info('Backend API unavailable or login fallback: running in local sandbox mode.', err);
       setBackendConnected(false);
     }
