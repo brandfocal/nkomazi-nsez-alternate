@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Lock, Mail, ArrowRight, ShieldCheck, Sparkles, KeyRound } from 'lucide-react';
+import { Lock, Mail, ArrowRight, ShieldCheck, KeyRound } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
-import { AdminRole } from '../types';
 
 export const AdminLoginPage: React.FC = () => {
   const { login, verifyTwoFactor } = useAdminAuth();
@@ -10,7 +9,6 @@ export const AdminLoginPage: React.FC = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [roleSelection, setRoleSelection] = useState<AdminRole>('SUPER_ADMIN');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -28,7 +26,7 @@ export const AdminLoginPage: React.FC = () => {
     setLoading(true);
 
     try {
-      const res = await login(email, password, roleSelection);
+      const res = await login(email, password);
       if (res.requiresTwoFactor && res.tempToken) {
         setTwoFactorTempToken(res.tempToken);
         setTotpCode('');
@@ -61,18 +59,6 @@ export const AdminLoginPage: React.FC = () => {
     }
   };
 
-  const handleQuickDemo = (role: AdminRole) => {
-    if (role === 'SUPER_ADMIN') {
-      setEmail('sipho.ndlovu@nkomazisez.gov.za');
-      setPassword('••••••••••••');
-      setRoleSelection('SUPER_ADMIN');
-    } else {
-      setEmail('thandi.m@nkomazisez.gov.za');
-      setPassword('••••••••••••');
-      setRoleSelection('STANDARD_ADMIN');
-    }
-  };
-
   return (
  <div className="admin-portal min-h-screen bg-[#081B12] text-white flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden font-['Poppins',system-ui,sans-serif]">
       {/* Background radial glow */}
@@ -101,31 +87,6 @@ export const AdminLoginPage: React.FC = () => {
           <p className="text-xs uppercase tracking-widest text-[#F2AE37] font-semibold">
             Admin Management Portal
           </p>
-        </div>
-
-        {/* Demo Fast Login Helper */}
- <div className="bg-[#022A1A]/80 rounded-xl p-3.5 mb-6 shadow-md backdrop-blur-sm">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#F2AE37] mb-2">
-            <Sparkles size={14} /> Quick Demo Logins (Click to autofill):
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('SUPER_ADMIN')}
- className="text-left p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              <div className="text-[11px] font-bold text-white">Super Admin</div>
-              <div className="text-[10px] text-white/60">Full approvals & delete</div>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('STANDARD_ADMIN')}
- className="text-left p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              <div className="text-[11px] font-bold text-white">Standard Admin</div>
-              <div className="text-[10px] text-white/60">Edits queue for review</div>
-            </button>
-          </div>
         </div>
 
         {/* Login form card */}
