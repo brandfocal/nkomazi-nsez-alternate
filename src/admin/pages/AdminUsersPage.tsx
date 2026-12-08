@@ -318,7 +318,7 @@ export const AdminUsersPage: React.FC = () => {
     };
 
     let emailSent = false;
-    let emailReason = 'Backend offline (running in Frontend Sandbox mode).';
+    let emailReason: string | undefined;
 
     try {
       const response = await apiClient.createUser({
@@ -333,8 +333,9 @@ export const AdminUsersPage: React.FC = () => {
       }
       emailSent = Boolean(response?.emailSent);
       emailReason = response?.emailReason;
-    } catch {
-      // Offline / sandbox fallback continues
+    } catch (err: any) {
+      alert(err?.message || 'Failed to create administrator account on the backend. Please ensure you are signed in with a live session.');
+      return;
     }
 
     updateUsers([newUser, ...users], `Invited new administrator ${invitedName} (${invitedRole})`);
