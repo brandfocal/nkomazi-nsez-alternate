@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import bcrypt from 'bcryptjs';
+import { prisma } from './db.js';
 
 import authRoutes from './routes/auth.routes.js';
 import listingsRoutes from './routes/listings.routes.js';
@@ -80,10 +82,51 @@ app.use('/api/audit', auditRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/users', usersRoutes);
 
+async function ensureInitialSeed() {
+  try {
+    const userCount = await prisma.user.count();
+    if (userCount === 0) {
+      const hashedSuperPassword = await bcrypt.hash('Admin@2026!', 10);
+      const hashedStdPassword = await bcrypt.hash('Staff@2026!', 10);
+
+      await prisma.user.upsert({
+        where: { email: 'sipho.ndlovu@nkomazisez.gov.za' },
+        update: {},
+        create: {
+          email: 'sipho.ndlovu@nkomazisez.gov.za',
+          password: hashedSuperPassword,
+          name: 'Dr. Sipho Ndlovu',
+          department: 'Executive Governance & Investments',
+          role: 'SUPER_ADMIN',
+          status: 'ACTIVE'
+        }
+      });
+
+      await prisma.user.upsert({
+        where: { email: 'thandi.m@nkomazisez.gov.za' },
+        update: {},
+        create: {
+          email: 'thandi.m@nkomazisez.gov.za',
+          password: hashedStdPassword,
+          name: 'Thandi Modise',
+          department: 'Procurement & Operations',
+          role: 'STANDARD_ADMIN',
+          status: 'ACTIVE'
+        }
+      });
+
+      console.log('✅ Auto-seeded initial admin accounts (database was empty)');
+    }
+  } catch (err) {
+    console.error('⚠️ Auto-seed check skipped:', err);
+  }
+}
+
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`================================================================`);
   console.log(`🚀 Mpumalanga Nkomazi SEZ Bespoke API running on port ${PORT}`);
   console.log(`📁 Local file storage active at: ${uploadsDir}`);
   console.log(`🔒 100% Self-Hosted & POPIA Compliant (Zero 3rd-party SaaS)`);
   console.log(`================================================================`);
+  ensureInitialSeed();
 });
