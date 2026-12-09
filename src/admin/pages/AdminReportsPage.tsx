@@ -753,7 +753,7 @@ export const AdminReportsPage: React.FC = () => {
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="relative lg:col-span-2">
               <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -790,26 +790,37 @@ export const AdminReportsPage: React.FC = () => {
                 </option>
               ))}
             </select>
+          </div>
 
-            <div className="flex items-center gap-1.5">
-              <div className="relative flex-1">
-                <Calendar className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
+            <div>
+              <label className="block text-[11px] font-semibold text-gray-500 mb-1">
+                From Date
+              </label>
+              <div className="relative">
+                <Calendar className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="date"
                   value={dateFrom}
                   onChange={(e) => setDateFrom(e.target.value)}
-                  title="From date"
-                  className="w-full pl-7 pr-1.5 py-2 border border-gray-300 rounded-lg text-xs text-gray-700"
+                  className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs text-gray-700"
                 />
               </div>
-              <span className="text-gray-400 text-xs">–</span>
-              <input
-                type="date"
-                value={dateTo}
-                onChange={(e) => setDateTo(e.target.value)}
-                title="To date"
-                className="flex-1 px-2 py-2 border border-gray-300 rounded-lg text-xs text-gray-700"
-              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold text-gray-500 mb-1">
+                To Date
+              </label>
+              <div className="relative">
+                <Calendar className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(e) => setDateTo(e.target.value)}
+                  className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-xs text-gray-700"
+                />
+              </div>
             </div>
           </div>
         </div>
