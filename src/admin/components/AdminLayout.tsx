@@ -334,7 +334,7 @@ export const AdminLayout: React.FC = () => {
   return (
  <div className="admin-portal min-h-screen lg:h-screen lg:overflow-hidden bg-[#F4F6F4] text-[#1A2621] flex flex-col lg:flex-row font-['Poppins',system-ui,sans-serif]">
       {/* ─── Mobile Header ─────────────────────────────────────────── */}
-      <header className="lg:hidden bg-[#023A23] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+      <header className="lg:hidden bg-[#023A23] text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-sm">
         <Link to="/admin" className="flex items-center gap-2.5 no-underline">
           <img
             src="/NSEZ-Horizontal-Logo-white.png"
@@ -345,17 +345,107 @@ export const AdminLayout: React.FC = () => {
             Admin
           </span>
         </Link>
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
- className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white/10"
-        >
-          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+
+        <div className="flex items-center gap-1.5">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="View Live Website"
+            aria-label="View Live Website"
+            className="flex items-center justify-center w-9 h-9 text-white/80 hover:text-white no-underline rounded-lg hover:bg-white/10 transition-colors"
+          >
+            <Globe size={18} aria-hidden="true" />
+          </a>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setAccountMenuOpen((prev) => !prev)}
+              aria-haspopup="true"
+              aria-expanded={accountMenuOpen}
+              aria-label="Admin account options"
+              className="flex items-center gap-1 p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <span className="w-8 h-8 rounded-full bg-white/15 text-[#F2AE37] flex items-center justify-center">
+                <User size={16} aria-hidden="true" />
+              </span>
+            </button>
+
+            {accountMenuOpen && (
+              <div className="absolute right-0 top-full pt-2 w-60 z-50">
+                <div className="bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden text-[#1A2621]">
+                  <div className="px-4 py-3 bg-gray-50 border-b border-gray-100">
+                    <div className="text-xs font-bold text-[#023A23] truncate">
+                      {user?.name || 'Administrator'}
+                    </div>
+                  </div>
+                  <div className="p-1.5 border-b border-gray-100">
+                    <button
+                      type="button"
+                      onClick={handleOpenProfileModal}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#023A23] hover:bg-gray-100 transition-colors cursor-pointer"
+                    >
+                      <Edit size={14} />
+                      <span>Edit Profile</span>
+                    </button>
+                  </div>
+                  <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <KeyRound size={14} className={user?.twoFactorEnabled ? 'text-[#28B674]' : 'text-[#E77227]'} />
+                      <div>
+                        <div className="text-xs font-semibold text-gray-800">2-Factor Auth</div>
+                        <div className={`text-[10px] font-semibold ${user?.twoFactorEnabled ? 'text-emerald-700' : 'text-amber-700'}`}>
+                          {user?.twoFactorEnabled ? 'Activated' : 'Not Activated'}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleOpenTwoFactorModal}
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-[#023A23] text-white hover:bg-[#023A23]/90 transition-colors cursor-pointer"
+                    >
+                      {user?.twoFactorEnabled ? 'Manage' : 'Enable'}
+                    </button>
+                  </div>
+                  <div className="p-1.5">
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                    >
+                      <LogOut size={14} />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white/10 cursor-pointer"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </header>
+
+      {/* Mobile Sidebar Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[1px] lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
       {/* ─── Sidebar Navigation ────────────────────────────────────── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-72 shrink-0 bg-[#081B12] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 w-72 shrink-0 bg-[#081B12] text-white flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:z-auto ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
         {/* Brand identity */}
@@ -690,7 +780,7 @@ export const AdminLayout: React.FC = () => {
       {/* ─── Two-Factor Authentication Setup / Manage Modal ─────────── */}
       {twoFactorModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in duration-200">
             <div className="px-6 py-4 flex items-center justify-between bg-gray-50/70 border-b border-gray-100">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#023A23]" />
@@ -811,7 +901,7 @@ export const AdminLayout: React.FC = () => {
       {/* ─── Edit Own Profile Modal ────────────────────────────────── */}
       {profileModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in duration-200">
             <div className="px-6 py-4 flex items-center justify-between bg-gray-50/70 border-b border-gray-100">
               <div className="flex items-center gap-2">
                 <Edit className="w-5 h-5 text-[#023A23]" />

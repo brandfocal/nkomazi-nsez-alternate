@@ -317,7 +317,7 @@ export const AdminOpportunitiesPage: React.FC = () => {
           <select
             value={sectorFilter}
             onChange={e => setSectorFilter(e.target.value)}
- className="text-xs rounded-lg py-2 px-3 focus:outline-none focus:border-[#28B674] bg-white text-gray-700"
+            className="w-full sm:w-auto text-xs border border-gray-200 rounded-lg py-2 px-3 bg-white text-gray-700"
           >
             <option value="ALL">All Sectors</option>
             <option value="Agro-processing">Agro-processing</option>

@@ -399,7 +399,7 @@ export const AdminUsersPage: React.FC = () => {
       </div>
 
       {/* Search Bar */}
- <div className="bg-white p-4 rounded-xl shadow-sm flex items-center justify-between">
+      <div className="bg-white p-4 rounded-xl shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -407,10 +407,10 @@ export const AdminUsersPage: React.FC = () => {
             placeholder="Search by name, email, or department..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"
+            className="w-full pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm"
           />
         </div>
-        <div className="text-xs text-gray-500 hidden md:flex items-center gap-3">
+        <div className="text-xs text-gray-500 flex flex-wrap items-center gap-2 sm:gap-3">
           <span>
             <strong className="text-emerald-700">{users.filter((u) => u.twoFactorEnabled).length}</strong> 2FA Activated
           </span>
