@@ -739,7 +739,7 @@ const Hero = () => {
 // ─── Why Invest Section ───────────────────────────────────────────────────────
 const WhyInvestSection = () => {
   return <section style={{
-    background: '#FAFAF8',
+    background: '#ffffff',
     paddingTop: 'clamp(48px, 8vw, 96px)',
     paddingBottom: 'clamp(48px, 8vw, 96px)'
   }}>
@@ -916,7 +916,7 @@ const TaxIncentivesSection = () => {
     <section
       id="tax-incentives"
       style={{
-        background: '#FAFAF8',
+        background: '#ffffff',
         paddingTop: 'clamp(48px, 8vw, 96px)',
         paddingBottom: 'clamp(48px, 8vw, 96px)',
       }}
@@ -2534,7 +2534,7 @@ const ResourcesSection = () => {
   }, [adminResources]);
 
   return <section style={{
-    background: '#FAFAF8',
+    background: '#ffffff',
     paddingTop: 'clamp(48px, 8vw, 96px)',
     paddingBottom: 'clamp(48px, 8vw, 96px)'
   }}>
@@ -2876,6 +2876,7 @@ export function InvestorHubPage() {
     <LeasingListingsSection />
     <GoldDivider />
     <ResourcesSection />
+    <GoldDivider />
     <CTASection />
     <NSEZFooterSection />
   </div>;

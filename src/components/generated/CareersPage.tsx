@@ -771,7 +771,7 @@ const CareersSection = () => {
     if (activeCategory === 'internship') return job.category === 'Internship';
     return true;
   });
-  return <section className="py-16 sm:py-24 bg-[#FAFAF8] px-4 sm:px-6 lg:px-12" id="opportunities">
+  return <section className="py-16 sm:py-24 bg-white border-t border-b border-gray-200 px-4 sm:px-6 lg:px-12" id="opportunities">
     <div className="max-w-[1440px] mx-auto">
       <div className="text-center mb-10 sm:mb-12">
         <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] text-[#023A23] uppercase text-center mb-4" style={{

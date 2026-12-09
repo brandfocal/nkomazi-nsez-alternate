@@ -1077,7 +1077,9 @@ const ContactSplit = () => {
 // ─── Office Locations Section ─────────────────────────────────────────────────
 
 const OfficeLocations = () => <section id="offices" className="py-16 sm:py-20 md:py-24" style={{
-  background: '#FAFAF8'
+  background: '#ffffff',
+  borderTop: '1px solid rgba(2, 58, 35, 0.12)',
+  borderBottom: '1px solid rgba(2, 58, 35, 0.12)'
 }}>
   <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
     <div className="mb-10 sm:mb-14">
