@@ -901,6 +901,12 @@ const StickyNav = ({
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 
 const HERO_STATS = [{
+  value: 1600,
+  suffix: ' Ha',
+  prefix: '',
+  label: 'Industrial Land',
+  featured: true
+}, {
   value: 50,
   suffix: ' Billion',
   prefix: 'R',
@@ -909,10 +915,6 @@ const HERO_STATS = [{
   value: 45000,
   suffix: '',
   label: 'Jobs to be Created'
-}, {
-  value: 14,
-  suffix: '+',
-  label: 'Registered Investors'
 }];
 const HeroStatItem = ({
   stat,
@@ -923,6 +925,7 @@ const HeroStatItem = ({
     suffix: string;
     label: string;
     prefix?: string;
+    featured?: boolean;
   };
   inView: boolean;
 }) => {
@@ -933,9 +936,9 @@ const HeroStatItem = ({
   return <div className="flex flex-col gap-0.5">
     <span style={{
       fontFamily: HEADING_FONT,
-      fontWeight: 700,
-      fontSize: '20px',
-      color: '#ffffff',
+      fontWeight: stat.featured ? 800 : 700,
+      fontSize: stat.featured ? '24px' : '20px',
+      color: stat.featured ? '#F2AE37' : '#ffffff',
       lineHeight: '1.1'
     }}>
       {stat.prefix && <span>{stat.prefix}</span>}
@@ -1303,6 +1306,13 @@ const FaqItem = ({
 
 // ─── Stats Strip ──────────────────────────────────────────────────────────────
 
+const HERO_LAND_STAT = {
+  value: 1600,
+  suffix: ' Hectares',
+  label: 'Industrial Land',
+  description: 'Serviced, shovel-ready industrial and logistics land along the Maputo Development Corridor'
+};
+
 const STATS_STRIP_DATA = [{
   value: 50,
   prefix: 'R',
@@ -1342,21 +1352,21 @@ const StatsStripItem = ({
   inView: boolean;
 }) => {
   const count = useCountUp(stat.value, inView, 2.0);
-  return <div className="flex flex-col items-center gap-2 px-8 py-4">
+  return <div className="flex flex-col items-center gap-1.5 px-4 py-4">
     <span style={{
       fontFamily: HEADING_FONT,
-      fontWeight: 300,
-      fontSize: 'clamp(40px, 5vw, 52px)',
-      lineHeight: '1',
-      color: '#F2AE37',
-      letterSpacing: '-2px'
+      fontWeight: 600,
+      fontSize: 'clamp(28px, 3.4vw, 40px)',
+      lineHeight: '1.05',
+      color: '#023A23',
+      letterSpacing: '-1px'
     }}>
       {stat.prefix}{count.toLocaleString()}{stat.suffix}
     </span>
     <span style={{
       fontFamily: BODY_FONT,
       fontSize: '11px',
-      color: 'rgba(17,17,17,0.5)',
+      color: 'rgba(17,17,17,0.55)',
       textTransform: 'uppercase',
       letterSpacing: '0.14em',
       lineHeight: '1.4',
@@ -1372,10 +1382,11 @@ const StatsStrip = () => {
     once: true,
     margin: '-40px'
   });
+  const landCount = useCountUp(HERO_LAND_STAT.value, inView, 2.0);
   return <section className="py-[80px] sm:py-[120px]" style={{
     background: '#FFFFFF'
   }}>
-    <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12 sm:gap-16">
+    <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10 sm:gap-12">
       <FadeUp delay={0} className="flex flex-col items-center gap-3 text-center">
         <Subtitle light={false}>Zone at a Glance</Subtitle>
         <AnimatedHeading className="font-light m-0 text-4xl sm:text-5xl mt-4 mb-4" style={{
@@ -1400,18 +1411,55 @@ const StatsStrip = () => {
         </div>
       </FadeUp>
 
-      <div ref={ref}>
-        <FadeUp delay={0.1}>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-0">
-            {STATS_STRIP_DATA.map((stat, i) => <div key={stat.label} className="flex flex-row items-center">
-              <StatsStripItem stat={stat} inView={inView} />
-              {i < STATS_STRIP_DATA.length - 1 && <div style={{
-                width: '1px',
-                height: '48px',
-                background: 'rgba(17,17,17,0.12)',
-                flexShrink: 0
-              }} />}
-            </div>)}
+      <div ref={ref} className="flex flex-col gap-6 sm:gap-8">
+        {/* Prominent Featured Stat: 1,600 Hectares of Industrial Land */}
+        <FadeUp delay={0.05}>
+          <div
+            className="rounded-2xl px-6 py-8 sm:px-12 sm:py-10 text-center shadow-lg border border-[#28B674]/25"
+            style={{ background: '#023A23' }}
+          >
+            <div
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-3 text-[11px] font-bold uppercase tracking-[0.18em]"
+              style={{ background: 'rgba(40, 182, 116, 0.16)', color: '#28B674', fontFamily: BODY_FONT }}
+            >
+              Designated Industrial Footprint
+            </div>
+            <div
+              style={{
+                fontFamily: HEADING_FONT,
+                fontWeight: 800,
+                fontSize: 'clamp(44px, 7vw, 84px)',
+                lineHeight: 1.02,
+                color: '#F2AE37',
+                letterSpacing: '-2px',
+              }}
+            >
+              {landCount.toLocaleString()}
+              <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: 'clamp(28px, 4.5vw, 52px)' }}>
+                {HERO_LAND_STAT.suffix}
+              </span>
+            </div>
+            <div
+              className="mt-2 uppercase tracking-[0.18em] font-bold"
+              style={{ fontFamily: BODY_FONT, fontSize: '13px', color: '#FFFFFF' }}
+            >
+              of {HERO_LAND_STAT.label}
+            </div>
+            <p
+              className="mt-2 mx-auto max-w-[640px]"
+              style={{ fontFamily: BODY_FONT, fontSize: '14px', color: 'rgba(255,255,255,0.78)', lineHeight: 1.6, margin: '8px auto 0' }}
+            >
+              {HERO_LAND_STAT.description}
+            </p>
+          </div>
+        </FadeUp>
+
+        {/* Secondary Supporting Stats */}
+        <FadeUp delay={0.12}>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-black/10 bg-[#FAFAF8] sm:bg-transparent rounded-2xl p-4 sm:p-0">
+            {STATS_STRIP_DATA.map((stat) => (
+              <StatsStripItem key={stat.label} stat={stat} inView={inView} />
+            ))}
           </div>
         </FadeUp>
       </div>
@@ -3330,7 +3378,12 @@ export function Homev2Page() {
       <AboutUs />
     </div>
 
-    {/* Zone Overview — REMOVED (first NSEZ At a Glance instance) */}
+    {/* Statistics Section — 1,600 Hectares Featured */}
+    <div id="sec-stats">
+      <StatsStrip />
+    </div>
+
+    <GoldDivider />
 
     {/* Key Sectors */}
     <div id="sec-sectors">
