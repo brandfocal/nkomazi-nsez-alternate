@@ -38,6 +38,7 @@ import { AdminInquiriesPage } from './admin/pages/AdminInquiriesPage';
 import { AdminAuditLogsPage } from './admin/pages/AdminAuditLogsPage';
 import { AdminUsersPage } from './admin/pages/AdminUsersPage';
 import { AdminSettingsPage } from './admin/pages/AdminSettingsPage';
+import { AdminReportsPage } from './admin/pages/AdminReportsPage';
 
 let theme: Theme = 'light';
 
@@ -126,6 +127,7 @@ function App() {
             <Route path="resources" element={<AdminResourcesPage />} />
             <Route path="approvals" element={<AdminApprovalsPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="reports" element={<AdminReportsPage />} />
             <Route path="audit-logs" element={<AdminAuditLogsPage />} />
             <Route path="users" element={<AdminUsersPage />} />
           </Route>

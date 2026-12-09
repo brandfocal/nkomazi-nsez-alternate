@@ -27,7 +27,8 @@ import {
   User,
   ChevronDown,
   KeyRound,
-  Edit
+  Edit,
+  FileBarChart2
 } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 import { apiClient } from '../services/apiClient';
@@ -308,6 +309,11 @@ export const AdminLayout: React.FC = () => {
       label: 'Inquiries & Leads',
       icon: Inbox,
       badge: unreadInquiriesCount > 0 ? unreadInquiriesCount : null
+    },
+    {
+      to: '/admin/reports',
+      label: 'Reports & Exports',
+      icon: FileBarChart2
     },
     ...(isSuperAdmin
       ? [
