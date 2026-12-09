@@ -180,14 +180,14 @@ export const INITIAL_RESOURCES: ResourceItem[] = [
   },
   {
     id: 'res-2',
-    title: 'Incentives & 12I Corporate Tax Exemption Guidelines',
+    title: 'SEZ Tax Incentives Brochure',
     category: 'Legal & Regulatory',
     format: 'PDF',
     fileSize: '4.8 MB',
     downloadsCount: 890,
     status: 'PUBLISHED',
     updatedAt: '2026-11-10',
-    description: 'Official SARS & dtic policy documentation for Special Economic Zone tax exemptions and allowances.'
+    description: 'An overview of the four key tax incentives available to qualifying companies in the Mpumalanga Nkomazi SEZ.'
   },
   {
     id: 'res-3',

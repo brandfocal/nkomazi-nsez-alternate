@@ -97,8 +97,8 @@ interface NavItem {
 export function NSEZNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
-  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileOpenSubmenu, setMobileOpenSubmenu] = useState<string | null>(null);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Dynamic Site Settings from Admin Store
@@ -143,14 +143,14 @@ export function NSEZNavbar() {
     }
   ];
 
-  const handleDropdownEnter = () => {
+  const handleDropdownEnter = (label: string) => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
-    setAboutDropdownOpen(true);
+    setOpenDropdown(label);
   };
 
   const handleDropdownLeave = () => {
     dropdownTimeoutRef.current = setTimeout(() => {
-      setAboutDropdownOpen(false);
+      setOpenDropdown(null);
     }, 180);
   };
 
@@ -158,7 +158,7 @@ export function NSEZNavbar() {
     const handleScroll = () => setScrolled(window.scrollY > 60);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setAboutDropdownOpen(false);
+        setOpenDropdown(null);
         setMobileMenuOpen(false);
       }
     };
@@ -193,7 +193,14 @@ export function NSEZNavbar() {
         { label: 'Our Board', inactive: true }
       ]
     },
-    { label: 'Investor Hub', href: '/investor-hub' },
+    {
+      label: 'Investor Hub',
+      href: '/investor-hub',
+      submenu: [
+        { label: 'Tax Incentives', href: '/investor-hub#tax-incentives' },
+        { label: 'One Stop Shop', href: '/investor-hub#one-stop-shop' }
+      ]
+    },
     { label: 'Sectors', href: '/sectors' },
     { label: 'MSME Hub', href: '/enterprise-hub' },
     { label: 'Tenders', href: '/tenders' },
@@ -318,36 +325,37 @@ export function NSEZNavbar() {
                 const active = isActive(link.href);
 
                 if (link.submenu) {
+                  const isDropdownOpen = openDropdown === link.label;
                   return (
                     <div
                       key={link.label}
                       className="relative"
-                      onMouseEnter={handleDropdownEnter}
+                      onMouseEnter={() => handleDropdownEnter(link.label)}
                       onMouseLeave={handleDropdownLeave}
-                      onFocus={handleDropdownEnter}
+                      onFocus={() => handleDropdownEnter(link.label)}
                     >
                       <a
                         href={link.href}
                         aria-haspopup="true"
-                        aria-expanded={aboutDropdownOpen}
+                        aria-expanded={isDropdownOpen}
                         aria-current={active ? 'page' : undefined}
                         className="flex items-center gap-1 text-white text-[13px] xl:text-[14px] font-medium rounded-lg px-2 xl:px-2.5 py-2 hover:bg-white/10 transition-all duration-300 no-underline tracking-[0.01em] whitespace-nowrap"
                         style={{
                           fontFamily: BODY_FONT,
-                          borderBottom: `2px solid ${active || aboutDropdownOpen ? '#C8A84C' : 'transparent'}`,
-                          color: active || aboutDropdownOpen ? '#C8A84C' : '#ffffff',
+                          borderBottom: `2px solid ${active || isDropdownOpen ? '#C8A84C' : 'transparent'}`,
+                          color: active || isDropdownOpen ? '#C8A84C' : '#ffffff',
                           transition: 'background 0.2s ease, border-color 0.2s ease, color 0.2s ease'
                         }}
                       >
                         <span>{link.label}</span>
                         <ChevronDown
                           size={12}
-                          className={`transition-transform duration-200 ${aboutDropdownOpen ? 'rotate-180 text-[#C8A84C]' : 'opacity-70'}`}
+                          className={`transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#C8A84C]' : 'opacity-70'}`}
                         />
                       </a>
 
                       <AnimatePresence>
-                        {aboutDropdownOpen && (
+                        {isDropdownOpen && (
                           <motion.div
                             initial={{ opacity: 0, y: 8, scale: 0.96 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -391,7 +399,7 @@ export function NSEZNavbar() {
                                   <a
                                     key={sub.label}
                                     href={sub.href || '#'}
-                                    onClick={() => setAboutDropdownOpen(false)}
+                                    onClick={() => setOpenDropdown(null)}
                                     className="flex flex-col px-4 py-2.5 hover:bg-white/10 transition-all duration-150 no-underline group"
                                   >
                                     <span
@@ -491,18 +499,18 @@ export function NSEZNavbar() {
                           </a>
                           <button
                             type="button"
-                            onClick={() => setMobileAboutOpen(!mobileAboutOpen)}
+                            onClick={() => setMobileOpenSubmenu(mobileOpenSubmenu === l.label ? null : l.label)}
                             className="p-2 text-white/80 hover:text-white bg-transparent border-none cursor-pointer"
                             aria-label="Toggle submenu"
                           >
                             <ChevronDown
                               size={18}
-                              className={`transition-transform duration-200 ${mobileAboutOpen ? 'rotate-180 text-[#C8A84C]' : ''}`}
+                              className={`transition-transform duration-200 ${mobileOpenSubmenu === l.label ? 'rotate-180 text-[#C8A84C]' : ''}`}
                             />
                           </button>
                         </div>
 
-                        {mobileAboutOpen && (
+                        {mobileOpenSubmenu === l.label && (
                           <div className="pl-4 pr-2 py-1 flex flex-col gap-1 border-l-2 border-[#C8A84C]/40 ml-4 my-1">
                             {l.submenu.map(sub => {
                               if (sub.inactive) {

@@ -6,7 +6,7 @@ import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityI
 import { apiClient } from '../../admin/services/apiClient';
 
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
-import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search } from 'lucide-react';
+import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search, BadgePercent, Wrench, HardHat, Banknote, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // ─── Fonts ────────────────────────────────────────────────────────────────────
@@ -835,6 +835,276 @@ const WhyInvestSection = () => {
   </section>;
 };
 
+// ─── SEZ Tax Incentives Section ───────────────────────────────────────────────
+interface TaxIncentiveCard {
+  number: string;
+  title: string;
+  keyFigure?: string;
+  description: string;
+  bullets?: Array<{ label: string; text: string }>;
+  noteLabel: 'Eligibility' | 'Important';
+  noteText: string;
+  Icon: React.ElementType;
+}
+
+const TAX_INCENTIVE_CARDS: TaxIncentiveCard[] = [
+  {
+    number: '01',
+    title: 'Reduced Corporate Income Tax Rate',
+    keyFigure: '15%',
+    description:
+      'Qualifying companies operating within an approved Special Economic Zone may benefit from a preferential corporate income tax rate of 15%, compared to the standard corporate income tax rate of 27% for the 2026/27 tax year. This incentive allows eligible businesses to reduce their corporate tax liability, potentially improving profitability and supporting business reinvestment.',
+    noteLabel: 'Eligibility',
+    noteText:
+      'Companies must meet the qualifying requirements prescribed under section 12R of the Income Tax Act, including requirements relating to their activities and operations within the SEZ.',
+    Icon: BadgePercent,
+  },
+  {
+    number: '02',
+    title: 'Accelerated Building Allowance',
+    keyFigure: '10% per annum',
+    description:
+      'Qualifying businesses operating within an SEZ may claim an accelerated building allowance of 10% per annum over 10 years on the cost of qualifying new and unused buildings or improvements. This allowance enables eligible businesses to deduct a portion of their qualifying building investment from taxable income annually, helping reduce the tax burden associated with developing industrial facilities and infrastructure.',
+    noteLabel: 'Eligibility',
+    noteText:
+      'The allowance applies to qualifying buildings or improvements owned by qualifying companies and is subject to the requirements of section 12S of the Income Tax Act.',
+    Icon: Wrench,
+  },
+  {
+    number: '03',
+    title: 'Employment Tax Incentive (ETI)',
+    keyFigure: 'Up to R1,500 per employee per month',
+    description:
+      "A government-supported incentive that reduces the cost of employing qualifying workers through a reduction in the employer's Pay-As-You-Earn (PAYE) tax liability.",
+    noteLabel: 'Important',
+    noteText:
+      "The normal employee age restriction of 18–29 years does not apply to qualifying employment within an SEZ. Other ETI requirements still apply, including the employee's qualifying status and the applicable working-hours requirements.",
+    Icon: HardHat,
+  },
+  {
+    number: '04',
+    title: 'VAT and Customs Relief',
+    description:
+      'Businesses operating within a designated Customs-Controlled Area (CCA) may benefit from VAT and customs relief on qualifying business transactions. The benefits include:',
+    bullets: [
+      {
+        label: 'Import duty rebates:',
+        text: 'Relief on qualifying production-related raw materials, machinery and equipment imported for use in manufacturing, subject to applicable customs rebate provisions.',
+      },
+      {
+        label: 'VAT import relief:',
+        text: 'Exemption from VAT on the importation of certain qualifying goods.',
+      },
+      {
+        label: 'Zero-rated supplies:',
+        text: 'Certain goods and services supplied to qualifying businesses within a CCA may be subject to VAT at 0%.',
+      },
+      {
+        label: 'Customs facilitation:',
+        text: 'Efficient and expedited customs administration within the Customs-Controlled Area.',
+      },
+    ],
+    noteLabel: 'Important',
+    noteText:
+      'VAT and customs benefits are subject to the applicable customs tariff provisions, VAT legislation and SARS requirements. There is no single fixed rebate percentage applicable to all imports.',
+    Icon: Banknote,
+  },
+];
+
+const TaxIncentivesSection = () => {
+  return (
+    <section
+      id="tax-incentives"
+      style={{
+        background: '#FAFAF8',
+        paddingTop: 'clamp(48px, 8vw, 96px)',
+        paddingBottom: 'clamp(48px, 8vw, 96px)',
+      }}
+    >
+      <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <FadeUp className="mb-10 sm:mb-12">
+          <p
+            style={{
+              fontFamily: BODY_FONT,
+              fontSize: '12px',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.18em',
+              color: '#e87326',
+              margin: '0 0 8px 0',
+            }}
+          >
+            Creating a competitive environment for investment and industrial growth.
+          </p>
+          <h2
+            style={{
+              fontFamily: HEADING_FONT,
+              fontSize: 'clamp(28px, 4vw, 44px)',
+              fontWeight: 800,
+              color: '#023A23',
+              margin: '0 0 16px 0',
+              letterSpacing: '-0.5px',
+              lineHeight: 1.1,
+            }}
+          >
+            SEZ Tax Incentives
+          </h2>
+          <p
+            style={{
+              fontFamily: BODY_FONT,
+              fontSize: '15px',
+              lineHeight: 1.8,
+              color: '#4B5563',
+              maxWidth: '900px',
+              margin: 0,
+            }}
+          >
+            The South African Government, through the Department of Trade, Industry and Competition (the dtic), provides a package of tax incentives intended to encourage investment, industrial development and employment creation within qualifying Special Economic Zones (SEZs).
+          </p>
+        </FadeUp>
+
+        {/* 2 x 2 Grid of Incentive Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          {TAX_INCENTIVE_CARDS.map((card, idx) => {
+            const Icon = card.Icon;
+            return (
+              <FadeUp key={card.number} delay={idx * 0.08} className="h-full">
+                <div
+                  className="h-full flex flex-col justify-between bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-[#023A23]/10"
+                  style={{ borderLeft: '4px solid #28B674' }}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-4 mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-11 h-11 rounded-xl bg-[#023A23]/5 text-[#023A23] flex items-center justify-center shrink-0">
+                          <Icon size={22} aria-hidden="true" />
+                        </div>
+                        <span
+                          style={{
+                            fontFamily: HEADING_FONT,
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            letterSpacing: '0.16em',
+                            color: '#28B674',
+                          }}
+                        >
+                          CARD {card.number}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3
+                      style={{
+                        fontFamily: HEADING_FONT,
+                        fontSize: 'clamp(18px, 2vw, 22px)',
+                        fontWeight: 700,
+                        color: '#023A23',
+                        margin: '0 0 8px 0',
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {card.title}
+                    </h3>
+
+                    {card.keyFigure && (
+                      <div
+                        style={{
+                          fontFamily: HEADING_FONT,
+                          fontSize: 'clamp(24px, 3vw, 32px)',
+                          fontWeight: 800,
+                          color: '#023A23',
+                          margin: '0 0 12px 0',
+                          lineHeight: 1.15,
+                        }}
+                      >
+                        {card.keyFigure}
+                      </div>
+                    )}
+
+                    <p
+                      style={{
+                        fontFamily: BODY_FONT,
+                        fontSize: '14px',
+                        lineHeight: 1.75,
+                        color: '#374151',
+                        margin: '0 0 12px 0',
+                      }}
+                    >
+                      {card.description}
+                    </p>
+
+                    {card.bullets && (
+                      <ul className="space-y-2 mb-4 pl-4 list-disc text-[13.5px] leading-relaxed text-[#374151]">
+                        {card.bullets.map((b) => (
+                          <li key={b.label}>
+                            <strong className="text-[#023A23]">{b.label}</strong> {b.text}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  <div
+                    className="pt-4 mt-2 border-t border-gray-100"
+                    style={{
+                      fontFamily: BODY_FONT,
+                      fontSize: '12.5px',
+                      lineHeight: 1.65,
+                      color: '#023A23',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>{card.noteLabel}:</span> {card.noteText}
+                  </div>
+                </div>
+              </FadeUp>
+            );
+          })}
+        </div>
+
+        {/* Full-Width Dark Green Closing Note Strip */}
+        <FadeUp delay={0.1}>
+          <div
+            className="rounded-2xl p-6 sm:p-8 text-white mb-8"
+            style={{ background: '#023A23' }}
+          >
+            <p
+              style={{
+                fontFamily: BODY_FONT,
+                fontSize: '14.5px',
+                lineHeight: 1.8,
+                color: '#ffffff',
+                margin: 0,
+              }}
+            >
+              The four incentives highlighted above represent key tax benefits available under the SEZ framework and are not an exhaustive list of available support. Investors may also access additional incentives, funding opportunities and business support programmes offered by the Department of Trade, Industry and Competition (the dtic) and other government institutions, subject to the nature of the investment and applicable eligibility requirements.
+            </p>
+          </div>
+        </FadeUp>
+
+        {/* Primary CTA Button */}
+        <div className="flex justify-center">
+          <a
+            href="/documents/SEZ-Tax-Incentives-Brochure.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm no-underline transition-all duration-200 shadow-md hover:opacity-90"
+            style={{
+              background: '#023A23',
+              color: '#ffffff',
+              fontFamily: BODY_FONT,
+            }}
+          >
+            <Download size={16} aria-hidden="true" />
+            <span>Download the SEZ Tax Incentives brochure (PDF)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 // ─── Investment Journey Section ───────────────────────────────────────────────
 const JourneySection = () => {
   return <section style={{
@@ -972,6 +1242,259 @@ const JourneySection = () => {
       </div>
     </div>
   </section>;
+};
+
+// ─── One Stop Shop Section ────────────────────────────────────────────────────
+interface OneStopOfferingCard {
+  number: string;
+  title: string;
+  description: string;
+  services: string[];
+}
+
+const ONE_STOP_SHOP_OFFERINGS: OneStopOfferingCard[] = [
+  {
+    number: '01',
+    title: 'Business Registration',
+    description: 'Support with formalising and registering your business.',
+    services: [
+      'Company registration through CIPC',
+      'Beneficial ownership filing',
+      'SARS tax registration',
+      'UIF and Compensation Fund registration',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Visas and Work Permits',
+    description: 'Guidance and facilitation relating to immigration requirements for investors and employees.',
+    services: [
+      'Business visa recommendations (VRS)',
+      'Critical skills visa facilitation',
+      'Intra-company transfer permits',
+      'Department of Home Affairs coordination',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Licences and Permits',
+    description: 'Assistance in navigating sector-specific regulatory and compliance requirements.',
+    services: [
+      'Sector-specific operating licences',
+      'Environmental Impact Assessments (EIA)',
+      'Water use licences',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Infrastructure and Utilities',
+    description: 'Facilitation of access to essential infrastructure and utility services.',
+    services: [
+      'Eskom connections',
+      'Municipal bulk services facilitation',
+      'Land zoning and transfers',
+      'Municipal rates and services guidance',
+      'Industrial site identification',
+    ],
+  },
+  {
+    number: '05',
+    title: 'Trade and Customs',
+    description: 'Guidance to support domestic and international trade activities.',
+    services: [
+      'SARS customs registration',
+      'Import and export facilitation',
+      'Tariff and rebate guidance',
+      'ITAC permit facilitation',
+      'International investment missions',
+    ],
+  },
+  {
+    number: '06',
+    title: 'Incentives and Finance Access',
+    description: 'Assistance in identifying relevant incentives and accessing development finance opportunities.',
+    services: [
+      'Guidance on incentive application processes',
+      'Introductions and referrals to development finance institutions',
+      'Facilitation of funding engagements and investment project presentations to potential financiers',
+      'SEZ incentive facilitation',
+      'Guidance on accessing government funding programmes and financial support mechanisms',
+    ],
+  },
+];
+
+const OneStopShopSection = () => {
+  return (
+    <section
+      id="one-stop-shop"
+      style={{
+        background: '#ffffff',
+        paddingTop: 'clamp(48px, 8vw, 96px)',
+        paddingBottom: 'clamp(48px, 8vw, 96px)',
+      }}
+    >
+      <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <FadeUp className="mb-10 sm:mb-12">
+          <p
+            style={{
+              fontFamily: BODY_FONT,
+              fontSize: '12px',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.18em',
+              color: '#e87326',
+              margin: '0 0 8px 0',
+            }}
+          >
+            We are ready to support your business journey
+          </p>
+          <h2
+            style={{
+              fontFamily: HEADING_FONT,
+              fontSize: 'clamp(28px, 4vw, 44px)',
+              fontWeight: 800,
+              color: '#023A23',
+              margin: '0 0 18px 0',
+              letterSpacing: '-0.5px',
+              lineHeight: 1.1,
+            }}
+          >
+            One Stop Shop
+          </h2>
+          <div className="space-y-4 max-w-[960px]">
+            <p
+              style={{
+                fontFamily: BODY_FONT,
+                fontSize: '14.5px',
+                lineHeight: 1.8,
+                color: '#374151',
+                margin: 0,
+              }}
+            >
+              The Mpumalanga Nkomazi Special Economic Zone's One Stop Shop (OSS) is established to support investors and businesses operating, or intending to establish operations, within the SEZ. It serves as a central point of contact, facilitating engagement between investors and relevant government departments, agencies and institutions.
+            </p>
+            <p
+              style={{
+                fontFamily: BODY_FONT,
+                fontSize: '14.5px',
+                lineHeight: 1.8,
+                color: '#374151',
+                margin: 0,
+              }}
+            >
+              The OSS provides guidance and facilitation on business registrations, licences and permits, visa services, infrastructure and utility requirements, trade and customs processes, as well as access to investment incentives and development finance.
+            </p>
+            <p
+              style={{
+                fontFamily: BODY_FONT,
+                fontSize: '14.5px',
+                lineHeight: 1.8,
+                color: '#374151',
+                margin: 0,
+              }}
+            >
+              Through coordinated support and ongoing engagement, the One Stop Shop seeks to simplify administrative processes, address investment-related challenges and create a more enabling environment for business establishment, operations and growth within the Mpumalanga Nkomazi SEZ.
+            </p>
+          </div>
+        </FadeUp>
+
+        {/* Sub-heading above cards */}
+        <h3
+          style={{
+            fontFamily: HEADING_FONT,
+            fontSize: 'clamp(20px, 2.4vw, 26px)',
+            fontWeight: 700,
+            color: '#023A23',
+            margin: '0 0 24px 0',
+          }}
+        >
+          Our One Stop Shop Offerings
+        </h3>
+
+        {/* 6 Cards: 3 x 2 on desktop, 2 cols on tablet, 1 on mobile */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+          {ONE_STOP_SHOP_OFFERINGS.map((card, idx) => (
+            <FadeUp key={card.number} delay={idx * 0.06} className="h-full">
+              <div
+                className="h-full flex flex-col bg-[#FAFAF8] rounded-2xl p-6 shadow-sm border border-[#023A23]/10"
+                style={{ borderLeft: '4px solid #28B674' }}
+              >
+                <div
+                  style={{
+                    fontFamily: HEADING_FONT,
+                    fontSize: '12px',
+                    fontWeight: 800,
+                    letterSpacing: '0.16em',
+                    color: '#28B674',
+                    marginBottom: '6px',
+                  }}
+                >
+                  {card.number}
+                </div>
+                <h3
+                  style={{
+                    fontFamily: HEADING_FONT,
+                    fontSize: '18px',
+                    fontWeight: 700,
+                    color: '#023A23',
+                    margin: '0 0 8px 0',
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  style={{
+                    fontFamily: BODY_FONT,
+                    fontSize: '13.5px',
+                    lineHeight: 1.65,
+                    color: '#4B5563',
+                    margin: '0 0 14px 0',
+                  }}
+                >
+                  {card.description}
+                </p>
+                <ul className="space-y-2 pl-4 list-disc text-[13px] leading-relaxed text-[#374151] m-0">
+                  {card.services.map((service) => (
+                    <li key={service}>{service}</li>
+                  ))}
+                </ul>
+              </div>
+            </FadeUp>
+          ))}
+        </div>
+
+        {/* Closing CTA */}
+        <div className="flex flex-col items-center text-center gap-3">
+          <Link
+            to="/contact?subject=One%20Stop%20Shop#enquiry"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm no-underline transition-all duration-200 shadow-md hover:opacity-90"
+            style={{
+              background: '#023A23',
+              color: '#ffffff',
+              fontFamily: BODY_FONT,
+            }}
+          >
+            <span>Speak to the One Stop Shop</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a
+            href="mailto:invest@nkomazisez.co.za"
+            style={{
+              fontFamily: BODY_FONT,
+              fontSize: '13.5px',
+              fontWeight: 600,
+              color: '#023A23',
+              textDecoration: 'none',
+            }}
+          >
+            invest@nkomazisez.co.za
+          </a>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 // ─── Opportunities Section ─────────────────────────────────────────────────────
@@ -1541,7 +2064,21 @@ const LeaseCard = ({
             flex: 1
           }}
         >
-          {item.description}
+          {item.description.includes('One-Stop-Shop Investor Centre') ? (
+            <>
+              {item.description.split('One-Stop-Shop Investor Centre')[0]}
+              <a
+                href="#one-stop-shop"
+                onClick={(e) => e.stopPropagation()}
+                style={{ color: '#023A23', fontWeight: 600, textDecoration: 'underline' }}
+              >
+                One-Stop-Shop Investor Centre
+              </a>
+              {item.description.split('One-Stop-Shop Investor Centre')[1]}
+            </>
+          ) : (
+            item.description
+          )}
         </p>
 
         {/* Size & Tenure Badges */}
@@ -1692,7 +2229,7 @@ const LeasingListingsSection = () => {
           id: o.id,
           title: o.title,
           category: mappedCat,
-          size: o.hectares ? `${o.hectares} Ha` : 'Serviced Industrial Parcel',
+          size: o.hectares ? (/ha/i.test(o.hectares) ? o.hectares : `${o.hectares} Ha`) : 'Serviced Industrial Parcel',
           leaseTerm: '30–99 Year Ground Lease',
           zoning: `${o.sector} Industrial Hub`,
           status: 'Available' as const,
@@ -1987,7 +2524,10 @@ const ResourcesSection = () => {
       index: String(idx + 1).padStart(2, '0'),
       title: r.title,
       description: r.description || `${r.category} document (${r.format} • ${r.fileSize})`,
-      href: '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf',
+      href:
+        r.id === 'res-2' || r.title.toLowerCase().includes('tax incentives')
+          ? '/documents/SEZ-Tax-Incentives-Brochure.pdf'
+          : '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf',
       fileSize: r.fileSize,
       format: r.format
     }));
@@ -2233,7 +2773,7 @@ const CTASection = () => {
             }} />
 
             <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-              <a href="mailto:invest@nkomazisez.gov.za" style={{
+              <a href="mailto:invest@nkomazisez.co.za" style={{
                 fontFamily: BODY_FONT,
                 fontSize: '14px',
                 color: '#F2AE37',
@@ -2245,13 +2785,13 @@ const CTASection = () => {
               }} onMouseLeave={e => {
                 (e.currentTarget as HTMLAnchorElement).style.opacity = '1';
               }}>
-                invest@nkomazisez.gov.za
+                invest@nkomazisez.co.za
               </a>
               <span style={{
                 color: 'rgba(17,17,17,0.2)',
                 fontSize: '12px'
               }}>—</span>
-              <a href="mailto:info@nkomazisez.gov.za" style={{
+              <a href="mailto:info@nkomazisez.co.za" style={{
                 fontFamily: BODY_FONT,
                 fontSize: '14px',
                 color: 'rgba(17,17,17,0.5)',
@@ -2262,7 +2802,7 @@ const CTASection = () => {
               }} onMouseLeave={e => {
                 (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(17,17,17,0.5)';
               }}>
-                info@nkomazisez.gov.za
+                info@nkomazisez.co.za
               </a>
             </div>
           </div>
@@ -2325,7 +2865,11 @@ export function InvestorHubPage() {
     <HeroScrollBar />
     <WhyInvestSection />
     <GoldDivider />
+    <TaxIncentivesSection />
+    <GoldDivider />
     <JourneySection />
+    <GoldDivider />
+    <OneStopShopSection />
     <GoldDivider />
     <OpportunitiesSection />
     <GoldDivider />
