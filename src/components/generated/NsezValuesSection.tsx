@@ -93,12 +93,12 @@ const COLORS = {
 };
 
 const UNIFIED_TILE_STYLE: LetterTileStyle = {
-  background: 'radial-gradient(circle at 50% 50%, rgba(242,174,55,0.14) 0%, rgba(242,174,55,0.03) 42%, rgba(2,58,35,0) 74%), #081B12',
-  activeBackground: 'radial-gradient(circle at 50% 50%, rgba(242,174,55,0.24) 0%, rgba(242,174,55,0.08) 44%, rgba(2,58,35,0) 76%), #0D2619',
-  borderColor: 'rgba(242,174,55,0.4)',
-  activeBorderColor: '#F2AE37',
-  boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-  activeBoxShadow: '0 4px 20px rgba(0,0,0,0.3), 0 0 24px rgba(242,174,55,0.35)'
+  background: '#28B674',
+  activeBackground: '#28B674',
+  borderColor: '#28B674',
+  activeBorderColor: '#28B674',
+  boxShadow: 'none',
+  activeBoxShadow: 'none'
 };
 
 const LETTER_TILE_STYLES: Record<string, LetterTileStyle> = {
@@ -372,12 +372,12 @@ export const NsezValuesSection = () => {
               y: -96,
               opacity: 0,
               scale: 0.96,
-              textShadow: '0 4px 24px rgba(0,0,0,0.35)'
+              textShadow: 'none'
             }} animate={item.controls} className="nsez-letter-item mb-3 inline-flex origin-left flex-col items-center font-black leading-[0.88] tracking-[-0.085em] will-change-transform" style={{
               fontSize: 'clamp(48px, 6vw, 72px)',
-              color: COLORS.gold,
-              opacity: item.isActive ? 1 : 0.88,
-              textShadow: '0 4px 24px rgba(0,0,0,0.35)'
+              color: '#FFFFFF',
+              opacity: 1,
+              textShadow: 'none'
             }}>
                   <motion.span className="block" animate={{
                 y: [0, index % 2 === 0 ? -8 : -6]
@@ -417,7 +417,7 @@ export const NsezValuesSection = () => {
                 delay: 0.28 + index * 0.08,
                 duration: 0.42,
                 ease: EASE_OUT
-              }} className="nsez-letter-tick mt-1 h-[2px] w-6 origin-center bg-[#F2AE37]" />
+              }} className="nsez-letter-tick mt-1 h-[2px] w-6 origin-center bg-[#28B674]" />
                 </motion.div>)}
             </motion.div>
           </motion.aside>
