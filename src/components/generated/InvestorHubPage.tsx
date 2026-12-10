@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
+import {
+  PropertyProfileCard,
+  PropertyProfileModal,
+  PropertyProfileData,
+} from './PropertyProfileTemplate';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_RESOURCES, INITIAL_OPPORTUNITIES } from '../../admin/mockData';
 import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityItem, InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
@@ -1785,418 +1790,144 @@ const OpportunitiesSection = () => {
 };
 
 // ─── Leasing & Industrial Property Listings ──────────────────────────────────
-interface LeasingListing {
-  id: string;
-  title: string;
-  category: 'Agro-Processing' | 'Logistics & Warehousing' | 'Manufacturing' | 'Commercial & Office';
-  size: string;
-  leaseTerm: string;
-  zoning: string;
-  status: 'Available' | 'Phase 1 Allocation' | 'Pre-Leasing' | 'EOI Open';
-  description: string;
-  location: string;
-  referenceNumber: string;
-}
+/** Master switch to show or hide live property listings in the Investor Hub */
+export const PROPERTY_LISTINGS_ENABLED = true;
 
-const LEASING_LISTINGS: LeasingListing[] = [
+const PROPERTY_PROFILES: PropertyProfileData[] = [
   {
     id: 'lease-01',
+    referenceNumber: 'MNSEZ-PROP-01',
     title: 'Agro-Processing Serviced Industrial Parcels',
     category: 'Agro-Processing',
-    size: '2.5 Ha – 12.0 Ha',
-    leaseTerm: '30–99 Year Ground Lease',
-    zoning: 'Special Industrial / Agro-Processing Hub',
-    status: 'Phase 1 Allocation',
-    description: 'Fully serviced industrial plots engineered for citrus and subtropical fruit processing, cold-chain packing, macadamia processing, and juice packaging with high-capacity bulk utility tie-ins.',
+    siteSize: '2.5 Ha – 12.0 Ha',
     location: 'Zone 1A · Agro-Industrial Hub',
-    referenceNumber: 'NSEZ-LEAS-01'
+    infrastructure: [
+      'Bulk 3-Phase Power',
+      'Potable & Process Water',
+      'Effluent Treatment Tie-in',
+      'High-Speed Fibre',
+      'Paved Heavy-Vehicle Access',
+    ],
+    rentalRate: 'From R45 / m² p.m. (indicative) / Ground Lease POA',
+    leaseTerms: '30–99 Year Ground Lease',
+    zoning: 'Special Industrial / Agro-Processing Hub',
+    availabilityStatus: 'Phase 1 Allocation',
+    description: 'Fully serviced industrial plots engineered for citrus and subtropical fruit processing, cold-chain packing, macadamia processing, and juice packaging with high-capacity bulk utility tie-ins.',
+    enabled: true,
   },
   {
     id: 'lease-02',
+    referenceNumber: 'MNSEZ-PROP-02',
     title: 'Bonded Logistics & Cold Chain Warehousing',
     category: 'Logistics & Warehousing',
-    size: '3,500 m² – 18,000 m² GLA',
-    leaseTerm: '5–15 Year Commercial Lease',
-    zoning: 'Bonded Logistics & Customs Controlled',
-    status: 'Available',
-    description: 'Modern, high-bay cross-dock logistics facilities featuring 12.5m eaves height, automated dock levelers, integrated cold storage chambers, and dedicated heavy-vehicle marshalling yards.',
+    siteSize: '3,500 m² – 18,000 m² GLA',
     location: 'Zone 2B · Freight & Dry Port',
-    referenceNumber: 'NSEZ-LEAS-02'
+    infrastructure: [
+      '12.5m Eaves & Automated Dock Levelers',
+      'Cold Storage Ready',
+      '24/7 Perimeter Security & CCTV',
+      'Heavy-Vehicle Marshalling Yard',
+      'Customs-Controlled Gate',
+    ],
+    rentalRate: 'From R78 / m² GLA p.m. (indicative)',
+    leaseTerms: '5–15 Year Commercial Lease',
+    zoning: 'Bonded Logistics & Customs Controlled',
+    availabilityStatus: 'Available',
+    description: 'Modern, high-bay cross-dock logistics facilities featuring 12.5m eaves height, automated dock levelers, integrated cold storage chambers, and dedicated heavy-vehicle marshalling yards.',
+    enabled: true,
   },
   {
     id: 'lease-03',
+    referenceNumber: 'MNSEZ-PROP-03',
     title: 'Plug-and-Play Light Manufacturing Shells',
     category: 'Manufacturing',
-    size: '800 m² – 3,200 m² Modular',
-    leaseTerm: '3–10 Year Renewable Lease',
-    zoning: 'Light Industrial / Assembly',
-    status: 'Pre-Leasing',
-    description: 'Turnkey industrial units built for fast-track operational setup. Ideal for agro-machinery assembly, solar component manufacture, light packaging, and high-tech fabrication.',
+    siteSize: '800 m² – 3,200 m² Modular',
     location: 'Zone 1C · Advanced Manufacturing',
-    referenceNumber: 'NSEZ-LEAS-03'
+    infrastructure: [
+      'Dedicated Substation Feed',
+      'Roller Shutter & Dock Access',
+      'Fire Suppression & Sprinkler Grid',
+      'Fibre Connectivity',
+      'Staff Amenities & Parking',
+    ],
+    rentalRate: 'From R68 / m² p.m. (indicative)',
+    leaseTerms: '3–10 Year Renewable Lease',
+    zoning: 'Light Industrial / Assembly',
+    availabilityStatus: 'Pre-Leasing',
+    description: 'Turnkey industrial units built for fast-track operational setup. Ideal for agro-machinery assembly, solar component manufacture, light packaging, and high-tech fabrication.',
+    enabled: true,
   },
   {
     id: 'lease-04',
+    referenceNumber: 'MNSEZ-PROP-04',
     title: 'Commercial Trade Centre & OSS Suites',
     category: 'Commercial & Office',
-    size: '120 m² – 950 m²',
-    leaseTerm: '2–5 Year Flexible Lease',
-    zoning: 'Commercial & Financial Hub',
-    status: 'EOI Open',
-    description: 'Grade-A professional corporate suites within the SEZ Administrative Complex, adjacent to the SARS Customs Gateway and One-Stop-Shop Investor Centre.',
+    siteSize: '120 m² – 950 m²',
     location: 'Zone 0 · Administrative Complex',
-    referenceNumber: 'NSEZ-LEAS-04'
+    infrastructure: [
+      'Backup Power & HVAC',
+      'Enterprise Fibre Redundancy',
+      'Boardroom & Conference Access',
+      'Access-Controlled Security',
+      'On-Site Investor Parking',
+    ],
+    rentalRate: 'From R135 / m² p.m. (indicative)',
+    leaseTerms: '2–5 Year Flexible Lease',
+    zoning: 'Commercial & Financial Hub',
+    availabilityStatus: 'EOI Open',
+    description: 'Grade-A professional corporate suites within the SEZ Administrative Complex, adjacent to the SARS Customs Gateway and One-Stop-Shop Investor Centre.',
+    enabled: true,
   },
   {
     id: 'lease-05',
+    referenceNumber: 'MNSEZ-PROP-05',
     title: 'Bulk Grain & Dry Commodity Silo Precinct',
     category: 'Agro-Processing',
-    size: '1.8 Ha – 4.5 Ha Rail-Linked',
-    leaseTerm: '20–50 Year Development Lease',
-    zoning: 'Heavy Industrial / Rail Handling',
-    status: 'Available',
-    description: 'Direct rail-siding adjacent land parcel engineered for grain silos, fertilizer blending, and regional commodity transfer connecting directly to the Maputo Rail Corridor.',
+    siteSize: '1.8 Ha – 4.5 Ha Rail-Linked',
     location: 'Zone 1D · Rail Freight Terminal',
-    referenceNumber: 'NSEZ-LEAS-05'
+    infrastructure: [
+      'Direct Rail-Siding Interface',
+      'High-Voltage Bulk Power',
+      'Heavy-Axle Road Network',
+      'Stormwater & Weighbridge Access',
+    ],
+    rentalRate: 'Ground Lease POA (Site-Specific)',
+    leaseTerms: '20–50 Year Development Lease',
+    zoning: 'Heavy Industrial / Rail Handling',
+    availabilityStatus: 'Available',
+    description: 'Direct rail-siding adjacent land parcel engineered for grain silos, fertilizer blending, and regional commodity transfer connecting directly to the Maputo Rail Corridor.',
+    enabled: true,
   },
   {
     id: 'lease-06',
+    referenceNumber: 'MNSEZ-PROP-06',
     title: 'Heavy Vehicle Fleet Maintenance & Service Depots',
     category: 'Logistics & Warehousing',
-    size: '5,000 m² – 12,000 m² Yard',
-    leaseTerm: '10–20 Year Commercial Lease',
-    zoning: 'Transport & Fleet Support',
-    status: 'Pre-Leasing',
-    description: 'Specialised transport support facility featuring multi-bay truck inspection pits, diesel fuel bunkering depot, driver rest amenities, and secure overnight commercial fleet parking.',
+    siteSize: '5,000 m² – 12,000 m² Yard',
     location: 'Zone 2A · Corridor Logistics Park',
-    referenceNumber: 'NSEZ-LEAS-06'
-  }
+    infrastructure: [
+      'Reinforced Hardstand Yard',
+      'Multi-Bay Inspection Pits',
+      'Oil/Water Separator & Wash Bay',
+      '24/7 Gated Security & Lighting',
+    ],
+    rentalRate: 'From R52 / m² Hardstand & Bay (indicative)',
+    leaseTerms: '10–20 Year Commercial Lease',
+    zoning: 'Transport & Fleet Support',
+    availabilityStatus: 'Pre-Leasing',
+    description: 'Specialised transport support facility featuring multi-bay truck inspection pits, diesel fuel bunkering depot, driver rest amenities, and secure overnight commercial fleet parking.',
+    enabled: true,
+  },
 ];
 
 const LEASING_CATEGORIES = ['All', 'Agro-Processing', 'Logistics & Warehousing', 'Manufacturing', 'Commercial & Office'] as const;
-
-// ─── Lease Category Colors ────────────────────────────────────────────────────
-const getLeasingCategoryColor = (cat: string) => {
-  switch (cat) {
-    case 'Agro-Processing':
-      return '#28B674';
-    case 'Logistics & Warehousing':
-      return '#F2AE37';
-    case 'Manufacturing':
-      return '#0F3024';
-    case 'Commercial & Office':
-      return '#1A2744';
-    default:
-      return '#28B674';
-  }
-};
-
-// ─── Lease Card (Formatted identical to Tender OpportunityCard) ──────────────
-const LeaseCard = ({
-  item,
-  index
-}: {
-  item: LeasingListing;
-  index: number;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, {
-    once: true,
-    margin: '-30px'
-  });
-  const [hovered, setHovered] = useState(false);
-
-  const statusStyles: Record<string, { bg: string; text: string }> = {
-    Available: {
-      bg: 'rgba(40, 182, 116,0.12)',
-      text: '#28B674'
-    },
-    'Phase 1 Allocation': {
-      bg: 'rgba(242, 174, 55,0.18)',
-      text: '#F2AE37'
-    },
-    'Pre-Leasing': {
-      bg: 'rgba(232,82,26,0.12)',
-      text: '#E77227'
-    },
-    'EOI Open': {
-      bg: 'rgba(26,39,68,0.12)',
-      text: '#1A2744'
-    }
-  };
-
-  const ss = statusStyles[item.status] || {
-    bg: 'rgba(40, 182, 116,0.12)',
-    text: '#28B674'
-  };
-  const catColor = getLeasingCategoryColor(item.category);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{
-        opacity: 0,
-        y: 24
-      }}
-      animate={inView ? {
-        opacity: 1,
-        y: 0
-      } : {}}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.08,
-        ease: 'easeOut'
-      }}
-      whileHover={{
-        scale: 1.005
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={() => {
-        window.location.href = `/contact?subject=${encodeURIComponent('Leasing Inquiry: ' + item.title)}`;
-      }}
-      style={{
-        background: '#FAFAF8',
-        border: '1px solid rgba(2, 58, 35,0.1)',
-        borderRadius: '20px',
-        overflow: 'hidden',
-        boxShadow: hovered ? '0 12px 40px rgba(0,0,0,0.09)' : '0 4px 24px rgba(0,0,0,0.05)',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        cursor: 'pointer',
-        transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-        position: 'relative'
-      }}
-    >
-      {/* Left vertical accent bar */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: '4px',
-          background: hovered ? catColor : `linear-gradient(to bottom, ${catColor}, transparent)`,
-          transition: 'background 0.2s ease'
-        }}
-      />
-
-      {/* Card body */}
-      <div
-        className="p-5 sm:p-7"
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          flex: 1,
-          paddingLeft: 'clamp(24px, 3vw, 32px)'
-        }}
-      >
-        {/* Status + category row */}
-        <div
-          className="flex items-center justify-between"
-          style={{
-            marginBottom: '12px'
-          }}
-        >
-          <span
-            style={{
-              fontFamily: BODY_FONT,
-              fontSize: '10px',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              padding: '4px 10px',
-              borderRadius: '99px',
-              background: ss.bg,
-              color: ss.text,
-              whiteSpace: 'nowrap'
-            }}
-          >
-            {item.status}
-          </span>
-          <span
-            style={{
-              fontFamily: HEADING_FONT,
-              fontWeight: 700,
-              fontSize: '10px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              padding: '3px 10px',
-              borderRadius: '99px',
-              background: catColor + '22',
-              color: catColor,
-              whiteSpace: 'nowrap'
-            }}
-          >
-            {item.category}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3
-          className="text-lg sm:text-xl lg:text-2xl"
-          style={{
-            fontFamily: HEADING_FONT,
-            fontWeight: 700,
-            color: '#0F3024',
-            margin: '0 0 10px 0',
-            lineHeight: 1.15,
-            letterSpacing: '-0.3px'
-          }}
-        >
-          {item.title}
-        </h3>
-
-        {/* Description */}
-        <p
-          style={{
-            fontFamily: BODY_FONT,
-            fontSize: '13px',
-            color: '#5a6474',
-            margin: 0,
-            lineHeight: 1.75,
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-            flex: 1
-          }}
-        >
-          {item.description.includes('One-Stop-Shop Investor Centre') ? (
-            <>
-              {item.description.split('One-Stop-Shop Investor Centre')[0]}
-              <a
-                href="#one-stop-shop"
-                onClick={(e) => e.stopPropagation()}
-                style={{ color: '#023A23', fontWeight: 600, textDecoration: 'underline' }}
-              >
-                One-Stop-Shop Investor Centre
-              </a>
-              {item.description.split('One-Stop-Shop Investor Centre')[1]}
-            </>
-          ) : (
-            item.description
-          )}
-        </p>
-
-        {/* Size & Tenure Badges */}
-        <div
-          className="flex flex-wrap items-center gap-2"
-          style={{
-            marginTop: '14px',
-            marginBottom: '2px'
-          }}
-        >
-          <span
-            style={{
-              fontFamily: BODY_FONT,
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#0F3024',
-              background: 'rgba(2, 58, 35,0.06)',
-              padding: '3px 8px',
-              borderRadius: '6px'
-            }}
-          >
-            {item.size}
-          </span>
-          <span
-            style={{
-              fontFamily: BODY_FONT,
-              fontSize: '11px',
-              fontWeight: 500,
-              color: '#5a6474',
-              background: 'rgba(0,0,0,0.04)',
-              padding: '3px 8px',
-              borderRadius: '6px'
-            }}
-          >
-            {item.leaseTerm}
-          </span>
-        </div>
-
-        {/* Card footer */}
-        <div
-          style={{
-            borderTop: '1px solid rgba(2, 58, 35,0.08)',
-            paddingTop: '16px',
-            marginTop: '16px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
-        >
-          <div className="flex items-center gap-2">
-            <MapPin
-              size={13}
-              style={{
-                color: GOLD,
-                flexShrink: 0
-              }}
-            />
-            <span
-              style={{
-                fontFamily: BODY_FONT,
-                fontSize: '12px',
-                color: '#667',
-                letterSpacing: '0.03em'
-              }}
-            >
-              {item.location}
-            </span>
-          </div>
-
-          <motion.a
-            href={`/contact?subject=${encodeURIComponent('Leasing Inquiry: ' + item.title)}`}
-            onClick={e => {
-              e.stopPropagation();
-            }}
-            className="flex items-center gap-2 no-underline"
-            style={{
-              fontFamily: BODY_FONT,
-              fontSize: '11px',
-              fontWeight: 700,
-              color: '#28B674',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase'
-            }}
-            whileHover={{
-              x: 2
-            }}
-            transition={{
-              duration: 0.15
-            }}
-          >
-            <span>Inquire Now</span>
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '50%',
-                background: hovered ? '#28B674' : 'rgba(2, 58, 35,0.08)',
-                color: hovered ? '#ffffff' : '#28B674',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                transition: 'background 0.2s ease, color 0.2s ease'
-              }}
-            >
-              <ArrowRightIcon />
-            </div>
-          </motion.a>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
 
 // ─── Leasing Listings Section ────────────────────────────────────────────────
 const LeasingListingsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const [selectedProfile, setSelectedProfile] = useState<PropertyProfileData | null>(null);
   const [adminOpps, setAdminOpps] = useState<AdminOpportunityItem[]>(() =>
     loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES)
   );
@@ -2215,32 +1946,42 @@ const LeasingListingsSection = () => {
     };
   }, []);
 
-  const combinedListings = useMemo(() => {
-    const activeAdminOpps = adminOpps
+  const combinedListings = useMemo<PropertyProfileData[]>(() => {
+    if (!PROPERTY_LISTINGS_ENABLED) return [];
+
+    const activeAdminOpps: PropertyProfileData[] = adminOpps
       .filter(o => o.status === 'ACTIVE')
       .map(o => {
-        let mappedCat: 'Agro-Processing' | 'Logistics & Warehousing' | 'Manufacturing' | 'Commercial & Office' = 'Commercial & Office';
+        let mappedCat: PropertyProfileData['category'] = 'Commercial & Office';
         if (o.sector === 'Agro-processing') mappedCat = 'Agro-Processing';
         else if (o.sector === 'Logistics & Warehousing') mappedCat = 'Logistics & Warehousing';
         else if (o.sector === 'Manufacturing') mappedCat = 'Manufacturing';
 
         return {
           id: o.id,
+          referenceNumber: `MNSEZ-${o.id.toUpperCase()}`,
           title: o.title,
           category: mappedCat,
-          size: o.hectares ? (/ha/i.test(o.hectares) ? o.hectares : `${o.hectares} Ha`) : 'Serviced Industrial Parcel',
-          leaseTerm: '30–99 Year Ground Lease',
-          zoning: `${o.sector} Industrial Hub`,
-          status: 'Available' as const,
-          description: o.description,
+          siteSize: o.hectares ? (/ha/i.test(o.hectares) ? o.hectares : `${o.hectares} Ha`) : 'Serviced Industrial Parcel',
           location: o.location || 'Komatipoort Primary Precinct',
-          referenceNumber: `MNSEZ-${o.id.toUpperCase()}`
+          infrastructure: [
+            'Bulk 3-Phase Power',
+            'Municipal & Process Water',
+            'Heavy-Vehicle Road Access',
+            '24/7 Estate Security',
+          ],
+          rentalRate: 'POA / Custom Lease Terms',
+          leaseTerms: '30–99 Year Ground Lease',
+          zoning: `${o.sector} Industrial Hub`,
+          availabilityStatus: 'Available',
+          description: o.description,
+          enabled: true,
         };
       });
 
     const dynamicIds = new Set(activeAdminOpps.map(a => a.id));
-    const fallbackListings = LEASING_LISTINGS.filter(l => !dynamicIds.has(l.id));
-    return [...activeAdminOpps, ...fallbackListings];
+    const fallbackListings = PROPERTY_PROFILES.filter(l => !dynamicIds.has(l.id));
+    return [...activeAdminOpps, ...fallbackListings].filter(item => item.enabled !== false);
   }, [adminOpps]);
 
   const filteredListings = combinedListings.filter(item => {
@@ -2248,13 +1989,14 @@ const LeasingListingsSection = () => {
     const matchesSearch =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.location.toLowerCase().includes(searchQuery.toLowerCase());
+      item.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.infrastructure.some(infra => infra.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesFilter && matchesSearch;
   });
 
   const activeHeading = selectedCategory === 'All'
-    ? 'Active Lease Listings'
-    : `Active ${selectedCategory} Leases`;
+    ? 'Industrial Property Portfolio'
+    : `${selectedCategory} Properties`;
 
   return (
     <section
@@ -2409,12 +2151,40 @@ const LeasingListingsSection = () => {
           </div>
         </div>
 
-        {/* Lease Cards Grid (3 columns matching Tenders page) */}
-        {filteredListings.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+        {/* Property Profile Cards Grid */}
+        {!PROPERTY_LISTINGS_ENABLED || combinedListings.length === 0 ? (
+          <div className="rounded-2xl border border-[#023A23]/12 bg-[#FAFAF8] p-10 text-center sm:p-14">
+            <h3
+              className="m-0 mb-2 text-2xl font-bold text-[#023A23]"
+              style={{ fontFamily: HEADING_FONT }}
+            >
+              Property Listings Opening Soon
+            </h3>
+            <p
+              className="mx-auto mb-6 max-w-lg text-sm leading-relaxed text-[#111111]/65"
+              style={{ fontFamily: BODY_FONT }}
+            >
+              Serviced industrial parcels, agro-processing sites, and bonded logistics facilities are currently being prepared for allocation. Register your space requirements with our leasing desk.
+            </p>
+            <a
+              href="/contact?subject=Property%20Allocation%20Enquiry"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#023A23] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white no-underline transition-colors hover:bg-[#28B674]"
+              style={{ fontFamily: BODY_FONT }}
+            >
+              <span>Register Space Requirement</span>
+              <ArrowRight size={14} />
+            </a>
+          </div>
+        ) : filteredListings.length > 0 ? (
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {filteredListings.map((listing, index) => (
-                <LeaseCard key={listing.id} item={listing} index={index} />
+                <PropertyProfileCard
+                  key={listing.id}
+                  item={listing}
+                  index={index}
+                  onSelectProfile={setSelectedProfile}
+                />
               ))}
             </AnimatePresence>
           </div>
@@ -2448,6 +2218,12 @@ const LeasingListingsSection = () => {
           </div>
         )}
       </div>
+
+      {/* Reusable Property Profile Detail Modal */}
+      <PropertyProfileModal
+        item={selectedProfile}
+        onClose={() => setSelectedProfile(null)}
+      />
     </section>
   );
 };
