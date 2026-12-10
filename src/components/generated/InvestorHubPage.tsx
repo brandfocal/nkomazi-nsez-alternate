@@ -1793,139 +1793,6 @@ const OpportunitiesSection = () => {
 /** Master switch to show or hide live property listings in the Investor Hub */
 export const PROPERTY_LISTINGS_ENABLED = true;
 
-const PROPERTY_PROFILES: PropertyProfileData[] = [
-  {
-    id: 'lease-01',
-    referenceNumber: 'MNSEZ-PROP-01',
-    title: 'Agro-Processing Serviced Industrial Parcels',
-    category: 'Agro-Processing',
-    image: '/agro-processing.jpg',
-    siteSize: '2.5 Ha – 12.0 Ha',
-    location: 'Zone 1A · Agro-Industrial Hub',
-    infrastructure: [
-      'Bulk 3-Phase Power',
-      'Potable & Process Water',
-      'Effluent Treatment Tie-in',
-      'High-Speed Fibre',
-      'Paved Heavy-Vehicle Access',
-    ],
-    rentalRate: 'From R45 / m² p.m. (indicative) / Ground Lease POA',
-    leaseTerms: '30–99 Year Ground Lease',
-    zoning: 'Special Industrial / Agro-Processing Hub',
-    availabilityStatus: 'Phase 1 Allocation',
-    description: 'Fully serviced industrial plots engineered for citrus and subtropical fruit processing, cold-chain packing, macadamia processing, and juice packaging with high-capacity bulk utility tie-ins.',
-    enabled: true,
-  },
-  {
-    id: 'lease-02',
-    referenceNumber: 'MNSEZ-PROP-02',
-    title: 'Bonded Logistics & Cold Chain Warehousing',
-    category: 'Logistics & Warehousing',
-    image: '/warehousing.jpg',
-    siteSize: '3,500 m² – 18,000 m² GLA',
-    location: 'Zone 2B · Freight & Dry Port',
-    infrastructure: [
-      '12.5m Eaves & Automated Dock Levelers',
-      'Cold Storage Ready',
-      '24/7 Perimeter Security & CCTV',
-      'Heavy-Vehicle Marshalling Yard',
-      'Customs-Controlled Gate',
-    ],
-    rentalRate: 'From R78 / m² GLA p.m. (indicative)',
-    leaseTerms: '5–15 Year Commercial Lease',
-    zoning: 'Bonded Logistics & Customs Controlled',
-    availabilityStatus: 'Available',
-    description: 'Modern, high-bay cross-dock logistics facilities featuring 12.5m eaves height, automated dock levelers, integrated cold storage chambers, and dedicated heavy-vehicle marshalling yards.',
-    enabled: true,
-  },
-  {
-    id: 'lease-03',
-    referenceNumber: 'MNSEZ-PROP-03',
-    title: 'Plug-and-Play Light Manufacturing Shells',
-    category: 'Manufacturing',
-    image: '/manufacturing.jpg',
-    siteSize: '800 m² – 3,200 m² Modular',
-    location: 'Zone 1C · Advanced Manufacturing',
-    infrastructure: [
-      'Dedicated Substation Feed',
-      'Roller Shutter & Dock Access',
-      'Fire Suppression & Sprinkler Grid',
-      'Fibre Connectivity',
-      'Staff Amenities & Parking',
-    ],
-    rentalRate: 'From R68 / m² p.m. (indicative)',
-    leaseTerms: '3–10 Year Renewable Lease',
-    zoning: 'Light Industrial / Assembly',
-    availabilityStatus: 'Pre-Leasing',
-    description: 'Turnkey industrial units built for fast-track operational setup. Ideal for agro-machinery assembly, solar component manufacture, light packaging, and high-tech fabrication.',
-    enabled: true,
-  },
-  {
-    id: 'lease-04',
-    referenceNumber: 'MNSEZ-PROP-04',
-    title: 'Commercial Trade Centre & OSS Suites',
-    category: 'Commercial & Office',
-    image: '/Mbombela-HQ.jpg',
-    siteSize: '120 m² – 950 m²',
-    location: 'Zone 0 · Administrative Complex',
-    infrastructure: [
-      'Backup Power & HVAC',
-      'Enterprise Fibre Redundancy',
-      'Boardroom & Conference Access',
-      'Access-Controlled Security',
-      'On-Site Investor Parking',
-    ],
-    rentalRate: 'From R135 / m² p.m. (indicative)',
-    leaseTerms: '2–5 Year Flexible Lease',
-    zoning: 'Commercial & Financial Hub',
-    availabilityStatus: 'EOI Open',
-    description: 'Grade-A professional corporate suites within the SEZ Administrative Complex, adjacent to the SARS Customs Gateway and One-Stop-Shop Investor Centre.',
-    enabled: true,
-  },
-  {
-    id: 'lease-05',
-    referenceNumber: 'MNSEZ-PROP-05',
-    title: 'Bulk Grain & Dry Commodity Silo Precinct',
-    category: 'Agro-Processing',
-    image: '/komatipoort-site.jpg',
-    siteSize: '1.8 Ha – 4.5 Ha Rail-Linked',
-    location: 'Zone 1D · Rail Freight Terminal',
-    infrastructure: [
-      'Direct Rail-Siding Interface',
-      'High-Voltage Bulk Power',
-      'Heavy-Axle Road Network',
-      'Stormwater & Weighbridge Access',
-    ],
-    rentalRate: 'Ground Lease POA (Site-Specific)',
-    leaseTerms: '20–50 Year Development Lease',
-    zoning: 'Heavy Industrial / Rail Handling',
-    availabilityStatus: 'Available',
-    description: 'Direct rail-siding adjacent land parcel engineered for grain silos, fertilizer blending, and regional commodity transfer connecting directly to the Maputo Rail Corridor.',
-    enabled: true,
-  },
-  {
-    id: 'lease-06',
-    referenceNumber: 'MNSEZ-PROP-06',
-    title: 'Heavy Vehicle Fleet Maintenance & Service Depots',
-    category: 'Logistics & Warehousing',
-    image: '/nsez-industrial.jpg',
-    siteSize: '5,000 m² – 12,000 m² Yard',
-    location: 'Zone 2A · Corridor Logistics Park',
-    infrastructure: [
-      'Reinforced Hardstand Yard',
-      'Multi-Bay Inspection Pits',
-      'Oil/Water Separator & Wash Bay',
-      '24/7 Gated Security & Lighting',
-    ],
-    rentalRate: 'From R52 / m² Hardstand & Bay (indicative)',
-    leaseTerms: '10–20 Year Commercial Lease',
-    zoning: 'Transport & Fleet Support',
-    availabilityStatus: 'Pre-Leasing',
-    description: 'Specialised transport support facility featuring multi-bay truck inspection pits, diesel fuel bunkering depot, driver rest amenities, and secure overnight commercial fleet parking.',
-    enabled: true,
-  },
-];
-
 const LEASING_CATEGORIES = ['All', 'Agro-Processing', 'Logistics & Warehousing', 'Manufacturing', 'Commercial & Office'] as const;
 
 // ─── Leasing Listings Section ────────────────────────────────────────────────
@@ -1946,6 +1813,47 @@ const LeasingListingsSection = () => {
     const sync = () => {
       setAdminOpps(loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES));
     };
+
+    const parseInfra = (raw: unknown): string[] => {
+      if (Array.isArray(raw)) return raw.map(String).filter(Boolean);
+      if (typeof raw === 'string' && raw.trim()) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed.map(String).filter(Boolean);
+        } catch {
+          // ignore
+        }
+        return raw.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      return ['Bulk 3-Phase Power', 'Municipal & Process Water', 'Heavy-Vehicle Road Access', '24/7 Estate Security'];
+    };
+
+    apiClient.getListings().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: AdminOpportunityItem[] = data.map((d: any) => ({
+          id: d.id,
+          referenceNumber: d.referenceNumber || `MNSEZ-${String(d.id).slice(0, 6).toUpperCase()}`,
+          title: d.title,
+          sector: d.sector || 'Agro-processing',
+          investmentValue: d.value || d.rentalRate || d.investmentValue || 'POA',
+          hectares: d.siteSize || d.hectares || 'Serviced Parcel',
+          status: d.status === 'PUBLISHED' ? 'ACTIVE' : (d.status || 'ACTIVE'),
+          location: d.location || 'Komatipoort Primary Precinct',
+          description: d.description || '',
+          dateAdded: d.createdAt ? String(d.createdAt).split('T')[0] : new Date().toISOString().split('T')[0],
+          infrastructure: parseInfra(d.infrastructure),
+          rentalRate: d.rentalRate || d.value || 'POA / Custom Lease Terms',
+          leaseTerms: d.leaseTerms || '30–99 Year Ground Lease',
+          zoning: d.zoning || `${d.sector || 'Industrial'} Hub`,
+          availabilityStatus: d.availabilityStatus || d.stage || 'Available',
+          imageUrl: d.imageUrl || undefined,
+          enabled: d.enabled !== false,
+        }));
+        setAdminOpps(mapped);
+        saveToStorage(STORAGE_KEYS.OPPORTUNITIES, mapped);
+      }
+    }).catch(() => {});
+
     window.addEventListener('storage', sync);
     window.addEventListener('nkomazi_storage_update', sync);
     window.addEventListener('focus', sync);
@@ -1959,8 +1867,8 @@ const LeasingListingsSection = () => {
   const combinedListings = useMemo<PropertyProfileData[]>(() => {
     if (!PROPERTY_LISTINGS_ENABLED) return [];
 
-    const activeAdminOpps: PropertyProfileData[] = adminOpps
-      .filter(o => o.status === 'ACTIVE')
+    return adminOpps
+      .filter(o => o.status === 'ACTIVE' && o.enabled !== false)
       .map(o => {
         let mappedCat: PropertyProfileData['category'] = 'Commercial & Office';
         if (o.sector === 'Agro-processing') mappedCat = 'Agro-Processing';
@@ -1969,29 +1877,28 @@ const LeasingListingsSection = () => {
 
         return {
           id: o.id,
-          referenceNumber: `MNSEZ-${o.id.toUpperCase()}`,
+          referenceNumber: o.referenceNumber || `MNSEZ-${o.id.toUpperCase()}`,
           title: o.title,
           category: mappedCat,
-          siteSize: o.hectares ? (/ha/i.test(o.hectares) ? o.hectares : `${o.hectares} Ha`) : 'Serviced Industrial Parcel',
+          image: o.imageUrl,
+          siteSize: o.hectares ? (/ha|m²|gla|yard/i.test(o.hectares) ? o.hectares : `${o.hectares} Ha`) : 'Serviced Industrial Parcel',
           location: o.location || 'Komatipoort Primary Precinct',
-          infrastructure: [
-            'Bulk 3-Phase Power',
-            'Municipal & Process Water',
-            'Heavy-Vehicle Road Access',
-            '24/7 Estate Security',
-          ],
-          rentalRate: 'POA / Custom Lease Terms',
-          leaseTerms: '30–99 Year Ground Lease',
-          zoning: `${o.sector} Industrial Hub`,
-          availabilityStatus: 'Available',
+          infrastructure: o.infrastructure && o.infrastructure.length > 0
+            ? o.infrastructure
+            : [
+                'Bulk 3-Phase Power',
+                'Municipal & Process Water',
+                'Heavy-Vehicle Road Access',
+                '24/7 Estate Security',
+              ],
+          rentalRate: o.rentalRate || o.investmentValue || 'POA / Custom Lease Terms',
+          leaseTerms: o.leaseTerms || '30–99 Year Ground Lease',
+          zoning: o.zoning || `${o.sector} Industrial Hub`,
+          availabilityStatus: o.availabilityStatus || 'Available',
           description: o.description,
-          enabled: true,
+          enabled: o.enabled !== false,
         };
       });
-
-    const dynamicIds = new Set(activeAdminOpps.map(a => a.id));
-    const fallbackListings = PROPERTY_PROFILES.filter(l => !dynamicIds.has(l.id));
-    return [...activeAdminOpps, ...fallbackListings].filter(item => item.enabled !== false);
   }, [adminOpps]);
 
   const filteredListings = combinedListings.filter(item => {

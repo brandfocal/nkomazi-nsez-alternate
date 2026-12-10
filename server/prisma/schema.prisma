@@ -65,19 +65,27 @@ model User {
 }
 
 model InvestmentListing {
-  id          String        @id @default(uuid())
-  title       String
-  sector      String
-  value       String
-  description String
-  location    String
-  roi         String
-  impact      String
-  stage       String
-  imageUrl    String?
-  status      ListingStatus @default(PUBLISHED)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id                 String        @id @default(uuid())
+  referenceNumber    String?
+  title              String
+  sector             String
+  value              String
+  siteSize           String?
+  infrastructure     String?
+  rentalRate         String?
+  leaseTerms         String?
+  zoning             String?
+  availabilityStatus String?
+  description        String
+  location           String
+  roi                String        @default("")
+  impact             String        @default("")
+  stage              String        @default("Available")
+  imageUrl           String?
+  enabled            Boolean       @default(true)
+  status             ListingStatus @default(PUBLISHED)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
 }
 
 model Tender {

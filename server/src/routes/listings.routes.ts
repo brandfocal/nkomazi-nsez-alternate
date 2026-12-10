@@ -20,14 +20,56 @@ router.get('/', async (req, res): Promise<void> => {
   }
 });
 
+const pickListingData = (body: Record<string, any>) => ({
+  ...(body.referenceNumber !== undefined && { referenceNumber: body.referenceNumber }),
+  ...(body.title !== undefined && { title: body.title }),
+  ...(body.sector !== undefined && { sector: body.sector }),
+  ...(body.value !== undefined && { value: body.value }),
+  ...(body.siteSize !== undefined && { siteSize: body.siteSize }),
+  ...(body.infrastructure !== undefined && {
+    infrastructure: Array.isArray(body.infrastructure)
+      ? JSON.stringify(body.infrastructure)
+      : body.infrastructure,
+  }),
+  ...(body.rentalRate !== undefined && { rentalRate: body.rentalRate }),
+  ...(body.leaseTerms !== undefined && { leaseTerms: body.leaseTerms }),
+  ...(body.zoning !== undefined && { zoning: body.zoning }),
+  ...(body.availabilityStatus !== undefined && { availabilityStatus: body.availabilityStatus }),
+  ...(body.description !== undefined && { description: body.description }),
+  ...(body.location !== undefined && { location: body.location }),
+  ...(body.roi !== undefined && { roi: body.roi }),
+  ...(body.impact !== undefined && { impact: body.impact }),
+  ...(body.stage !== undefined && { stage: body.stage }),
+  ...(body.imageUrl !== undefined && { imageUrl: body.imageUrl }),
+  ...(body.enabled !== undefined && { enabled: Boolean(body.enabled) }),
+  ...(body.status !== undefined && { status: body.status }),
+});
+
 // POST /api/listings (Admin)
 router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const user = req.user!;
+    const data = pickListingData(req.body);
     const listing = await prisma.investmentListing.create({
       data: {
-        ...req.body,
-        status: 'PUBLISHED'
+        title: data.title || 'Untitled Property',
+        sector: data.sector || 'Agro-processing',
+        value: data.value || data.rentalRate || 'POA',
+        description: data.description || '',
+        location: data.location || 'Komatipoort Primary Precinct',
+        roi: data.roi ?? '',
+        impact: data.impact ?? '',
+        stage: data.stage ?? data.availabilityStatus ?? 'Available',
+        referenceNumber: data.referenceNumber,
+        siteSize: data.siteSize,
+        infrastructure: data.infrastructure,
+        rentalRate: data.rentalRate,
+        leaseTerms: data.leaseTerms,
+        zoning: data.zoning,
+        availabilityStatus: data.availabilityStatus,
+        imageUrl: data.imageUrl,
+        enabled: data.enabled ?? true,
+        status: user.role === 'SUPER_ADMIN' ? (data.status || 'PUBLISHED') : 'PENDING_APPROVAL'
       }
     });
 
@@ -57,10 +99,11 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
   try {
     const id = req.params.id as string;
     const user = req.user!;
+    const data = pickListingData(req.body);
 
     const updated = await prisma.investmentListing.update({
       where: { id },
-      data: req.body
+      data
     });
 
     await prisma.auditLog.create({

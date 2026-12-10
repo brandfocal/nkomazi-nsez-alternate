@@ -14,6 +14,7 @@ export interface AdminUser {
 
 export interface OpportunityItem {
   id: string;
+  referenceNumber?: string;
   title: string;
   sector: 'Agro-processing' | 'Logistics & Warehousing' | 'Manufacturing' | 'Green Economy' | 'Commercial';
   investmentValue: string;
@@ -23,6 +24,13 @@ export interface OpportunityItem {
   description: string;
   dateAdded: string;
   pendingAction?: 'DELETE' | 'PUBLISH';
+  infrastructure?: string[];
+  rentalRate?: string;
+  leaseTerms?: string;
+  zoning?: string;
+  availabilityStatus?: 'Available' | 'Phase 1 Allocation' | 'Pre-Leasing' | 'EOI Open' | 'Coming Soon';
+  imageUrl?: string;
+  enabled?: boolean;
 }
 
 export interface TenderItem {
