@@ -1799,6 +1799,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-01',
     title: 'Agro-Processing Serviced Industrial Parcels',
     category: 'Agro-Processing',
+    image: '/agro-processing.jpg',
     siteSize: '2.5 Ha – 12.0 Ha',
     location: 'Zone 1A · Agro-Industrial Hub',
     infrastructure: [
@@ -1820,6 +1821,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-02',
     title: 'Bonded Logistics & Cold Chain Warehousing',
     category: 'Logistics & Warehousing',
+    image: '/warehousing.jpg',
     siteSize: '3,500 m² – 18,000 m² GLA',
     location: 'Zone 2B · Freight & Dry Port',
     infrastructure: [
@@ -1841,6 +1843,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-03',
     title: 'Plug-and-Play Light Manufacturing Shells',
     category: 'Manufacturing',
+    image: '/manufacturing.jpg',
     siteSize: '800 m² – 3,200 m² Modular',
     location: 'Zone 1C · Advanced Manufacturing',
     infrastructure: [
@@ -1862,6 +1865,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-04',
     title: 'Commercial Trade Centre & OSS Suites',
     category: 'Commercial & Office',
+    image: '/Mbombela-HQ.jpg',
     siteSize: '120 m² – 950 m²',
     location: 'Zone 0 · Administrative Complex',
     infrastructure: [
@@ -1883,6 +1887,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-05',
     title: 'Bulk Grain & Dry Commodity Silo Precinct',
     category: 'Agro-Processing',
+    image: '/komatipoort-site.jpg',
     siteSize: '1.8 Ha – 4.5 Ha Rail-Linked',
     location: 'Zone 1D · Rail Freight Terminal',
     infrastructure: [
@@ -1903,6 +1908,7 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
     referenceNumber: 'MNSEZ-PROP-06',
     title: 'Heavy Vehicle Fleet Maintenance & Service Depots',
     category: 'Logistics & Warehousing',
+    image: '/nsez-industrial.jpg',
     siteSize: '5,000 m² – 12,000 m² Yard',
     location: 'Zone 2A · Corridor Logistics Park',
     infrastructure: [
