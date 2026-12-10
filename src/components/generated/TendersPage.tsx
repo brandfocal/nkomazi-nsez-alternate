@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion';
-import { Menu, X, ChevronRight, Search, Calendar } from 'lucide-react';
+import { Menu, X, ChevronLeft, ChevronRight, ArrowRight, Search, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
@@ -768,28 +768,24 @@ const OpportunityCard = ({
   item: Opportunity;
   index: number;
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, {
-    once: true,
-    margin: '-30px'
-  });
-  const [hovered, setHovered] = useState(false);
   const statusStyles = {
     Open: {
-      bg: 'rgba(40, 182, 116,0.12)',
-      text: '#28B674'
+      bg: 'rgba(40, 182, 116, 0.12)',
+      text: '#023A23',
+      dot: '#28B674'
     },
     'Closing Soon': {
-      bg: 'rgba(232,82,26,0.12)',
-      text: '#E77227'
+      bg: 'rgba(242, 174, 55, 0.18)',
+      text: '#8A5A00',
+      dot: '#F2AE37'
     },
     Closed: {
-      bg: 'rgba(0,0,0,0.08)',
-      text: '#888888'
+      bg: 'rgba(17, 17, 17, 0.08)',
+      text: '#4B5563',
+      dot: '#6B7280'
     }
   };
   const ss = statusStyles[item.status];
-  const catColor = getCategoryColor(item.category);
   const recordTenderAccess = (tenderTitle: string, docUrl?: string) => {
     // 1. Audit / Inquiry tracking in local storage
     try {
@@ -833,168 +829,84 @@ const OpportunityCard = ({
     }
   };
 
-  return <motion.div ref={ref} initial={{
-    opacity: 0,
-    y: 24
-  }} animate={inView ? {
-    opacity: 1,
-    y: 0
-  } : {}} transition={{
-    duration: 0.5,
-    delay: index * 0.08,
-    ease: 'easeOut'
-  }} whileHover={{
-    scale: 1.005
-  }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onClick={handleOpenDoc} style={{
-    background: '#FAFAF8',
-    border: '1px solid rgba(2, 58, 35,0.1)',
-    borderRadius: '20px',
-    overflow: 'hidden',
-    boxShadow: hovered ? '0 12px 40px rgba(0,0,0,0.09)' : '0 4px 24px rgba(0,0,0,0.05)',
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
-    cursor: 'pointer',
-    transition: 'box-shadow 0.2s ease',
-    position: 'relative'
-  }}>
-      {/* Left vertical accent bar */}
-      <div style={{
-      position: 'absolute',
-      left: 0,
-      top: 0,
-      bottom: 0,
-      width: '4px',
-      background: hovered ? catColor : `linear-gradient(to bottom, ${catColor}, transparent)`,
-      transition: 'background 0.2s ease'
-    }} />
-
-      {/* Card body */}
-      <div className="p-5 sm:p-7" style={{
-      display: 'flex',
-      flexDirection: 'column',
-      flex: 1,
-      paddingLeft: 'clamp(24px, 3vw, 32px)'
-    }}>
-        {/* Status + category row */}
-        <div className="flex items-center justify-between" style={{
-        marginBottom: '12px'
-      }}>
-          <span style={{
-          fontFamily: BODY_FONT,
-          fontSize: '10px',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.12em',
-          padding: '4px 10px',
-          borderRadius: '99px',
-          background: ss.bg,
-          color: ss.text,
-          whiteSpace: 'nowrap'
-        }}>
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-30px' }}
+      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
+      onClick={handleOpenDoc}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#023A23]/12 bg-white shadow-[0_4px_20px_rgba(2,58,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674]/40 hover:shadow-[0_16px_40px_rgba(2,58,35,0.10)]"
+    >
+      {/* Card body (no image, consistent with PropertyProfileCard) */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        {/* Status & Category Pills */}
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.1em] sm:px-3 sm:text-[10px]"
+            style={{
+              fontFamily: BODY_FONT,
+              background: ss.bg,
+              color: ss.text
+            }}
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ background: ss.dot }}
+            />
             {item.status}
           </span>
-          <span style={{
-          fontFamily: HEADING_FONT,
-          fontWeight: 700,
-          fontSize: '10px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.12em',
-          padding: '3px 10px',
-          borderRadius: '99px',
-          background: catColor + '22',
-          color: catColor,
-          whiteSpace: 'nowrap'
-        }}>
+
+          <span
+            className="rounded-full bg-[#023A23] px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white sm:px-3 sm:text-[10px]"
+            style={{ fontFamily: HEADING_FONT }}
+          >
             {item.category}
           </span>
         </div>
 
         {/* Title */}
-        <h3 className="text-lg sm:text-xl lg:text-2xl" style={{
-        fontFamily: HEADING_FONT,
-        fontWeight: 700,
-        color: '#0F3024',
-        margin: '0 0 10px 0',
-        lineHeight: 1.15,
-        letterSpacing: '-0.3px'
-      }}>
+        <h3
+          className="m-0 mb-2.5 line-clamp-2 min-h-[3.1rem] text-[19px] font-bold leading-[1.3] tracking-[-0.015em] text-[#023A23] sm:text-[20px]"
+          style={{ fontFamily: HEADING_FONT }}
+        >
           {item.title}
         </h3>
 
         {/* Description */}
-        <p style={{
-        fontFamily: BODY_FONT,
-        fontSize: '13px',
-        color: '#5a6474',
-        margin: 0,
-        lineHeight: 1.75,
-        display: '-webkit-box',
-        WebkitLineClamp: 3,
-        WebkitBoxOrient: 'vertical',
-        overflow: 'hidden',
-        flex: 1
-      }}>
+        <p
+          className="m-0 mb-5 flex-1 line-clamp-3 text-[13.5px] leading-[1.7] text-[#111111]/65"
+          style={{ fontFamily: BODY_FONT }}
+        >
           {item.description}
         </p>
 
         {/* Card footer */}
-        <div style={{
-        borderTop: '1px solid rgba(2, 58, 35,0.08)',
-        paddingTop: '16px',
-        marginTop: '16px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between'
-      }}>
-          <div className="flex items-center gap-2">
-            <Calendar size={13} style={{
-            color: GOLD,
-            flexShrink: 0
-          }} />
-            <span style={{
-            fontFamily: BODY_FONT,
-            fontSize: '12px',
-            color: '#667',
-            letterSpacing: '0.03em'
-          }}>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#023A23]/10 pt-4">
+          <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#111111]/65">
+            <Calendar size={13} className="shrink-0 text-[#F2AE37]" />
+            <span className="truncate" style={{ fontFamily: BODY_FONT }}>
               {item.closingDate}
             </span>
           </div>
-          <motion.a href="#" onClick={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            handleOpenDoc();
-          }} className="flex items-center gap-2 no-underline" style={{
-          fontFamily: BODY_FONT,
-          fontSize: '11px',
-          fontWeight: 700,
-          color: ACCENT_GREEN,
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase'
-        }} whileHover={{
-          x: 2
-        }} transition={{
-          duration: 0.15
-        }}>
+
+          <a
+            href={item.pdfUrl || '#'}
+            onClick={e => {
+              e.preventDefault();
+              e.stopPropagation();
+              handleOpenDoc();
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#023A23] no-underline transition-colors group-hover:text-[#28B674]"
+            style={{ fontFamily: BODY_FONT }}
+          >
             <span>View Details</span>
-            <div style={{
-            width: '28px',
-            height: '28px',
-            borderRadius: '50%',
-            background: hovered ? '#28B674' : 'rgba(2, 58, 35,0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            transition: 'background 0.2s ease'
-          }}>
-              <ArrowRightIcon />
-            </div>
-          </motion.a>
+            <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </a>
         </div>
       </div>
-    </motion.div>;
+    </motion.article>
+  );
 };
 
 
@@ -1212,10 +1124,14 @@ const ConnectSection = () => {
     </section>;
 };
 
+const TENDERS_PER_PAGE = 3;
+
 export const TendersPage = () => {
   const [activeFilter, setActiveFilter] = useState<OpportunityCategory | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   // Dynamic connection to Admin Tenders store
   const [adminTenders, setAdminTenders] = useState<TenderItem[]>(() =>
@@ -1264,6 +1180,21 @@ export const TendersPage = () => {
     });
   }, [allOpportunities, activeFilter, searchQuery]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeFilter, searchQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredOpportunities.length / TENDERS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * TENDERS_PER_PAGE;
+  const paginatedOpportunities = filteredOpportunities.slice(startIndex, startIndex + TENDERS_PER_PAGE);
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const activeCategory = CATEGORIES.find(c => c.value === activeFilter);
   const activeHeading = activeFilter === 'All'
     ? 'Active Tenders'
@@ -1281,7 +1212,7 @@ export const TendersPage = () => {
       <FilterBar activeFilter={activeFilter} setActiveFilter={setActiveFilter} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
 
       {/* Results & Grid */}
-      <section id="opportunities" className="py-12 sm:py-16 bg-white">
+      <section ref={sectionRef} id="opportunities" className="py-12 sm:py-16 bg-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section header */}
           <FadeUp className="mb-8 sm:mb-10">
@@ -1339,11 +1270,83 @@ export const TendersPage = () => {
           </FadeUp>
 
           {/* Opportunities card grid */}
-          {filteredOpportunities.length > 0 ? <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-              <AnimatePresence mode="popLayout">
-                {filteredOpportunities.map((opp, index) => <OpportunityCard key={opp.id} item={opp} index={index} />)}
-              </AnimatePresence>
-            </div> : <div className="py-24 sm:py-32 flex flex-col items-center justify-center text-center">
+          {filteredOpportunities.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+                <AnimatePresence mode="popLayout">
+                  {paginatedOpportunities.map((opp, index) => (
+                    <OpportunityCard key={opp.id} item={opp} index={index} />
+                  ))}
+                </AnimatePresence>
+              </div>
+
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Tender listings pagination"
+                  className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#023A23]/10 pt-6 sm:mt-10 sm:flex-row"
+                >
+                  <p
+                    className="m-0 text-xs font-medium text-[#111111]/60 sm:text-[13px]"
+                    style={{ fontFamily: BODY_FONT }}
+                  >
+                    Showing <span className="font-semibold text-[#023A23]">{startIndex + 1}</span>–
+                    <span className="font-semibold text-[#023A23]">
+                      {Math.min(startIndex + TENDERS_PER_PAGE, filteredOpportunities.length)}
+                    </span>{' '}
+                    of <span className="font-semibold text-[#023A23]">{filteredOpportunities.length}</span> tenders
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage === 1}
+                      aria-label="Previous page"
+                      className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#023A23]/15 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                      style={{ fontFamily: BODY_FONT }}
+                    >
+                      <ChevronLeft size={15} />
+                      <span className="hidden sm:inline">Previous</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => {
+                      const isCurrent = page === safePage;
+                      return (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(page)}
+                          aria-label={`Page ${page}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-bold transition-colors"
+                          style={{
+                            fontFamily: BODY_FONT,
+                            background: isCurrent ? '#023A23' : '#FFFFFF',
+                            color: isCurrent ? '#FFFFFF' : '#023A23',
+                            border: isCurrent ? '1px solid #023A23' : '1px solid rgba(2, 58, 35, 0.15)'
+                          }}
+                        >
+                          {page}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage === totalPages}
+                      aria-label="Next page"
+                      className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#023A23]/15 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                      style={{ fontFamily: BODY_FONT }}
+                    >
+                      <span className="hidden sm:inline">Next</span>
+                      <ChevronRight size={15} />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
+          ) : <div className="py-24 sm:py-32 flex flex-col items-center justify-center text-center">
               <div className="w-20 h-20 rounded-full bg-black/[0.03] flex items-center justify-center mb-6">
                 <Search size={32} className="text-black/20" />
               </div>
