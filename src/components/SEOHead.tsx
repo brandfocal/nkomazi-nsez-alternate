@@ -10,7 +10,7 @@ interface RouteSEOConfig {
   faqs?: Array<{ question: string; answer: string }>;
 }
 
-const DEFAULT_IMAGE = '/Nkomazi-SEZ.jpg';
+const DEFAULT_IMAGE = '/NSEZ-logo.jpg';
 
 const ROUTE_SEO: Record<string, RouteSEOConfig> = {
   '/': {
