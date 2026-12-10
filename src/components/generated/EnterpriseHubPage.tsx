@@ -1,7 +1,7 @@
 import * as React from "react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring } from "framer-motion";
-import { Menu, X, Check, ArrowRight, ChevronRight } from "lucide-react";
+import { Menu, X, Check, ArrowRight, ChevronRight, Handshake, HeartHandshake, GraduationCap, Cog, TrendingUp, Landmark, Factory, Building2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
@@ -671,6 +671,194 @@ const Hero = () => {
 
   </section>;
 };
+
+// ─── MNSEZ Platforms of Engagement Section ─────────────────────────────────────
+const RoundTableIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="36"
+    height="36"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="3.5" r="1.5" />
+    <circle cx="12" cy="20.5" r="1.5" />
+    <circle cx="3.5" cy="12" r="1.5" />
+    <circle cx="20.5" cy="12" r="1.5" />
+    <circle cx="6" cy="6" r="1.2" />
+    <circle cx="18" cy="6" r="1.2" />
+    <circle cx="6" cy="18" r="1.2" />
+    <circle cx="18" cy="18" r="1.2" />
+  </svg>
+);
+
+const SkillsCogIcon = () => (
+  <div className="relative inline-flex items-center justify-center" aria-hidden="true">
+    <GraduationCap size={34} strokeWidth={1.6} />
+    <Cog size={15} strokeWidth={1.8} className="absolute -bottom-1 -right-1.5 bg-white rounded-full" />
+  </div>
+);
+
+const AUDIENCE_GROUPS = [
+  { label: 'Investors', Icon: TrendingUp },
+  { label: 'Government', Icon: Landmark },
+  { label: 'Industry', Icon: Factory },
+  { label: 'Institutions', Icon: Building2 },
+  { label: 'Communities', Icon: Users },
+];
+
+interface PlatformCardItem {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  renderIcon: () => React.ReactNode;
+}
+
+const PLATFORM_CARDS: PlatformCardItem[] = [
+  {
+    number: '01',
+    category: 'INVESTMENT & PARTNERSHIPS',
+    title: 'MNSEZ Investment Breakfast',
+    description:
+      "The MNSEZ Investment Breakfast provides a focused platform for investors and strategic partners to engage directly on investment opportunities, infrastructure, market access, potential constraints and the Zone's investment pipeline. It facilitates meaningful dialogue and collaboration to unlock investment and accelerate regional economic growth.",
+    renderIcon: () => <Handshake size={36} strokeWidth={1.6} aria-hidden="true" />,
+  },
+  {
+    number: '02',
+    category: 'COMMUNITY & ENTERPRISE DEVELOPMENT',
+    title: 'MNSEZ Impact & Inclusivity',
+    description:
+      'The MNSEZ Impact & Inclusivity Platform focuses on community engagement and capacity-building, creating practical pathways for communities, youth and local enterprises to understand, prepare for and participate in opportunities linked to the Special Economic Zone.',
+    renderIcon: () => <HeartHandshake size={36} strokeWidth={1.6} aria-hidden="true" />,
+  },
+  {
+    number: '03',
+    category: 'POLICY & STRATEGIC LEADERSHIP',
+    title: 'MNSEZ Leadership Roundtable',
+    description:
+      'The MNSEZ Leadership Roundtable brings together senior government, business and institutional leaders to engage on policy, investment conditions, infrastructure, regional competitiveness and the strategic direction required to unlock sustainable economic growth.',
+    renderIcon: () => <RoundTableIcon />,
+  },
+  {
+    number: '04',
+    category: 'SKILLS DEVELOPMENT & INDUSTRY ALIGNMENT',
+    title: 'MNSEZ Development: Skills for Industry',
+    description:
+      "The MNSEZ Skills for Industry Platform connects education and training institutions with industry demands, helping to develop a skilled and capable workforce aligned with the needs of the Zone's priority sectors. It promotes skills development, capacity-building and pathways into employment opportunities.",
+    renderIcon: () => <SkillsCogIcon />,
+  },
+];
+
+const PlatformsSection = () => (
+  <section id="platforms" className="bg-white py-16 sm:py-24 px-4 sm:px-8 lg:px-12">
+    <div className="max-w-[1372px] mx-auto">
+      {/* Thin green rule separating from page header */}
+      <div className="w-full h-[2px] bg-[#28B674] mb-10 sm:mb-12" />
+
+      {/* Section Header — full width, left-aligned */}
+      <div className="w-full mb-8 sm:mb-10">
+        <h2
+          className="text-[#023A23] font-bold tracking-tight mb-4"
+          style={{
+            fontFamily: HEADING_FONT,
+            fontSize: 'clamp(28px, 3.8vw, 44px)',
+            lineHeight: 1.1,
+          }}
+        >
+          MNSEZ Platforms of Engagement
+        </h2>
+        <p
+          className="text-gray-700 max-w-4xl m-0"
+          style={{
+            fontFamily: BODY_FONT,
+            fontSize: '15px',
+            lineHeight: 1.8,
+          }}
+        >
+          The MNSEZ Platforms of Engagement are structured mechanisms designed to bring together investors, government, industry, institutions and communities around shared economic development priorities. Through targeted dialogue, collaboration and capacity-building, these platforms strengthen partnerships, unlock opportunities and support inclusive, sustainable growth across Nkomazi and the broader region.
+        </p>
+      </div>
+
+      {/* Audience Strip — 5 outline icons with one-word labels, wraps cleanly on mobile */}
+      <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6 py-5 px-4 sm:px-6 mb-10 sm:mb-12 border-y border-gray-200">
+        {AUDIENCE_GROUPS.map(({ label, Icon }) => (
+          <div
+            key={label}
+            className="flex items-center gap-2.5 text-[#023A23] min-w-[120px] sm:min-w-0"
+          >
+            <Icon size={18} strokeWidth={1.75} className="text-[#28B674] shrink-0" aria-hidden="true" />
+            <span
+              className="text-xs sm:text-sm font-semibold tracking-wide"
+              style={{ fontFamily: BODY_FONT }}
+            >
+              {label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* 4 Platform Cards — 2 x 2 grid on desktop, stacked on mobile, equal row heights, no gradients/shadows */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        {PLATFORM_CARDS.map((card) => (
+          <div
+            key={card.number}
+            className="h-full bg-white border border-gray-200 border-t-4 border-t-[#28B674] hover:border-[#023A23] hover:border-t-[#023A23] transition-colors duration-200 rounded-xl p-6 sm:p-8 flex flex-col"
+          >
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div className="text-[#023A23] shrink-0">{card.renderIcon()}</div>
+              <span
+                className="font-extrabold leading-none select-none"
+                style={{
+                  fontFamily: HEADING_FONT,
+                  fontSize: 'clamp(34px, 4vw, 46px)',
+                  color: '#BDDA7F',
+                }}
+              >
+                {card.number}
+              </span>
+            </div>
+
+            <div
+              className="text-[11px] font-bold uppercase tracking-[0.16em] mb-2"
+              style={{ fontFamily: BODY_FONT, color: '#E77227' }}
+            >
+              {card.category}
+            </div>
+
+            <h3
+              className="text-[#023A23] font-bold mb-3"
+              style={{
+                fontFamily: HEADING_FONT,
+                fontSize: 'clamp(19px, 2.2vw, 23px)',
+                lineHeight: 1.25,
+              }}
+            >
+              {card.title}
+            </h3>
+
+            <p
+              className="text-gray-700 m-0 flex-1"
+              style={{
+                fontFamily: BODY_FONT,
+                fontSize: '14px',
+                lineHeight: 1.75,
+              }}
+            >
+              {card.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 // ─── Metrics Strip ─────────────────────────────────────────────────────────────
 const MetricsStrip = () => {
@@ -1795,6 +1983,7 @@ export function EnterpriseHubPage() {
     }}>
       <Hero />
     </div>
+    <PlatformsSection />
     <MetricsStrip />
     <GoldDivider />
     <MSMEProgrammes />

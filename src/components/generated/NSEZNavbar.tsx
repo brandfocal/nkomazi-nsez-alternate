@@ -202,7 +202,13 @@ export function NSEZNavbar() {
       ]
     },
     { label: 'Sectors', href: '/sectors' },
-    { label: 'MSME Hub', href: '/enterprise-hub' },
+    {
+      label: 'MSME Hub',
+      href: '/enterprise-hub',
+      submenu: [
+        { label: 'Platforms', href: '/enterprise-hub#platforms' }
+      ]
+    },
     { label: 'Tenders', href: '/tenders' },
     { label: 'News & Media', href: '/news-media' },
     { label: 'Stakeholder Relations', href: '/stakeholder-engagement' },
