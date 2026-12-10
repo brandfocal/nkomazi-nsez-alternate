@@ -608,24 +608,22 @@ const Hero = () => {
         <span style={{ color: '#F2AE37', fontWeight: 600 }}>Enterprise Hub</span>
       </div>
       <AnimatedHeading as="h1" style={{
-        fontSize: "clamp(28px, 6vw, 80px)",
-        lineHeight: 1.05,
-        letterSpacing: "-1px",
+        fontSize: "clamp(28px, 4.2vw, 54px)",
+        lineHeight: 1.08,
+        letterSpacing: "-0.5px",
         fontWeight: 700,
         color: "#28B674",
-        margin: "0 0 2px 0",
-        textTransform: "uppercase"
+        margin: "0 0 2px 0"
       }}>
         Empowering
       </AnimatedHeading>
       <AnimatedHeading as="h1" style={{
-        fontSize: "clamp(28px, 6vw, 80px)",
-        lineHeight: 1.05,
-        letterSpacing: "-1px",
+        fontSize: "clamp(28px, 4.2vw, 54px)",
+        lineHeight: 1.08,
+        letterSpacing: "-0.5px",
         fontWeight: 700,
         color: "#ffffff",
-        margin: "0 0 20px 0",
-        textTransform: "uppercase"
+        margin: "0 0 20px 0"
       }}>
         Local Enterprise.
       </AnimatedHeading>

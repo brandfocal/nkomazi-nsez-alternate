@@ -281,9 +281,9 @@ export function NSEZHeroSection() {
             <h1 style={{
             margin: 0,
             fontWeight: 600,
-            fontSize: 'clamp(40px, 6vw, 88px)',
-            lineHeight: 1.05,
-            letterSpacing: '-2px',
+            fontSize: 'clamp(28px, 4.2vw, 54px)',
+            lineHeight: 1.08,
+            letterSpacing: '-0.5px',
             color: '#FFFFFF',
             perspective: '800px'
           }}>

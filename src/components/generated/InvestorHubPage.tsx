@@ -666,16 +666,15 @@ const Hero = () => {
           ease: EASE_NATURAL
         }} style={{
           fontFamily: HEADING_FONT,
-          fontSize: 'clamp(32px, 6vw, 80px)',
-          lineHeight: 1.05,
-          letterSpacing: '-1px',
+          fontSize: 'clamp(28px, 4.2vw, 54px)',
+          lineHeight: 1.08,
+          letterSpacing: '-0.5px',
           fontWeight: 700,
           color: '#ffffff',
-          textTransform: 'uppercase',
           margin: 0
         }}>
           <span style={{ color: '#28B674' }}>Why Invest </span>
-          <span style={{ color: '#ffffff' }}>in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE</span>
+          <span style={{ color: '#ffffff' }}>in Mpumalanga Nkomazi Special Economic Zone</span>
         </motion.h1>
       </div>
 

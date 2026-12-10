@@ -944,9 +944,9 @@ const HeroSection = () => {
           ease: EASE_V5
         }} style={{
           fontFamily: HEADING_FONT,
-          fontSize: "clamp(38px, 6vw, 80px)",
-          lineHeight: "1.05",
-          letterSpacing: "-1px",
+          fontSize: "clamp(28px, 4.2vw, 54px)",
+          lineHeight: "1.08",
+          letterSpacing: "-0.5px",
           fontWeight: 700,
           margin: 0
         }}>
@@ -957,7 +957,7 @@ const HeroSection = () => {
           <span style={{
             color: "#ffffff",
             display: "block"
-          }}>MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.</span>
+          }}>Mpumalanga Nkomazi Special Economic Zone.</span>
         </motion.h1>
 
         <motion.p initial={{

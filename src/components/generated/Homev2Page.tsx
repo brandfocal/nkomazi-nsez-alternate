@@ -1075,9 +1075,9 @@ const VideoHero = () => {
             ease: [0.22, 1, 0.36, 1]
           }} style={{
             fontFamily: HEADING_FONT,
-            fontSize: 'clamp(36px, 6vw, 80px)',
-            lineHeight: '1.05',
-            letterSpacing: '-1px',
+            fontSize: 'clamp(28px, 4.2vw, 54px)',
+            lineHeight: '1.08',
+            letterSpacing: '-0.5px',
             fontWeight: 700,
             color: '#ffffff',
             margin: 0
@@ -1089,7 +1089,7 @@ const VideoHero = () => {
             <span style={{
               color: '#FFFFFF',
               display: 'block'
-            }}>MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.</span>
+            }}>Mpumalanga Nkomazi Special Economic Zone.</span>
           </motion.h1>
 
           <motion.p initial={{

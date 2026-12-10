@@ -32,10 +32,10 @@ export const CookiePolicyPage: React.FC = () => {
           <h1
             style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(36px, 6vw, 72px)',
+              fontSize: 'clamp(28px, 4.2vw, 54px)',
               fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: '-1px',
+              lineHeight: 1.08,
+              letterSpacing: '-0.5px',
               color: '#ffffff',
               margin: '0 0 16px 0',
               textTransform: 'uppercase'

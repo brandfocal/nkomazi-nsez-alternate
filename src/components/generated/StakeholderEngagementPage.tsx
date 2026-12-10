@@ -890,8 +890,8 @@ const Hero = () => {
             ease: [0.22, 1, 0.36, 1]
           }} style={{
             fontFamily: HEADING_FONT,
-            fontSize: 'clamp(32px, 5.5vw, 80px)',
-            lineHeight: '1.05',
+            fontSize: 'clamp(28px, 4.2vw, 54px)',
+            lineHeight: '1.08',
             letterSpacing: '-0.5px',
             fontWeight: 700,
             color: '#ffffff',

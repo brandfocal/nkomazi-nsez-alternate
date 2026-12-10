@@ -686,12 +686,12 @@ const VideoHero = () => {
             </AnimatePresence>
 
             <h1 className="text-white m-0 font-light max-w-[1000px]" style={{
-            fontSize: 'clamp(38px, 5vw, 68px)',
-            letterSpacing: '-2.5px',
-            lineHeight: '1.12',
+            fontSize: 'clamp(28px, 4.2vw, 54px)',
+            letterSpacing: '-0.5px',
+            lineHeight: '1.1',
             fontFamily: HEADING_FONT
           }}>
-              Africa's premier Special Economic Zone for sustainable growth
+              Africa's Premier Special Economic Zone for Sustainable Growth
             </h1>
 
             <p className="text-white/70 text-[17px] font-medium leading-[1.78] m-0 max-w-[620px]" style={{
