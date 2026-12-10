@@ -4,8 +4,17 @@ import { Menu, X, ChevronLeft, ChevronRight, ArrowRight, Search, Calendar } from
 import { Link } from 'react-router-dom';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
+import {
+  TenderCard,
+  TenderCardData,
+  TenderCategoryFilter,
+  TENDER_FILTER_CATEGORIES,
+  STATIC_TENDER_CARDS,
+  mapAdminTenderToCard,
+  mapApiTenders,
+} from './TenderCard';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
-import { TenderItem, InquiryItem } from '../../admin/types';
+import { TenderItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
 
 // --- Constants & Styling ---
@@ -17,16 +26,6 @@ const GOLD = "#F2AE37";
 const ORANGE = "#E77227";
 
 // --- Types ---
-type OpportunityCategory = 'Tender' | 'RFQ' | 'Partnership' | 'EOI';
-interface Opportunity {
-  id: string;
-  category: OpportunityCategory;
-  title: string;
-  description: string;
-  closingDate: string;
-  status: 'Open' | 'Closed' | 'Closing Soon';
-  pdfUrl?: string;
-}
 interface StatItem {
   value: number;
   suffix: string;
@@ -38,32 +37,6 @@ interface SocialLinkItem {
   href: string;
 }
 
-// --- Mock Data ---
-const OPPORTUNITIES: Opportunity[] = [{
-  id: 'nsez-2026-03',
-  category: 'Tender',
-  title: 'Provision of Tax Practitioners/Specialists and Financial Advisory Services',
-  description: 'Appointment of qualified and experienced panel members for the provision of tax practitioners/specialists, and financial advisory services for a period of three (3) years. Bid No: NSEZ/2026/03.',
-  closingDate: '11 August 2026',
-  status: 'Open',
-  pdfUrl: '/tenders/tenders/05-08-2026/BID MNSEZ202603 TAX.pdf'
-}, {
-  id: 'nsez-2026-04',
-  category: 'Tender',
-  title: 'Provision of Internal Audit and Risk Management Services',
-  description: 'Appointment of qualified and experienced panel members for the provision of internal audit and risk management services for a period of three (3) years. Bid No: NSEZ/2026/04.',
-  closingDate: '12 August 2026',
-  status: 'Open',
-  pdfUrl: '/tenders/tenders/05-08-2026/BID MNSEZ202604 INTERNAL AUDIT.pdf'
-}, {
-  id: 'nsez-2026-05',
-  category: 'Tender',
-  title: 'Construction of External Electrical Bulk Infrastructure for Phase 1',
-  description: 'Construction of external electrical bulk infrastructure for Phase 1 at Nkomazi Special Economic Zone (MNSEZ) situated at Komatipoort, Mpumalanga Province. Bid No: NSEZ/2026/05.',
-  closingDate: '13 August 2026',
-  status: 'Open',
-  pdfUrl: '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf'
-}];
 const STATS: StatItem[] = [{
   value: 3,
   suffix: '',
@@ -76,25 +49,6 @@ const STATS: StatItem[] = [{
   value: 10,
   suffix: 'ha+',
   label: 'Land Available'
-}];
-const CATEGORIES: {
-  label: string;
-  value: OpportunityCategory | 'All';
-}[] = [{
-  label: 'All',
-  value: 'All'
-}, {
-  label: 'Tenders',
-  value: 'Tender'
-}, {
-  label: 'RFQs',
-  value: 'RFQ'
-}, {
-  label: 'Partnerships',
-  value: 'Partnership'
-}, {
-  label: 'Expressions of Interest',
-  value: 'EOI'
 }];
 
 // --- Footer Data ---
@@ -744,172 +698,6 @@ const Hero = () => {
     </section>;
 };
 
-// --- Category Colors ---
-const getCategoryColor = (cat: OpportunityCategory) => {
-  switch (cat) {
-    case 'Tender':
-      return PRIMARY_GREEN;
-    case 'RFQ':
-      return '#1A3320';
-    case 'Partnership':
-      return GOLD;
-    case 'EOI':
-      return '#1A2744';
-    default:
-      return PRIMARY_GREEN;
-  }
-};
-
-// --- Opportunity Card ---
-const OpportunityCard = ({
-  item,
-  index
-}: {
-  item: Opportunity;
-  index: number;
-}) => {
-  const statusStyles = {
-    Open: {
-      bg: 'rgba(40, 182, 116, 0.12)',
-      text: '#023A23',
-      dot: '#28B674'
-    },
-    'Closing Soon': {
-      bg: 'rgba(242, 174, 55, 0.18)',
-      text: '#8A5A00',
-      dot: '#F2AE37'
-    },
-    Closed: {
-      bg: 'rgba(17, 17, 17, 0.08)',
-      text: '#4B5563',
-      dot: '#6B7280'
-    }
-  };
-  const ss = statusStyles[item.status];
-  const recordTenderAccess = (tenderTitle: string, docUrl?: string) => {
-    // 1. Audit / Inquiry tracking in local storage
-    try {
-      const existingInquiries = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
-      const newInquiry: InquiryItem = {
-        id: `inq-tender-${Date.now()}`,
-        name: 'Prospective Tenderer',
-        email: 'procurement-download@nkomazisez.co.za',
-        phone: 'N/A',
-        company: 'Public Portal Viewer',
-        type: 'TENDER_QUERY',
-        subject: `Tender Document Access: ${tenderTitle}`,
-        message: `User downloaded official procurement documentation (${docUrl || 'tender-pack'}) from the public portal.`,
-        submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
-        status: 'NEW',
-        priority: 'MEDIUM'
-      };
-      saveToStorage(STORAGE_KEYS.INQUIRIES, [newInquiry, ...existingInquiries]);
-      window.dispatchEvent(new Event('nkomazi_storage_update'));
-
-      // 2. Call backend if online
-      apiClient.submitInquiry({
-        name: newInquiry.name,
-        email: newInquiry.email,
-        phone: newInquiry.phone,
-        organization: newInquiry.company,
-        type: newInquiry.type,
-        subject: newInquiry.subject,
-        message: newInquiry.message,
-        priority: newInquiry.priority
-      }).catch(() => {});
-    } catch {
-      // Local tracking silent recovery
-    }
-  };
-
-  const handleOpenDoc = () => {
-    recordTenderAccess(item.title, item.pdfUrl);
-    if (item.pdfUrl) {
-      window.open(item.pdfUrl, '_blank');
-    }
-  };
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-30px' }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
-      onClick={handleOpenDoc}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#023A23]/12 bg-white shadow-[0_4px_20px_rgba(2,58,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674]/40 hover:shadow-[0_16px_40px_rgba(2,58,35,0.10)]"
-    >
-      {/* Card body (no image, consistent with PropertyProfileCard) */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        {/* Status & Category Pills */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.1em] sm:px-3 sm:text-[10px]"
-            style={{
-              fontFamily: BODY_FONT,
-              background: ss.bg,
-              color: ss.text
-            }}
-          >
-            <span
-              className="h-1.5 w-1.5 rounded-full"
-              style={{ background: ss.dot }}
-            />
-            {item.status}
-          </span>
-
-          <span
-            className="rounded-full bg-[#023A23] px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white sm:px-3 sm:text-[10px]"
-            style={{ fontFamily: HEADING_FONT }}
-          >
-            {item.category}
-          </span>
-        </div>
-
-        {/* Title */}
-        <h3
-          className="m-0 mb-2.5 line-clamp-2 min-h-[3.1rem] text-[19px] font-bold leading-[1.3] tracking-[-0.015em] text-[#023A23] sm:text-[20px]"
-          style={{ fontFamily: HEADING_FONT }}
-        >
-          {item.title}
-        </h3>
-
-        {/* Description */}
-        <p
-          className="m-0 mb-5 flex-1 line-clamp-3 text-[13.5px] leading-[1.7] text-[#111111]/65"
-          style={{ fontFamily: BODY_FONT }}
-        >
-          {item.description}
-        </p>
-
-        {/* Card footer */}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#023A23]/10 pt-4">
-          <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#111111]/65">
-            <Calendar size={13} className="shrink-0 text-[#F2AE37]" />
-            <span className="truncate" style={{ fontFamily: BODY_FONT }}>
-              {item.closingDate}
-            </span>
-          </div>
-
-          <a
-            href={item.pdfUrl || '#'}
-            onClick={e => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleOpenDoc();
-            }}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#023A23] no-underline transition-colors group-hover:text-[#28B674]"
-            style={{ fontFamily: BODY_FONT }}
-          >
-            <span>View Details</span>
-            <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </a>
-        </div>
-      </div>
-    </motion.article>
-  );
-};
-
-
 // --- FilterBar ---
 const FilterBar = ({
   activeFilter,
@@ -917,8 +705,8 @@ const FilterBar = ({
   searchQuery,
   setSearchQuery
 }: {
-  activeFilter: OpportunityCategory | 'All';
-  setActiveFilter: (v: OpportunityCategory | 'All') => void;
+  activeFilter: TenderCategoryFilter;
+  setActiveFilter: (v: TenderCategoryFilter) => void;
   searchQuery: string;
   setSearchQuery: (v: string) => void;
 }) => {
@@ -931,22 +719,22 @@ const FilterBar = ({
           scrollbarWidth: 'none',
           msOverflowStyle: 'none'
         }}>
-            {CATEGORIES.map(cat => <button key={cat.label} onClick={() => setActiveFilter(cat.value)} style={{
+            {TENDER_FILTER_CATEGORIES.map(cat => <button key={cat} onClick={() => setActiveFilter(cat)} style={{
             fontFamily: BODY_FONT,
             fontSize: '13px',
-            fontWeight: activeFilter === cat.value ? 600 : 500,
+            fontWeight: activeFilter === cat ? 600 : 500,
             padding: '8px 16px',
             borderRadius: '99px',
-            background: activeFilter === cat.value ? PRIMARY_GREEN : 'transparent',
-            color: activeFilter === cat.value ? '#ffffff' : PRIMARY_GREEN,
-            border: activeFilter === cat.value ? '1px solid transparent' : `1px solid rgba(2, 58, 35,0.2)`,
+            background: activeFilter === cat ? PRIMARY_GREEN : 'transparent',
+            color: activeFilter === cat ? '#ffffff' : PRIMARY_GREEN,
+            border: activeFilter === cat ? '1px solid transparent' : `1px solid rgba(2, 58, 35,0.2)`,
             transition: 'all 0.2s ease',
             cursor: 'pointer',
             whiteSpace: 'nowrap',
             flexShrink: 0,
             minHeight: '44px'
           }}>
-                {cat.label}
+                {cat === 'All' ? 'All Tenders' : cat}
               </button>)}
           </div>
 
@@ -1126,13 +914,14 @@ const ConnectSection = () => {
 const TENDERS_PER_PAGE = 3;
 
 export const TendersPage = () => {
-  const [activeFilter, setActiveFilter] = useState<OpportunityCategory | 'All'>('All');
+  const [activeFilter, setActiveFilter] = useState<TenderCategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'newest' | 'closing' | 'alpha'>('newest');
   const [currentPage, setCurrentPage] = useState(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  // Dynamic connection to Admin Tenders store
+  // Dynamic connection to Admin Tenders store + live backend API
   const [adminTenders, setAdminTenders] = useState<TenderItem[]>(() =>
     loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS)
   );
@@ -1141,6 +930,14 @@ export const TendersPage = () => {
     const sync = () => {
       setAdminTenders(loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS));
     };
+    apiClient.getTenders().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped = mapApiTenders(data);
+        setAdminTenders(mapped);
+        saveToStorage(STORAGE_KEYS.TENDERS, mapped);
+      }
+    }).catch(() => {});
+
     window.addEventListener('storage', sync);
     window.addEventListener('nkomazi_storage_update', sync);
     window.addEventListener('focus', sync);
@@ -1152,36 +949,38 @@ export const TendersPage = () => {
     };
   }, []);
 
-  const allOpportunities = useMemo(() => {
-    // Map live admin tenders that are open or evaluating
-    const dynamicTenders: Opportunity[] = (adminTenders || [])
-      .filter(t => t.status !== 'CLOSED')
-      .map(t => ({
-        id: t.id,
-        category: 'Tender' as const,
-        title: `${t.refNo ? `[${t.refNo}] ` : ''}${t.title}`,
-        description: `Official procurement opportunity under category: ${t.category}. Issued by Nkomazi Special Economic Zone. Documentation packs available: ${t.documentCount}.`,
-        closingDate: t.closingDate,
-        status: t.status === 'OPEN' ? 'Open' as const : t.status === 'EVALUATING' ? 'Closing Soon' as const : 'Open' as const,
-        pdfUrl: '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf'
-      }));
+  const allOpportunities = useMemo<TenderCardData[]>(() => {
+    const dynamicTenders: TenderCardData[] = (adminTenders || [])
+      .filter(t => t.status !== 'CLOSED' && t.status !== 'PENDING_APPROVAL')
+      .map(mapAdminTenderToCard);
 
     const dynamicIds = new Set(dynamicTenders.map(d => d.id));
-    const staticFallbacks = OPPORTUNITIES.filter(o => !dynamicIds.has(o.id));
+    const staticFallbacks = STATIC_TENDER_CARDS.filter(o => !dynamicIds.has(o.id));
     return [...dynamicTenders, ...staticFallbacks];
   }, [adminTenders]);
 
   const filteredOpportunities = useMemo(() => {
-    return allOpportunities.filter(item => {
+    const list = allOpportunities.filter(item => {
       const matchesFilter = activeFilter === 'All' || item.category === activeFilter;
-      const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || item.description.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch =
+        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesFilter && matchesSearch;
     });
-  }, [allOpportunities, activeFilter, searchQuery]);
+
+    if (sortBy === 'alpha') {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sortBy === 'closing') {
+      return [...list].sort((a, b) => a.closingDate.localeCompare(b.closingDate));
+    }
+    return list;
+  }, [allOpportunities, activeFilter, searchQuery, sortBy]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeFilter, searchQuery]);
+  }, [activeFilter, searchQuery, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredOpportunities.length / TENDERS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -1194,10 +993,9 @@ export const TendersPage = () => {
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const activeCategory = CATEGORIES.find(c => c.value === activeFilter);
   const activeHeading = activeFilter === 'All'
     ? 'Active Tenders'
-    : `Active ${activeCategory ? activeCategory.label : activeFilter}`;
+    : `Active ${activeFilter}`;
   return <div className="min-h-screen bg-white text-[#111111] overflow-x-hidden">
       <NSEZNavbar />
 
@@ -1243,25 +1041,38 @@ export const TendersPage = () => {
                   </span>
                 </div>
               </div>
-              <div className="hidden lg:flex items-center gap-4">
-                {activeFilter !== 'All' && <button onClick={() => setActiveFilter('All')} className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] hover:underline" style={{
-                fontFamily: BODY_FONT,
-                color: GOLD
-              }}>
+              <div className="flex items-center gap-4">
+                {(activeFilter !== 'All' || searchQuery !== '') && (
+                  <button
+                    onClick={() => {
+                      setActiveFilter('All');
+                      setSearchQuery('');
+                    }}
+                    className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] hover:underline cursor-pointer bg-transparent border-none p-0"
+                    style={{
+                      fontFamily: BODY_FONT,
+                      color: GOLD
+                    }}
+                  >
                     <span>Clear Filters</span>
                     <X size={10} />
-                  </button>}
+                  </button>
+                )}
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{
                 fontFamily: BODY_FONT,
                 color: '#888'
               }}>
                   <span>Sort:</span>
-                  <select className="bg-transparent border-none outline-none font-bold cursor-pointer" style={{
-                  color: '#0F3024'
-                }}>
-                    <option>Newest First</option>
-                    <option>Closing Soon</option>
-                    <option>Alphabetical</option>
+                  <select
+                    value={sortBy}
+                    onChange={e => setSortBy(e.target.value as 'newest' | 'closing' | 'alpha')}
+                    aria-label="Sort tenders"
+                    className="bg-transparent border-none outline-none font-bold cursor-pointer"
+                    style={{ color: '#0F3024' }}
+                  >
+                    <option value="newest">Newest First</option>
+                    <option value="closing">Closing Soon</option>
+                    <option value="alpha">Alphabetical</option>
                   </select>
                 </div>
               </div>
@@ -1274,7 +1085,7 @@ export const TendersPage = () => {
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                 <AnimatePresence mode="popLayout">
                   {paginatedOpportunities.map((opp, index) => (
-                    <OpportunityCard key={opp.id} item={opp} index={index} />
+                    <TenderCard key={opp.id} item={opp} index={index} />
                   ))}
                 </AnimatePresence>
               </div>

@@ -1,13 +1,21 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Menu, X, ChevronRight, Calendar } from 'lucide-react';
+import { Menu, X, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { InvestmentCorridors } from './InvestmentCorridors';
 import { IndustrialFootprint } from './IndustrialFootprint';
+import {
+  TenderCard,
+  TenderCardData,
+  STATIC_TENDER_CARDS,
+  mapAdminTenderToCard,
+  mapApiTenders,
+} from './TenderCard';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
-import { loadFromStorage, STORAGE_KEYS, INITIAL_OPPORTUNITIES, INITIAL_TENDERS } from '../../admin/mockData';
-import { OpportunityItem as AdminOpportunityItem, TenderItem } from '../../admin/types';
+import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
+import { TenderItem } from '../../admin/types';
+import { apiClient } from '../../admin/services/apiClient';
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
 const BODY_FONT = "'Poppins', system-ui, sans-serif";
 const GOLD = "#F2AE37";
@@ -2913,296 +2921,34 @@ const AboutUs = () => {
 
 // ─── Active Tenders Section ───────────────────────────────────────────────────
 
-type OpportunityCategory = 'Tender' | 'RFQ' | 'Partnership' | 'Leasing' | 'EOI';
-interface Opportunity {
-  id: string;
-  category: OpportunityCategory;
-  title: string;
-  description: string;
-  closingDate: string;
-  status: 'Open' | 'Closed' | 'Closing Soon';
-}
-
-const OPPORTUNITIES_SUBSET: Opportunity[] = [{
-  id: '1',
-  category: 'Tender',
-  title: 'Civil Infrastructure Works Phase 1',
-  description: 'Invitation to tender for civil engineering and earthworks for MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Phase 1 infrastructure including internal roads and bulk services.',
-  closingDate: '31 July 2026',
-  status: 'Open'
-}, {
-  id: '2',
-  category: 'RFQ',
-  title: 'Security Services Supply',
-  description: 'Request for quotation for on-site security services at the Komatipoort site to ensure 24/7 protection of assets and personnel.',
-  closingDate: '15 July 2026',
-  status: 'Closing Soon'
-}, {
-  id: '3',
-  category: 'Partnership',
-  title: 'Agro-processing Investment Partnership',
-  description: 'Seeking strategic partners in the agro-processing value chain for co-investment and operations within the designated industrial zone.',
-  closingDate: 'Open',
-  status: 'Open'
-}];
-
-const getCategoryColor = (cat: OpportunityCategory) => {
-  switch (cat) {
-    case 'Tender':
-      return '#023A23';
-    case 'RFQ':
-      return '#1A3320';
-    case 'Partnership':
-      return '#F2AE37';
-    case 'Leasing':
-      return '#E77227';
-    case 'EOI':
-      return '#1A2744';
-    default:
-      return '#023A23';
-  }
-};
-
-const OpportunityCard = ({
-  item,
-  index
-}: {
-  item: Opportunity;
-  index: number;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, {
-    once: true,
-    margin: '-30px'
-  });
-  const [hovered, setHovered] = useState(false);
-  const statusStyles = {
-    Open: {
-      bg: 'rgba(40, 182, 116,0.12)',
-      text: '#28B674'
-    },
-    'Closing Soon': {
-      bg: 'rgba(232,82,26,0.12)',
-      text: '#E77227'
-    },
-    Closed: {
-      bg: 'rgba(0,0,0,0.08)',
-      text: '#888888'
-    }
-  };
-  const ss = statusStyles[item.status];
-  const catColor = getCategoryColor(item.category);
-  return <motion.div ref={ref} initial={{
-    opacity: 0,
-    y: 24
-  }} animate={inView ? {
-    opacity: 1,
-    y: 0
-  } : {}} transition={{
-    duration: 0.5,
-    delay: index * 0.08,
-    ease: 'easeOut'
-  }} whileHover={{
-    scale: 1.005
-  }} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} style={{
-    background: '#FAFAF8',
-    border: '1px solid rgba(2, 58, 35,0.1)',
-    borderRadius: '20px',
-    overflow: 'hidden',
-    boxShadow: hovered ? '0 12px 40px rgba(0,0,0,0.09)' : '0 4px 24px rgba(0,0,0,0.05)',
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
-    cursor: 'pointer',
-    transition: 'box-shadow 0.2s ease',
-    position: 'relative'
-  }}>
-    {/* Left vertical accent bar */}
-    <div style={{
-      position: 'absolute',
-      left: 0,
-      top: 0,
-      bottom: 0,
-      width: '4px',
-      background: hovered ? catColor : `linear-gradient(to bottom, ${catColor}, transparent)`,
-      transition: 'background 0.2s ease'
-    }} />
-
-    {/* Card body */}
-    <div className="p-5 sm:p-7" style={{
-      display: 'flex',
-      flexDirection: 'column',
-      flex: 1,
-      paddingLeft: 'clamp(24px, 3vw, 32px)'
-    }}>
-      {/* Status + category row */}
-      <div className="flex items-center justify-between" style={{
-        marginBottom: '12px'
-      }}>
-        <span style={{
-          fontFamily: BODY_FONT,
-          fontSize: '10px',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.12em',
-          padding: '4px 10px',
-          borderRadius: '99px',
-          background: ss.bg,
-          color: ss.text,
-          whiteSpace: 'nowrap'
-        }}>
-          {item.status}
-        </span>
-        <span style={{
-          fontFamily: HEADING_FONT,
-          fontWeight: 700,
-          fontSize: '10px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.12em',
-          padding: '3px 10px',
-          borderRadius: '99px',
-          background: catColor + '22',
-          color: catColor,
-          whiteSpace: 'nowrap'
-        }}>
-          {item.category}
-        </span>
-      </div>
-
-      {/* Title */}
-      <h3 className="text-lg sm:text-xl lg:text-2xl" style={{
-        fontFamily: HEADING_FONT,
-        fontWeight: 700,
-        color: '#0F3024',
-        margin: '0 0 10px 0',
-        lineHeight: 1.15,
-        letterSpacing: '-0.3px'
-      }}>
-        {item.title}
-      </h3>
-
-      {/* Description */}
-      <p style={{
-        fontFamily: BODY_FONT,
-        fontSize: '13px',
-        color: '#5a6474',
-        margin: 0,
-        lineHeight: 1.75,
-        display: '-webkit-box',
-        WebkitLineClamp: 3,
-        WebkitBoxOrient: 'vertical',
-        overflow: 'hidden',
-        flex: 1
-      }}>
-        {item.description}
-      </p>
-
-      {/* Card footer */}
-      <div style={{
-        borderTop: '1px solid rgba(2, 58, 35,0.08)',
-        paddingTop: '16px',
-        marginTop: '16px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between'
-      }}>
-        <div className="flex items-center gap-2">
-          <Calendar size={13} style={{
-            color: '#F2AE37',
-            flexShrink: 0
-          }} />
-          <span style={{
-            fontFamily: BODY_FONT,
-            fontSize: '12px',
-            color: '#667',
-            letterSpacing: '0.03em'
-          }}>
-            {item.closingDate}
-          </span>
-        </div>
-        <a href="/tenders" className="flex items-center gap-2 no-underline" style={{
-          fontFamily: BODY_FONT,
-          fontSize: '11px',
-          fontWeight: 700,
-          color: '#28B674',
-          letterSpacing: '0.08em',
-          textTransform: 'uppercase'
-        }}>
-          <span>View Details</span>
-          <div style={{
-            width: '28px',
-            height: '28px',
-            borderRadius: '50%',
-            background: hovered ? '#28B674' : 'rgba(2, 58, 35,0.08)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            flexShrink: 0,
-            transition: 'background 0.2s ease',
-            color: hovered ? '#ffffff' : 'inherit'
-          }}>
-            <ArrowRightIcon />
-          </div>
-        </a>
-      </div>
-    </div>
-  </motion.div>;
-};
-
 const ActiveTendersSection = () => {
-  const [opportunities, setOpportunities] = useState<Opportunity[]>(() => {
-    // Generate dynamic initial opportunities merged from tenders & opportunities storage
-    const storedTenders = loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS);
-    const storedOpps = loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES);
-    
-    const dynamicItems: Opportunity[] = [
-      ...storedTenders.filter(t => t.status === 'OPEN' || t.status === 'EVALUATING').map(t => ({
-        id: `tender-${t.id}`,
-        category: (t.category === 'Security & Facilities' ? 'RFQ' : 'Tender') as OpportunityCategory,
-        title: `${t.refNo ? `[${t.refNo}] ` : ''}${t.title}`,
-        description: `Official procurement opportunity under category: ${t.category}. Issued by Nkomazi Special Economic Zone. Documentation packs available: ${t.documentCount}.`,
-        closingDate: t.closingDate,
-        status: (t.status === 'OPEN' ? 'Open' : 'Closing Soon') as 'Open' | 'Closed' | 'Closing Soon'
-      })),
-      ...storedOpps.filter(o => o.status === 'ACTIVE').map(o => ({
-        id: `opp-${o.id}`,
-        category: (o.sector === 'Commercial' ? 'Leasing' : 'Partnership') as OpportunityCategory,
-        title: o.title,
-        description: `${o.sector} • ${o.hectares ? `${o.hectares} Ha` : 'Industrial Plot'} • Est. Value: ${o.investmentValue}. ${o.description || 'Applications actively reviewed.'}`,
-        closingDate: 'Open',
-        status: 'Open' as const
-      }))
-    ];
+  const buildSyncedTenders = (tenders: TenderItem[]): TenderCardData[] => {
+    const dynamicTenders = (tenders || [])
+      .filter(t => t.status !== 'CLOSED' && t.status !== 'PENDING_APPROVAL')
+      .map(mapAdminTenderToCard);
 
-    return dynamicItems.length > 0 ? dynamicItems.slice(0, 3) : OPPORTUNITIES_SUBSET;
-  });
+    const dynamicIds = new Set(dynamicTenders.map(d => d.id));
+    const staticFallbacks = STATIC_TENDER_CARDS.filter(o => !dynamicIds.has(o.id));
+    return [...dynamicTenders, ...staticFallbacks].slice(0, 3);
+  };
+
+  const [tenders, setTenders] = useState<TenderCardData[]>(() =>
+    buildSyncedTenders(loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS))
+  );
 
   useEffect(() => {
     const sync = () => {
       const storedTenders = loadFromStorage<TenderItem[]>(STORAGE_KEYS.TENDERS, INITIAL_TENDERS);
-      const storedOpps = loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES);
-      
-      const dynamicItems: Opportunity[] = [
-        ...storedTenders.filter(t => t.status === 'OPEN' || t.status === 'EVALUATING').map(t => ({
-          id: `tender-${t.id}`,
-          category: (t.category === 'Security & Facilities' ? 'RFQ' : 'Tender') as OpportunityCategory,
-          title: `${t.refNo ? `[${t.refNo}] ` : ''}${t.title}`,
-          description: `Official procurement opportunity under category: ${t.category}. Issued by Nkomazi Special Economic Zone. Documentation packs available: ${t.documentCount}.`,
-          closingDate: t.closingDate,
-          status: (t.status === 'OPEN' ? 'Open' : 'Closing Soon') as 'Open' | 'Closed' | 'Closing Soon'
-        })),
-        ...storedOpps.filter(o => o.status === 'ACTIVE').map(o => ({
-          id: `opp-${o.id}`,
-          category: (o.sector === 'Commercial' ? 'Leasing' : 'Partnership') as OpportunityCategory,
-          title: o.title,
-          description: `${o.sector} • ${o.hectares ? `${o.hectares} Ha` : 'Industrial Plot'} • Est. Value: ${o.investmentValue}. ${o.description || 'Applications actively reviewed.'}`,
-          closingDate: 'Open',
-          status: 'Open' as const
-        }))
-      ];
-
-      setOpportunities(dynamicItems.length > 0 ? dynamicItems.slice(0, 3) : OPPORTUNITIES_SUBSET);
+      setTenders(buildSyncedTenders(storedTenders));
     };
+
+    apiClient.getTenders().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped = mapApiTenders(data);
+        saveToStorage(STORAGE_KEYS.TENDERS, mapped);
+        setTenders(buildSyncedTenders(mapped));
+      }
+    }).catch(() => {});
 
     window.addEventListener('storage', sync);
     window.addEventListener('nkomazi_storage_update', sync);
@@ -3221,13 +2967,13 @@ const ActiveTendersSection = () => {
     }}>
       <div className="max-w-[1372px] mx-auto flex flex-col gap-12 sm:gap-16 relative z-10">
         <FadeUp delay={0} className="flex flex-col items-center gap-3 text-center">
-          <Subtitle light={false}>Procurement &amp; Investment</Subtitle>
+          <Subtitle light={false}>Procurement &amp; Tenders</Subtitle>
           <AnimatedHeading className="font-bold m-0 text-[clamp(28px,3.6vw,44px)] mt-4 mb-4" style={{
             lineHeight: '1.12',
             letterSpacing: '-0.02em',
             color: '#023A23'
           }}>
-            Current Active Opportunities
+            Current Active Tenders
           </AnimatedHeading>
           <div className="max-w-[680px] mx-auto text-center" style={{
             fontFamily: BODY_FONT
@@ -3239,7 +2985,7 @@ const ActiveTendersSection = () => {
               display: 'block',
               marginBottom: '8px'
             }}>
-              Explore active tenders, RFQs, and strategic partnership calls within the zone.
+              Explore active tenders and official procurement opportunities within the zone.
             </span>
             <span style={{
               fontSize: '15px',
@@ -3247,13 +2993,15 @@ const ActiveTendersSection = () => {
               color: 'rgba(17,17,17,0.6)',
               display: 'block'
             }}>
-              Join us in building Mpumalanga's economic future. Partner with the Nkomazi Special Economic Zone.
+              Join us in building Mpumalanga's economic future. Partner with the Mpumalanga Nkomazi Special Economic Zone.
             </span>
           </div>
         </FadeUp>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {opportunities.map((opp, index) => <OpportunityCard key={opp.id} item={opp} index={index} />)}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {tenders.map((tender, index) => (
+            <TenderCard key={tender.id} item={tender} index={index} />
+          ))}
         </div>
 
         <FadeUp delay={0.2} className="flex justify-center mt-4">
