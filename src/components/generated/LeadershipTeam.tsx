@@ -33,12 +33,12 @@ interface ImgWithFallbackProps {
   style?: React.CSSProperties;
 }
 
-const driveImageUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w400`;
+const localLeaderImage = (filename: string) => `/leadership%20team/${encodeURIComponent(filename)}`;
 
 const BOARD_MEMBERS: BoardMember[] = [{
   name: 'Mr. VV Windvoel',
   role: 'Chairperson',
-  image: driveImageUrl('1An_eKar2qBZENmjgX7UNT9vui82PEg9Q'),
+  image: localLeaderImage('Mr-VV-Windvoel.jpg'),
   isChair: true
 }, {
   name: 'Dr. D. Dube',
@@ -73,7 +73,7 @@ const BOARD_MEMBERS: BoardMember[] = [{
 const EXCO_MEMBERS: ExcoMember[] = [{
   name: 'Dr Nontobeko Mahlalela',
   role: 'Chief Executive Officer',
-  image: driveImageUrl('1hY7qWvHn3t0mZy9dGelyrCtBeeWPaUpb'),
+  image: localLeaderImage('CEO-Dr-N Mahlalela.jpg'),
   reports: [{
     name: 'Ms Norma Fakude',
     role: 'Manager: Office of the CEO',
@@ -82,20 +82,20 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Bongani Khoza',
   role: 'Chief Financial Officer',
-  image: driveImageUrl('12TlobJBCx8NWxxQfFXurvEm5f6MEFIx'),
+  image: localLeaderImage('Mr-Bongani- Khoza.jpg'),
   reports: [{
     name: 'Ms Tiyani Khoza CA(SA)',
     role: 'Financial Manager',
-    image: driveImageUrl('1bIbU3YqqeeLPb8X4Ef9ba4a3anSY1fnM')
+    image: localLeaderImage('Ms-Tiyani-Khoza.jpg')
   }]
 }, {
   name: 'Mr Bernard Shabangu',
   role: 'General Manager: Corporate Services',
-  image: driveImageUrl('1pTFjibiARLgfaroo4oAAbGD3VxvDGD-i'),
+  image: localLeaderImage('Mr-Bernard- Shabangu.jpg'),
   reports: [{
     name: 'Ms Siphumeze Mazomba',
     role: 'Manager: Infrastructure',
-    image: driveImageUrl('1xQeOAbFTasMKFOPn8Yrgl9jz8tALs4m')
+    image: localLeaderImage('Ms-Siphumeze- Mazomba.jpeg')
   }, {
     name: 'Ms Bridgette Mahlalela',
     role: 'Manager: Supply Chain Management',
@@ -107,24 +107,24 @@ const EXCO_MEMBERS: ExcoMember[] = [{
   }, {
     name: 'Ms Dumisile Le Roux',
     role: 'Manager: Public Relations and Communications',
-    image: driveImageUrl('1WfSzEPRQmJCBYGDbbZ98PHWGf5eYSXA')
+    image: localLeaderImage('Ms-Dumisile-Le- Roux.jpg')
   }, {
     name: 'Mr Sibusiso Mathonsi',
     role: 'Information Communications Specialist',
-    image: driveImageUrl('1p6WzTq_SAGqgPFjk9M9p2QhEeXcFdHwl')
+    image: localLeaderImage('Mr-Sibusiso- Mathonsi.jpeg')
   }]
 }, {
   name: 'Mr Mzwakhe Lubisi',
   role: 'General Manager: Investment Promotion and Business Development',
-  image: driveImageUrl('1yDMOsJP0wz55P6BXPvHepsF14IhgygF'),
+  image: localLeaderImage('Mr-Mzwakhe- Lubisi.jpg'),
   reports: [{
     name: 'Mr Mpendulo Mbatha',
     role: 'Manager: Investment Promotion and Business Development',
-    image: driveImageUrl('12TlobJBCx8NWxxQfFXurvEm5f6MEFIx')
+    image: null
   }, {
     name: 'Ms Judith Mabuso',
     role: 'Agro-Processing Specialist',
-    image: driveImageUrl('1lK2qlUo98dpOdkUnPl6H3Bm_n4NftQPg')
+    image: localLeaderImage('Ms Judith Mabuso.jpeg')
   }]
 }, {
   name: 'Ms Thulisile Motha',
@@ -220,7 +220,8 @@ const LEADERSHIP_STYLES = `
   object-position: center 18%;
   font-size: 56px;
 }
-.exco-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 15%; font-size: 48px; }
+.exco-card { display: flex; flex-direction: column; }
+.exco-image { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 15%; font-size: 48px; flex-shrink: 0; }
 .chair-content {
   display: flex;
   min-width: 0;
@@ -229,7 +230,7 @@ const LEADERSHIP_STYLES = `
   justify-content: center;
   padding: clamp(16px, 4vw, 32px);
 }
-.exco-content { min-width: 0; padding: 14px 14px 18px; }
+.exco-content { min-width: 0; min-height: 116px; display: flex; flex-direction: column; justify-content: flex-start; padding: 14px 14px 18px; }
 .card-name { margin: 0; color: #023A23; font-family: 'Poppins', system-ui, sans-serif; font-size: clamp(15px, 1.6vw, 18px); font-weight: 700; line-height: 1.25; word-break: break-word; }
 .card-role { margin: 4px 0 0; color: #28B674; font-family: 'Poppins', system-ui, sans-serif; font-size: clamp(11px, 1.1vw, 12px); font-weight: 600; line-height: 1.5; word-break: break-word; }
 .chair-pill {
