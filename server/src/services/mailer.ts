@@ -206,3 +206,102 @@ export async function sendPasswordResetEmail(payload: ResetEmailPayload): Promis
     `
   });
 }
+
+export interface InquiryEmailPayload {
+  inquiryId: string;
+  type: string;
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  subject?: string;
+  message: string;
+  recipientEmail: string;
+}
+
+/**
+ * Notifies the Nkomazi SEZ team when a visitor submits any public website form.
+ */
+export async function sendInquiryNotificationEmail(payload: InquiryEmailPayload): Promise<MailResult> {
+  const formLabel = payload.type.replace(/_/g, ' ');
+  const subjectLine = payload.subject
+    ? `[${formLabel}] ${payload.subject}`
+    : `New Website Submission (${formLabel}) — ${payload.name}`;
+
+  return deliverEmail({
+    to: payload.recipientEmail,
+    subject: subjectLine,
+    text: [
+      `New submission received via the Mpumalanga Nkomazi SEZ website.`,
+      '',
+      `Reference ID: ${payload.inquiryId}`,
+      `Form Type: ${formLabel}`,
+      `Name: ${payload.name}`,
+      `Email: ${payload.email}`,
+      ...(payload.phone ? [`Phone: ${payload.phone}`] : []),
+      ...(payload.company ? [`Organisation: ${payload.company}`] : []),
+      ...(payload.subject ? [`Subject: ${payload.subject}`] : []),
+      '',
+      'Message / Details:',
+      payload.message,
+    ].join('\n'),
+    html: `
+      <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+        <div style="background: #023A23; padding: 22px 28px; color: #ffffff;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <h1 style="margin: 6px 0 0; font-size: 19px; font-weight: 700;">New Website Form Submission</h1>
+        </div>
+        <div style="padding: 26px 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">
+          <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px;">
+            <p style="margin: 4px 0;"><strong>Form Type:</strong> ${formLabel}</p>
+            <p style="margin: 4px 0;"><strong>Reference:</strong> <code>${payload.inquiryId}</code></p>
+            <p style="margin: 4px 0;"><strong>Name:</strong> ${payload.name}</p>
+            <p style="margin: 4px 0;"><strong>Email:</strong> ${payload.email}</p>
+            ${payload.phone ? `<p style="margin: 4px 0;"><strong>Phone:</strong> ${payload.phone}</p>` : ''}
+            ${payload.company ? `<p style="margin: 4px 0;"><strong>Organisation:</strong> ${payload.company}</p>` : ''}
+            ${payload.subject ? `<p style="margin: 4px 0;"><strong>Subject:</strong> ${payload.subject}</p>` : ''}
+          </div>
+          <p style="margin: 0 0 6px; font-weight: 700; color: #023A23;">Message / Details:</p>
+          <p style="margin: 0; white-space: pre-line; background: #ffffff; border-left: 3px solid #28B674; padding: 10px 14px;">${payload.message}</p>
+        </div>
+      </div>
+    `
+  });
+}
+
+/**
+ * Sends a confirmation receipt to the visitor who submitted a public website form.
+ */
+export async function sendInquiryConfirmationEmail(payload: Omit<InquiryEmailPayload, 'recipientEmail'>): Promise<MailResult> {
+  const formLabel = payload.type.replace(/_/g, ' ');
+  return deliverEmail({
+    to: payload.email,
+    subject: 'We Received Your Submission — Mpumalanga Nkomazi SEZ',
+    text: [
+      `Hello ${payload.name},`,
+      '',
+      `Thank you for contacting the Mpumalanga Nkomazi Special Economic Zone (${formLabel}).`,
+      `Your reference number is: ${payload.inquiryId}`,
+      '',
+      'Our team has received your submission and will respond shortly.',
+    ].join('\n'),
+    html: `
+      <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 580px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+        <div style="background: #023A23; padding: 22px 28px; color: #ffffff;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <h1 style="margin: 6px 0 0; font-size: 19px; font-weight: 700;">Submission Received</h1>
+        </div>
+        <div style="padding: 26px 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">
+          <p style="margin-top: 0;">Hello <strong>${payload.name}</strong>,</p>
+          <p>Thank you for reaching out to the Mpumalanga Nkomazi Special Economic Zone. We have logged your <strong>${formLabel}</strong> submission.</p>
+          <p style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px;">
+            <strong>Reference ID:</strong> <code>${payload.inquiryId}</code>
+          </p>
+          <p style="font-size: 12.5px; color: #6b7280; margin-bottom: 0;">
+            A representative from our team will review your details and follow up with you shortly.
+          </p>
+        </div>
+      </div>
+    `
+  });
+}
