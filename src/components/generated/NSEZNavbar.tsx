@@ -321,7 +321,7 @@ export function NSEZNavbar() {
               <img
                 src="/NSEZ-Horizontal-Logo-white.png"
                 alt="MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE"
-                className="h-10 sm:h-11 xl:h-[54px] w-auto object-contain"
+                className="h-[60px] sm:h-[66px] xl:h-[81px] w-auto object-contain"
               />
             </a>
 

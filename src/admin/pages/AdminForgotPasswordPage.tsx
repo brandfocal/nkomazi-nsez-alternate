@@ -55,7 +55,7 @@ export const AdminForgotPasswordPage: React.FC = () => {
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
               alt="Mpumalanga Nkomazi Special Economic Zone"
-              className="h-12 w-auto object-contain drop-shadow mx-auto"
+              className="h-[72px] w-auto object-contain drop-shadow mx-auto"
             />
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-white mb-1">

@@ -339,7 +339,7 @@ export const AdminLayout: React.FC = () => {
           <img
             src="/NSEZ-Horizontal-Logo-white.png"
             alt="Mpumalanga Nkomazi Special Economic Zone"
-            className="h-7 w-auto object-contain"
+            className="h-[42px] w-auto object-contain"
           />
           <span className="text-[10px] bg-[#28B674]/20 text-[#28B674] font-semibold px-1.5 py-0.5 rounded">
             Admin
@@ -454,7 +454,7 @@ export const AdminLayout: React.FC = () => {
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
               alt="Mpumalanga Nkomazi Special Economic Zone"
-              className="h-9 w-auto object-contain mb-2.5"
+              className="h-[54px] w-auto object-contain mb-2.5"
             />
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-[#F2AE37] tracking-widest uppercase">

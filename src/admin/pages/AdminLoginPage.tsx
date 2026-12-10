@@ -79,7 +79,7 @@ export const AdminLoginPage: React.FC = () => {
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
               alt="Mpumalanga Nkomazi Special Economic Zone"
-              className="h-12 sm:h-14 w-auto object-contain drop-shadow mx-auto"
+              className="h-[72px] sm:h-[84px] w-auto object-contain drop-shadow mx-auto"
             />
           </Link>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-1">

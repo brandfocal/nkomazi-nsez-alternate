@@ -759,7 +759,7 @@ const StickyNav = ({
       }}>
         <a href="/" className="flex-shrink-0 flex items-center no-underline">
           <img src="/NSEZ-Horizontal-Logo-white.png" alt="MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" style={{
-            height: "54px",
+            height: "81px",
             width: "auto",
             objectFit: "contain"
           }} />
