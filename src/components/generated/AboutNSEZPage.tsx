@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { NSEZNavbar } from "./NSEZNavbar";
 import { NSEZFooterSection } from "./NSEZFooterSection";
 import { NsezValuesSection } from "./NsezValuesSection";
+import { LeadershipTeam } from "./LeadershipTeam";
 
 // ─── Font constants ───────────────────────────────────────────────────────────
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -2048,6 +2049,8 @@ export const AboutNSEZPage = () => {
       <HeroSection />
       <GoldDivider />
       <WhoWeAreSection />
+      <GoldDivider />
+      <LeadershipTeam />
       <GoldDivider />
       <VisionMissionSection />
       <GoldDivider />
