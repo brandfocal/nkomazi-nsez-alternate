@@ -862,8 +862,8 @@ const HeroSection = () => {
         y: bgY
       }}>
         <div className="absolute inset-0" style={{
-          backgroundImage: `url("/dp-world.jpg")`,
-          backgroundPosition: "center 2%",
+          backgroundImage: `url("/about-us-hero.jpg")`,
+          backgroundPosition: "center",
           backgroundSize: "cover"
         }} />
       </motion.div>
