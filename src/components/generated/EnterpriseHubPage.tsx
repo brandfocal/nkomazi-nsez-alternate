@@ -718,6 +718,9 @@ interface PlatformCardItem {
   category: string;
   title: string;
   description: string;
+  image: string;
+  imagePosition?: string;
+  logo?: string;
   renderIcon: () => React.ReactNode;
 }
 
@@ -728,6 +731,7 @@ const PLATFORM_CARDS: PlatformCardItem[] = [
     title: 'MNSEZ Investment Breakfast',
     description:
       "The MNSEZ Investment Breakfast provides a focused platform for investors and strategic partners to engage directly on investment opportunities, infrastructure, market access, potential constraints and the Zone's investment pipeline. It facilitates meaningful dialogue and collaboration to unlock investment and accelerate regional economic growth.",
+    image: '/platforms/platform-01.jpg',
     renderIcon: () => <Handshake size={36} strokeWidth={1.6} aria-hidden="true" />,
   },
   {
@@ -736,6 +740,8 @@ const PLATFORM_CARDS: PlatformCardItem[] = [
     title: 'MNSEZ Impact & Inclusivity',
     description:
       'The MNSEZ Impact & Inclusivity Platform focuses on community engagement and capacity-building, creating practical pathways for communities, youth and local enterprises to understand, prepare for and participate in opportunities linked to the Special Economic Zone.',
+    image: '/platforms/platform-02.jpg',
+    logo: '/platforms/platform-02-logo.jpg',
     renderIcon: () => <HeartHandshake size={36} strokeWidth={1.6} aria-hidden="true" />,
   },
   {
@@ -744,6 +750,8 @@ const PLATFORM_CARDS: PlatformCardItem[] = [
     title: 'MNSEZ Leadership Roundtable',
     description:
       'The MNSEZ Leadership Roundtable brings together senior government, business and institutional leaders to engage on policy, investment conditions, infrastructure, regional competitiveness and the strategic direction required to unlock sustainable economic growth.',
+    image: '/platforms/platform-03.jpg',
+    imagePosition: 'object-top',
     renderIcon: () => <RoundTableIcon />,
   },
   {
@@ -752,6 +760,8 @@ const PLATFORM_CARDS: PlatformCardItem[] = [
     title: 'MNSEZ Development: Skills for Industry',
     description:
       "The MNSEZ Skills for Industry Platform connects education and training institutions with industry demands, helping to develop a skilled and capable workforce aligned with the needs of the Zone's priority sectors. It promotes skills development, capacity-building and pathways into employment opportunities.",
+    image: '/platforms/platform-04.jpg',
+    imagePosition: 'object-top',
     renderIcon: () => <SkillsCogIcon />,
   },
 ];
@@ -809,50 +819,69 @@ const PlatformsSection = () => (
         {PLATFORM_CARDS.map((card) => (
           <div
             key={card.number}
-            className="h-full bg-white border border-gray-200 border-t-4 border-t-[#28B674] hover:border-[#023A23] hover:border-t-[#023A23] transition-colors duration-200 rounded-xl p-6 sm:p-8 flex flex-col"
+            className="h-full bg-white border border-gray-200 border-t-4 border-t-[#28B674] hover:border-[#023A23] hover:border-t-[#023A23] transition-colors duration-200 rounded-xl overflow-hidden flex flex-col"
           >
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div className="text-[#023A23] shrink-0">{card.renderIcon()}</div>
-              <span
-                className="font-extrabold leading-none select-none"
+            <div className="w-full h-40 sm:h-44 bg-gray-100 overflow-hidden border-b border-gray-100">
+              <img
+                src={card.image}
+                alt={card.title}
+                className={`w-full h-full object-cover ${card.imagePosition || 'object-center'}`}
+              />
+            </div>
+
+            <div className="p-5 sm:p-6 flex flex-col flex-1">
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="flex items-center gap-3 text-[#023A23] shrink-0">
+                  {card.renderIcon()}
+                  {card.logo && (
+                    <img
+                      src={card.logo}
+                      alt={`${card.title} logo`}
+                      className="h-9 w-auto object-contain rounded"
+                    />
+                  )}
+                </div>
+                <span
+                  className="font-extrabold leading-none select-none"
+                  style={{
+                    fontFamily: HEADING_FONT,
+                    fontSize: 'clamp(34px, 4vw, 46px)',
+                    color: '#BDDA7F',
+                  }}
+                >
+                  {card.number}
+                </span>
+              </div>
+
+              <div
+                className="text-[11px] font-bold uppercase tracking-[0.16em] mb-2"
+                style={{ fontFamily: BODY_FONT, color: '#E77227' }}
+              >
+                {card.category}
+              </div>
+
+              <h3
+                className="text-[#023A23] font-bold mb-3"
                 style={{
                   fontFamily: HEADING_FONT,
-                  fontSize: 'clamp(34px, 4vw, 46px)',
-                  color: '#BDDA7F',
+                  fontSize: 'clamp(19px, 2.2vw, 23px)',
+                  lineHeight: 1.25,
                 }}
               >
-                {card.number}
-              </span>
+                {card.title}
+              </h3>
+
+              <p
+                className="text-gray-700 m-0 flex-1"
+                style={{
+                  fontFamily: BODY_FONT,
+                  fontSize: '14px',
+                  lineHeight: 1.75,
+                }}
+              >
+                {card.description}
+              </p>
             </div>
-
-            <div
-              className="text-[11px] font-bold uppercase tracking-[0.16em] mb-2"
-              style={{ fontFamily: BODY_FONT, color: '#E77227' }}
-            >
-              {card.category}
-            </div>
-
-            <h3
-              className="text-[#023A23] font-bold mb-3"
-              style={{
-                fontFamily: HEADING_FONT,
-                fontSize: 'clamp(19px, 2.2vw, 23px)',
-                lineHeight: 1.25,
-              }}
-            >
-              {card.title}
-            </h3>
-
-            <p
-              className="text-gray-700 m-0 flex-1"
-              style={{
-                fontFamily: BODY_FONT,
-                fontSize: '14px',
-                lineHeight: 1.75,
-              }}
-            >
-              {card.description}
-            </p>
           </div>
         ))}
       </div>
