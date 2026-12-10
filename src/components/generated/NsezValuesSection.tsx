@@ -443,8 +443,8 @@ export const NsezValuesSection = () => {
             opacity: 1,
             y: 0
           }} animate={{
-            backgroundColor: expandedId === item.id ? '#0F2A1C' : activeValueId === item.id ? '#1A3D2B' : 'rgba(255,255,255,0)',
-            boxShadow: expandedId === item.id ? '0 14px 38px rgba(13,27,20,0.2)' : activeValueId === item.id ? '0 10px 28px rgba(13,27,20,0.14)' : '0 0 0 rgba(13,27,20,0)'
+            backgroundColor: expandedId === item.id ? '#28B674' : activeValueId === item.id ? '#28B674' : 'rgba(255,255,255,0)',
+            boxShadow: expandedId === item.id || activeValueId === item.id ? '0 10px 28px rgba(40,182,116,0.22)' : '0 0 0 rgba(0,0,0,0)'
           }} viewport={{
             once: true,
             margin: '-80px'
@@ -467,14 +467,13 @@ export const NsezValuesSection = () => {
               duration: 0.35,
               ease: EASE_OUT
             }
-          }} className={cn('group relative cursor-pointer overflow-hidden rounded-lg transition-[transform] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2AE37]/55 focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F8F2]')} onClick={() => toggleExpand(item.id)} onMouseEnter={() => setActiveValueId(item.id)} onMouseLeave={() => setActiveValueId(null)} onFocus={() => setActiveValueId(item.id)} onBlur={() => setActiveValueId(null)} onKeyDown={event => {
+          }} className={cn('group relative cursor-pointer overflow-hidden rounded-lg transition-[transform] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#28B674]/55 focus-visible:ring-offset-4 focus-visible:ring-offset-[#F7F8F2]')} onClick={() => toggleExpand(item.id)} onMouseEnter={() => setActiveValueId(item.id)} onMouseLeave={() => setActiveValueId(null)} onFocus={() => setActiveValueId(item.id)} onBlur={() => setActiveValueId(null)} onKeyDown={event => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
               toggleExpand(item.id);
             }
           }} aria-expanded={expandedId === item.id} role="button" tabIndex={0}>
-                <span aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:opacity-100 group-focus-visible:opacity-100 bg-[linear-gradient(90deg,transparent_0%,rgba(201,168,75,0.1)_48%,transparent_100%)]" />
-                <motion.span aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-[linear-gradient(180deg,#D4A853_0%,#F2AE37_58%,#A07830_100%)]" initial={false} animate={{
+                <motion.span aria-hidden="true" className="absolute left-0 top-0 h-full rounded-full bg-white/70" initial={false} animate={{
               scaleY: expandedId === item.id || activeValueId === item.id ? 1 : 0,
               width: expandedId === item.id ? 4 : 3
             }} transition={{
@@ -483,14 +482,14 @@ export const NsezValuesSection = () => {
             }} style={{
               transformOrigin: 'top'
             }} />
-                <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-full bg-[linear-gradient(90deg,transparent_0%,rgba(201,168,75,0.28)_10%,rgba(212,168,83,0.76)_24%,rgba(212,168,83,0.76)_64%,rgba(201,168,75,0)_100%)]" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-[1.5px] w-full bg-[#28B674]/25" />
 
                 <div className="nsez-value-row-content relative flex items-start gap-5 px-5 py-3 sm:gap-6 sm:px-5 md:px-5 md:py-3">
-                  <div className="nsez-value-badge relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border-2 transition-[transform,box-shadow,border-color,background-color] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105 group-hover:shadow-[0_0_0_3px_rgba(201,168,75,0.34),0_0_20px_rgba(201,168,75,0.22)] group-focus-visible:scale-105 group-focus-visible:shadow-[0_0_0_3px_rgba(201,168,75,0.34),0_0_20px_rgba(201,168,75,0.22)]" style={{
-                borderColor: expandedId === item.id || activeValueId === item.id ? COLORS.brightGold : COLORS.gold,
-                backgroundColor: expandedId === item.id ? '#081B12' : activeValueId === item.id ? '#102A1D' : 'rgba(255,255,255,0)'
+                  <div className="nsez-value-badge relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg border-2 transition-[transform,border-color,background-color] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105 group-focus-visible:scale-105" style={{
+                borderColor: expandedId === item.id || activeValueId === item.id ? '#FFFFFF' : '#28B674',
+                backgroundColor: expandedId === item.id || activeValueId === item.id ? 'rgba(255,255,255,0.18)' : '#28B674'
               }}>
-                    <motion.span aria-hidden="true" className="absolute inset-0 rounded-lg border border-[#F2AE37]" animate={{
+                    <motion.span aria-hidden="true" className="absolute inset-0 rounded-lg border border-white/60" animate={{
                   scale: activeValueId === item.id ? [1, 1.5] : 1,
                   opacity: activeValueId === item.id ? [0.42, 0] : 0
                 }} transition={{
@@ -499,7 +498,7 @@ export const NsezValuesSection = () => {
                   repeat: activeValueId === item.id ? Infinity : 0
                 }} />
                     <span className="nsez-value-badge-letter relative text-xl font-black transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{
-                  color: COLORS.gold
+                  color: '#FFFFFF'
                 }}>
                       {item.letter}
                     </span>
@@ -508,13 +507,13 @@ export const NsezValuesSection = () => {
                   <div className="min-w-0 flex-grow pt-1">
                     <div className="flex items-start justify-between gap-4">
                       <h3 className="nsez-value-title text-[22px] font-bold uppercase leading-tight tracking-[0.06em] transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{
-                    color: expandedId === item.id || activeValueId === item.id ? '#F5F0E8' : COLORS.deepGreen
+                    color: expandedId === item.id || activeValueId === item.id ? '#FFFFFF' : '#28B674'
                   }}>
                         {item.title}
                       </h3>
                       {item.description ? (
-                        <ChevronDown className={cn('mt-1 h-5 w-5 flex-shrink-0 transition-[transform,opacity,color] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]', expandedId === item.id ? 'rotate-180 opacity-100' : 'opacity-45 group-hover:opacity-90 group-focus-visible:opacity-90')} style={{
-                          color: expandedId === item.id || activeValueId === item.id ? '#F5F0E8' : COLORS.deepGreen
+                        <ChevronDown className={cn('mt-1 h-5 w-5 flex-shrink-0 transition-[transform,opacity,color] duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]', expandedId === item.id ? 'rotate-180 opacity-100' : 'opacity-65 group-hover:opacity-95 group-focus-visible:opacity-95')} style={{
+                          color: expandedId === item.id || activeValueId === item.id ? '#FFFFFF' : '#28B674'
                         }} aria-hidden="true" />
                       ) : null}
                     </div>
@@ -535,14 +534,14 @@ export const NsezValuesSection = () => {
                     stiffness: 300,
                     damping: 30
                   }} className="overflow-hidden">
-                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="absolute right-5 top-5 h-16 w-16 opacity-30 transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] sm:right-7 sm:top-6" style={{
-                      color: COLORS.gold
+                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="absolute right-5 top-5 h-16 w-16 opacity-25 transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] sm:right-7 sm:top-6" style={{
+                      color: '#FFFFFF'
                     }}>
                             <path d={item.iconPath} />
                           </svg>
                           <p className="nsez-value-description mt-4 max-w-2xl border-l-2 pl-2 text-[13px] leading-[1.6] transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{
-                      color: '#F5F0E8',
-                      borderColor: 'rgba(212,168,83,0.7)'
+                      color: '#FFFFFF',
+                      borderColor: 'rgba(255,255,255,0.65)'
                      }}>
                             {item.description}
                           </p>
@@ -560,13 +559,13 @@ export const NsezValuesSection = () => {
                     ease: EASE_OUT
                   }} className="mt-2 overflow-hidden">
                           <p className="nsez-value-description truncate text-sm font-medium leading-relaxed transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{
-                      color: activeValueId === item.id ? '#F5F0E8' : COLORS.sage,
-                      opacity: activeValueId === item.id ? 0.92 : 0.5
+                      color: activeValueId === item.id ? '#FFFFFF' : '#4B5563',
+                      opacity: activeValueId === item.id ? 0.95 : 0.75
                     }}>
                             {item.description}
                           </p>
                           <span className="mt-1 block text-sm font-medium italic leading-relaxed transition-colors duration-[350ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]" style={{
-                      color: activeValueId === item.id ? '#E8F0EC' : COLORS.mutedSage
+                      color: activeValueId === item.id ? 'rgba(255,255,255,0.9)' : '#6B7280'
                     }}>
                             {item.hint}
                           </span>
