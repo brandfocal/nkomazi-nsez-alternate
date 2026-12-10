@@ -1285,6 +1285,8 @@ const RegistrationForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [referenceNo, setReferenceNo] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [consentAccurate, setConsentAccurate] = useState(false);
+  const [consentPopia, setConsentPopia] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1389,6 +1391,8 @@ const RegistrationForm = () => {
                     setBusinessName('');
                     setPhone('');
                     setEmail('');
+                    setConsentAccurate(false);
+                    setConsentPopia(false);
                   }}
                   className="px-6 py-3 rounded-lg bg-[#023A23] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#28B674] hover:text-[#023A23] transition-colors"
                 >
@@ -1769,16 +1773,27 @@ const RegistrationForm = () => {
                   </h4>
                 </div>
                 <div className="space-y-4">
-                  <label className="flex items-start gap-4 cursor-pointer group">
+                  <label className="flex items-start gap-4 cursor-pointer group select-none">
                     <div className="relative pt-0.5 flex-shrink-0">
-                      <input type="checkbox" required className="peer sr-only" />
-                      <div className="w-5 h-5 border rounded flex items-center justify-center transition-all" style={{
-                        borderColor: `rgba(22,46,32,0.2)`,
-                        background: SURFACE
-                      }}>
-                        <Check size={12} style={{
-                          color: GREEN
-                        }} className="opacity-0 peer-checked:opacity-100 transition-opacity" />
+                      <input
+                        type="checkbox"
+                        required
+                        checked={consentAccurate}
+                        onChange={e => setConsentAccurate(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div
+                        className="w-5 h-5 border rounded flex items-center justify-center transition-all"
+                        style={{
+                          borderColor: consentAccurate ? '#28B674' : 'rgba(22,46,32,0.28)',
+                          background: consentAccurate ? '#28B674' : SURFACE
+                        }}
+                      >
+                        <Check
+                          size={12}
+                          style={{ color: '#FFFFFF' }}
+                          className={consentAccurate ? 'opacity-100 transition-opacity' : 'opacity-0 transition-opacity'}
+                        />
                       </div>
                     </div>
                     <span style={{
@@ -1791,16 +1806,27 @@ const RegistrationForm = () => {
                       I confirm the information provided is accurate and complete.
                     </span>
                   </label>
-                  <label className="flex items-start gap-4 cursor-pointer group">
+                  <label className="flex items-start gap-4 cursor-pointer group select-none">
                     <div className="relative pt-0.5 flex-shrink-0">
-                      <input type="checkbox" required className="peer sr-only" />
-                      <div className="w-5 h-5 border rounded flex items-center justify-center transition-all" style={{
-                        borderColor: `rgba(22,46,32,0.2)`,
-                        background: SURFACE
-                      }}>
-                        <Check size={12} style={{
-                          color: GREEN
-                        }} className="opacity-0 peer-checked:opacity-100 transition-opacity" />
+                      <input
+                        type="checkbox"
+                        required
+                        checked={consentPopia}
+                        onChange={e => setConsentPopia(e.target.checked)}
+                        className="sr-only"
+                      />
+                      <div
+                        className="w-5 h-5 border rounded flex items-center justify-center transition-all"
+                        style={{
+                          borderColor: consentPopia ? '#28B674' : 'rgba(22,46,32,0.28)',
+                          background: consentPopia ? '#28B674' : SURFACE
+                        }}
+                      >
+                        <Check
+                          size={12}
+                          style={{ color: '#FFFFFF' }}
+                          className={consentPopia ? 'opacity-100 transition-opacity' : 'opacity-0 transition-opacity'}
+                        />
                       </div>
                     </div>
                     <span style={{
