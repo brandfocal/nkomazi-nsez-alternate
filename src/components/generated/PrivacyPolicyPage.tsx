@@ -66,7 +66,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           <div className="bg-[#FAFAF8] border border-black/5 rounded-2xl p-6 sm:p-10 mb-12 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
               <ShieldCheck className="text-[#28B674] w-6 h-6" />
-              <h3 style={{ fontFamily: HEADING_FONT, fontSize: '24px', fontWeight: 700, margin: 0, textTransform: 'uppercase', color: '#0F3024' }}>
+              <h3 style={{ fontFamily: HEADING_FONT, fontSize: '22px', fontWeight: 700, margin: 0, color: '#023A23' }}>
                 Statutory Notice (POPIA Compliance)
               </h3>
             </div>
@@ -77,7 +77,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
           <div className="space-y-10 text-neutral-700">
             <div>
-              <h2 style={{ fontFamily: HEADING_FONT, fontSize: '28px', fontWeight: 700, textTransform: 'uppercase', color: '#0F3024', marginBottom: '12px' }}>
+              <h2 style={{ fontFamily: HEADING_FONT, fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 700, letterSpacing: '-0.02em', color: '#023A23', marginBottom: '12px' }}>
                 1. Information We Collect
               </h2>
               <p className="text-sm leading-relaxed mb-4">
@@ -92,7 +92,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             </div>
 
             <div>
-              <h2 style={{ fontFamily: HEADING_FONT, fontSize: '28px', fontWeight: 700, textTransform: 'uppercase', color: '#0F3024', marginBottom: '12px' }}>
+              <h2 style={{ fontFamily: HEADING_FONT, fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 700, letterSpacing: '-0.02em', color: '#023A23', marginBottom: '12px' }}>
                 2. Purpose of Processing
               </h2>
               <p className="text-sm leading-relaxed mb-4">
@@ -107,7 +107,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             </div>
 
             <div>
-              <h2 style={{ fontFamily: HEADING_FONT, fontSize: '28px', fontWeight: 700, textTransform: 'uppercase', color: '#0F3024', marginBottom: '12px' }}>
+              <h2 style={{ fontFamily: HEADING_FONT, fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 700, letterSpacing: '-0.02em', color: '#023A23', marginBottom: '12px' }}>
                 3. Your Rights as a Data Subject
               </h2>
               <p className="text-sm leading-relaxed">

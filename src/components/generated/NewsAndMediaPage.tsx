@@ -1458,12 +1458,11 @@ const NewsletterSection = () => <section style={{
               </div>
               <h2 style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(32px, 6vw, 80px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
-              color: '#111111',
-              textTransform: 'uppercase',
-              letterSpacing: '-1px',
-              lineHeight: 1.05,
+              color: '#023A23',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
               margin: 0,
               marginBottom: '16px'
             }}>

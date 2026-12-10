@@ -546,11 +546,11 @@ const SectionHeading = ({
     <div>
       <h2 style={{
         fontFamily: HEADING_FONT,
-        fontWeight: 900,
-        fontSize: 'clamp(28px, 4vw, 48px)',
+        fontWeight: 700,
+        fontSize: 'clamp(28px, 3.6vw, 44px)',
         color: light ? '#ffffff' : '#023A23',
-        letterSpacing: '-0.5px',
-        lineHeight: 1.05,
+        letterSpacing: '-0.02em',
+        lineHeight: 1.12,
         margin: 0
       }}>{title}</h2>
       <div style={{
@@ -1232,12 +1232,11 @@ const CTASection = () => <section style={{
             </div>
             <h2 style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(28px, 8vw, 80px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
-              color: '#111111',
-              textTransform: 'uppercase' as const,
-              letterSpacing: '-1px',
-              lineHeight: 1.05,
+              color: '#023A23',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
               margin: 0,
               marginBottom: '20px'
             }}>

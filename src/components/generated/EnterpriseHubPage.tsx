@@ -977,11 +977,12 @@ const MSMEProgrammes = () => <section id="programmes" className="py-16 sm:py-24 
       <SectionTag>What We Offer</SectionTag>
     </div>
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12 sm:mb-16 lg:mb-20">
-      <AnimatedHeading className="uppercase" style={{
-        fontSize: "clamp(32px, 5.5vw, 68px)",
-        lineHeight: "0.92",
-        letterSpacing: "-2px",
-        color: GREEN,
+      <AnimatedHeading style={{
+        fontSize: "clamp(28px, 3.6vw, 44px)",
+        fontWeight: 700,
+        lineHeight: "1.12",
+        letterSpacing: "-0.02em",
+        color: "#023A23",
         margin: 0
       }}>
         MSME Programmes
@@ -1163,11 +1164,12 @@ const HowToJoin = () => <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8
       <SectionTag dark>How to Join</SectionTag>
     </div>
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12 sm:mb-16 lg:mb-20">
-      <AnimatedHeading className="uppercase" style={{
-        fontSize: "clamp(28px, 5.5vw, 68px)",
-        lineHeight: "0.92",
-        letterSpacing: "-1.5px",
-        color: "#111111",
+      <AnimatedHeading style={{
+        fontSize: "clamp(28px, 3.6vw, 44px)",
+        fontWeight: 700,
+        lineHeight: "1.12",
+        letterSpacing: "-0.02em",
+        color: "#023A23",
         margin: 0
       }}>
         Your Path to Participation
@@ -1340,10 +1342,11 @@ const RegistrationForm = () => {
         <div className="mb-6">
           <SectionTag light>Join the Network</SectionTag>
         </div>
-        <AnimatedHeading className="uppercase" style={{
-          fontSize: "clamp(32px, 6vw, 76px)",
-          lineHeight: "0.92",
-          letterSpacing: "-2px",
+        <AnimatedHeading style={{
+          fontSize: "clamp(28px, 3.6vw, 44px)",
+          fontWeight: 700,
+          lineHeight: "1.12",
+          letterSpacing: "-0.02em",
           color: "#ffffff",
           margin: "0 0 20px 0"
         }}>
@@ -1935,12 +1938,12 @@ const ContactCTA = () => {
                 }}>
                   Have Questions
                 </p>
-                <AnimatedHeading as="h2" className="uppercase" style={{
-                  fontSize: "clamp(28px, 6vw, 80px)",
+                <AnimatedHeading as="h2" style={{
+                  fontSize: "clamp(28px, 3.6vw, 44px)",
                   fontWeight: 700,
-                  color: "#111111",
-                  letterSpacing: "-1px",
-                  lineHeight: 1.05,
+                  color: "#023A23",
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1.12,
                   margin: "0 0 20px 0"
                 }}>
                   Talk to Our Team

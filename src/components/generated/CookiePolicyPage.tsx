@@ -66,7 +66,7 @@ export const CookiePolicyPage: React.FC = () => {
           <div className="bg-[#FAFAF8] border border-black/5 rounded-2xl p-6 sm:p-10 mb-12 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
               <Cookie className="text-[#F2AE37] w-6 h-6" />
-              <h3 style={{ fontFamily: HEADING_FONT, fontSize: '24px', fontWeight: 700, margin: 0, textTransform: 'uppercase', color: '#0F3024' }}>
+              <h3 style={{ fontFamily: HEADING_FONT, fontSize: '22px', fontWeight: 700, margin: 0, color: '#023A23' }}>
                 Cookie Usage Summary
               </h3>
             </div>
@@ -77,7 +77,7 @@ export const CookiePolicyPage: React.FC = () => {
 
           <div className="space-y-10 text-neutral-700">
             <div>
-              <h2 style={{ fontFamily: HEADING_FONT, fontSize: '28px', fontWeight: 700, textTransform: 'uppercase', color: '#0F3024', marginBottom: '12px' }}>
+              <h2 style={{ fontFamily: HEADING_FONT, fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 700, letterSpacing: '-0.02em', color: '#023A23', marginBottom: '12px' }}>
                 1. Types of Cookies We Use
               </h2>
               <div className="space-y-4">
@@ -97,7 +97,7 @@ export const CookiePolicyPage: React.FC = () => {
             </div>
 
             <div>
-              <h2 style={{ fontFamily: HEADING_FONT, fontSize: '28px', fontWeight: 700, textTransform: 'uppercase', color: '#0F3024', marginBottom: '12px' }}>
+              <h2 style={{ fontFamily: HEADING_FONT, fontSize: 'clamp(22px, 2.5vw, 28px)', fontWeight: 700, letterSpacing: '-0.02em', color: '#023A23', marginBottom: '12px' }}>
                 2. Managing Your Preferences
               </h2>
               <p className="text-sm leading-relaxed mb-4">

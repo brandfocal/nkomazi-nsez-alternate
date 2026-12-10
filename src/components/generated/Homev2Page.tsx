@@ -1906,12 +1906,12 @@ const KeySectors = ({
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10">
         <div className="flex flex-col items-start gap-3">
           <Subtitle>Priority Sectors</Subtitle>
-          <AnimatedHeading className="font-light m-0 text-[32px] sm:text-[40px] lg:text-[52px]" style={{
-            lineHeight: '1.1',
-            letterSpacing: '-1px',
+          <AnimatedHeading className="font-bold m-0 text-[clamp(28px,3.6vw,44px)]" style={{
+            lineHeight: '1.12',
+            letterSpacing: '-0.02em',
             color: '#023A23'
           }}>
-            Sectors strengthening regional value chains
+            Sectors Strengthening Regional Value Chains
           </AnimatedHeading>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -2299,12 +2299,12 @@ const CommunityPortalSnippet = () => {
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12 sm:gap-16">
       <FadeUp delay={0} className="flex flex-col items-center gap-3 text-center">
         <Subtitle light={false}>THE INVESTMENT JOURNEY</Subtitle>
-        <AnimatedHeading className="font-light m-0 text-4xl sm:text-5xl mt-4 mb-4" style={{
-          lineHeight: '1.1',
-          letterSpacing: '-1px',
-          color: '#111111'
+        <AnimatedHeading className="font-bold m-0 text-[clamp(28px,3.6vw,44px)] mt-4 mb-4" style={{
+          lineHeight: '1.12',
+          letterSpacing: '-0.02em',
+          color: '#023A23'
         }}>
-          Your Path to Investing in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
+          Your Path to Investing in Mpumalanga Nkomazi Special Economic Zone
         </AnimatedHeading>
         <div className="max-w-[680px] mx-auto text-center" style={{
           fontFamily: BODY_FONT
@@ -3222,10 +3222,10 @@ const ActiveTendersSection = () => {
       <div className="max-w-[1372px] mx-auto flex flex-col gap-12 sm:gap-16 relative z-10">
         <FadeUp delay={0} className="flex flex-col items-center gap-3 text-center">
           <Subtitle light={false}>Procurement &amp; Investment</Subtitle>
-          <AnimatedHeading className="font-light m-0 text-4xl sm:text-5xl mt-4 mb-4" style={{
-            lineHeight: '1.1',
-            letterSpacing: '-1px',
-            color: '#111111'
+          <AnimatedHeading className="font-bold m-0 text-[clamp(28px,3.6vw,44px)] mt-4 mb-4" style={{
+            lineHeight: '1.12',
+            letterSpacing: '-0.02em',
+            color: '#023A23'
           }}>
             Current Active Opportunities
           </AnimatedHeading>
@@ -3430,11 +3430,11 @@ export function Homev2Page() {
         <div className="flex flex-col gap-8 sm:gap-10 overflow-hidden">
           <div className="flex flex-col items-center gap-3 text-center">
             <Subtitle>FAQs</Subtitle>
-            <AnimatedHeading className="text-[#111111] font-light m-0 text-[32px] sm:text-[40px] lg:text-[52px]" style={{
-              lineHeight: '1.1',
-              letterSpacing: '-1px'
+            <AnimatedHeading className="text-[#023A23] font-bold m-0 text-[clamp(28px,3.6vw,44px)]" style={{
+              lineHeight: '1.12',
+              letterSpacing: '-0.02em'
             }}>
-              Questions? Glad you asked
+              Questions? Glad You Asked
             </AnimatedHeading>
           </div>
           <div className="border border-[rgba(0,0,0,0.08)] rounded-2xl overflow-hidden">
@@ -3515,12 +3515,12 @@ export function Homev2Page() {
               Ready to Invest?
             </span>
           </motion.div>
-          <AnimatedHeading className="text-white font-light m-0 text-[32px] sm:text-[40px] lg:text-[52px]" style={{
-            lineHeight: '1.06',
-            letterSpacing: '-1px',
+          <AnimatedHeading className="text-white font-bold m-0 text-[clamp(28px,3.6vw,44px)]" style={{
+            lineHeight: '1.12',
+            letterSpacing: '-0.02em',
             color: '#FFFFFF'
           }}>
-            Speak to our investment team and discover opportunities within the Nkomazi Special Economic Zone.
+            Speak to Our Investment Team and Discover Opportunities Within the Mpumalanga Nkomazi Special Economic Zone.
           </AnimatedHeading>
           <FadeUp delay={0.3} className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-start sm:items-center">
             <GreenButton label="Contact Our Investment Team" href="/contact" />

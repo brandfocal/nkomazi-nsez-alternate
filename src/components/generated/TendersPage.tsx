@@ -1031,12 +1031,11 @@ const ConnectSection = () => {
                 </div>
                 <h2 style={{
                 fontFamily: HEADING_FONT,
-                fontSize: 'clamp(28px, 5vw, 80px)',
+                fontSize: 'clamp(28px, 3.6vw, 44px)',
                 fontWeight: 700,
-                color: '#111111',
-                textTransform: 'uppercase',
-                letterSpacing: '-1px',
-                lineHeight: 1.05,
+                color: '#023A23',
+                letterSpacing: '-0.02em',
+                lineHeight: 1.12,
                 margin: 0,
                 marginBottom: '20px'
               }}>
@@ -1397,9 +1396,9 @@ export const TendersPage = () => {
             <div className="max-w-xl text-center lg:text-left">
               <Eyebrow light={true}>Stay Informed</Eyebrow>
               <GoldDash />
-              <h2 className="font-bold uppercase leading-none mt-2 mb-4 sm:mb-6" style={{
+              <h2 className="font-bold leading-[1.12] tracking-[-0.02em] mt-2 mb-4 sm:mb-6" style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(28px, 4vw, 56px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               color: '#ffffff'
             }}>
                 Stay Updated

@@ -453,10 +453,10 @@ const CentralizedServices = () => {
           </FadeUp>
           
           <div className="mb-12 sm:mb-16">
-            <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] font-light leading-[1.1] tracking-[-1.5px] text-[#023A23] font-['Inter'] mb-6" style={{
+            <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-[#023A23] font-['Poppins',system-ui,sans-serif] mb-6" style={{
             color: '#023A23'
           }}>
-              Four integrated government service channels under one roof.
+              Four Integrated Government Service Channels Under One Roof
             </AnimatedHeading>
             <FadeUp delay={0.2} className="max-w-2xl">
               <p className="text-[#023A23]/70 text-[15px] sm:text-[17px] leading-[1.65]">
@@ -500,10 +500,10 @@ const OnboardingRoadmap = () => {
               <FadeUp>
                 <SubtitlePill className="mb-6">DIGITAL ONBOARDING ROADMAP</SubtitlePill>
               </FadeUp>
-              <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] font-light leading-[1.1] tracking-[-1.5px] text-white font-['Inter']" style={{
+              <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-white font-['Poppins',system-ui,sans-serif]" style={{
               color: '#FFFFFF'
             }}>
-                Your pathway from application to operational approval.
+                Your Pathway from Application to Operational Approval
               </AnimatedHeading>
             </div>
             <FadeUp delay={0.3}>
@@ -557,10 +557,10 @@ const IncentiveTracking = () => {
           <FadeUp>
             <SubtitlePill className="mb-6">INCENTIVE COMPLIANCE TRACKING</SubtitlePill>
           </FadeUp>
-          <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] font-light leading-[1.1] tracking-[-1.5px] text-[#023A23] font-['Inter'] mb-6" style={{
+          <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-[#023A23] font-['Poppins',system-ui,sans-serif] mb-6" style={{
           color: '#023A23'
         }}>
-            Maintaining compliance to protect your fiscal incentives.
+            Maintaining Compliance to Protect Your Fiscal Incentives
           </AnimatedHeading>
           <FadeUp delay={0.2} className="max-w-2xl">
             <p className="text-[#023A23]/70 text-[15px] sm:text-[17px] leading-[1.65]">
@@ -604,10 +604,10 @@ const ResourceLibrary = () => {
             <FadeUp>
               <SubtitlePill className="mb-6">OSS REGULATORY RESOURCE LIBRARY</SubtitlePill>
             </FadeUp>
-            <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] font-light leading-[1.1] tracking-[-1.5px] text-[#023A23] font-['Inter'] mb-6" style={{
+            <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-[#023A23] font-['Poppins',system-ui,sans-serif] mb-6" style={{
             color: '#023A23'
           }}>
-              Official frameworks and technical compliance documents.
+              Official Frameworks and Technical Compliance Documents
             </AnimatedHeading>
             <FadeUp delay={0.2} className="max-w-2xl">
               <p className="text-[#023A23]/70 text-[15px] sm:text-[17px] leading-[1.65]">
@@ -633,10 +633,10 @@ const ContactSection = () => {
         <FadeUp>
           <SubtitlePill className="mb-6">GET IN TOUCH</SubtitlePill>
         </FadeUp>
-        <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] font-light leading-[1.1] tracking-[-1.5px] text-white font-['Inter'] mb-10 sm:mb-16" style={{
+        <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-white font-['Poppins',system-ui,sans-serif] mb-10 sm:mb-16" style={{
         color: '#FFFFFF'
       }}>
-          Connect with our One-Stop-Shop Operations team.
+          Connect with Our One-Stop-Shop Operations Team
         </AnimatedHeading>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 items-start">

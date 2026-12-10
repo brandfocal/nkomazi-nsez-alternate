@@ -1015,11 +1015,10 @@ const WhoWeAreSection = () => <section id="story" style={{
       <FadeUp>
         <SubtitlePill label="Our Story" />
         <AnimatedHeading text="Who We Are" style={{
-          fontSize: "clamp(40px, 5vw, 68px)",
-          textTransform: "uppercase",
+          fontSize: "clamp(28px, 3.6vw, 44px)",
           color: "#023A23",
           letterSpacing: "-0.02em",
-          lineHeight: 1.02,
+          lineHeight: 1.12,
           marginBottom: "2.25rem"
         }} />
         <div className="space-y-6" style={{
@@ -1265,7 +1264,7 @@ const VisionMissionSection = () => {
             background: 'radial-gradient(ellipse at center, rgba(242, 174, 55,0.12) 0%, rgba(242, 174, 55,0.04) 50%, transparent 75%)',
             borderRadius: '50%'
           }} />
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-white mb-8 relative" style={{ fontFamily: HEADING_FONT }}>
+          <h2 className="text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] text-white mb-8 relative" style={{ fontFamily: HEADING_FONT }}>
             <span className="block mb-2">
               Vision
             </span>
@@ -1680,10 +1679,11 @@ const ValuesSection = () => {
         <EyebrowLabel label="Our Values" />
         <h2 style={{
           fontFamily: HEADING_FONT,
-          fontWeight: 800,
-          fontSize: "clamp(32px,4vw,52px)",
+          fontWeight: 700,
+          fontSize: "clamp(28px, 3.6vw, 44px)",
+          letterSpacing: "-0.02em",
           margin: 0,
-          lineHeight: 1.05
+          lineHeight: 1.12
         }}>
           <span style={{
             color: "#28B674"

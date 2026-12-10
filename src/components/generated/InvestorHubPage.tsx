@@ -750,7 +750,7 @@ const WhyInvestSection = () => {
     <GoldDivider />
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-6 sm:gap-4">
-        <AnimatedHeading eyebrow="Investment Case" heading="Why Invest in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" eyebrowColor="#e87326" headingColor="#111111" />
+        <AnimatedHeading eyebrow="Investment Case" heading="Why Invest in Mpumalanga Nkomazi Special Economic Zone" eyebrowColor="#e87326" headingColor="#023A23" />
         <FadeUp delay={0.1}>
           <p style={{
             fontFamily: BODY_FONT,
@@ -1118,7 +1118,7 @@ const JourneySection = () => {
   }}>
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-        <AnimatedHeading eyebrow="Evaluation & Approval Process" heading="Your Path to Investing in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" eyebrowColor="#F2AE37" headingColor="#ffffff" />
+        <AnimatedHeading eyebrow="Evaluation & Approval Process" heading="Your Path to Investing in Mpumalanga Nkomazi Special Economic Zone" eyebrowColor="#F2AE37" headingColor="#ffffff" />
         <FadeUp delay={0.1}>
           <p style={{
             fontFamily: BODY_FONT,
@@ -2496,12 +2496,11 @@ const CTASection = () => {
               </div>
               <h2 style={{
                 fontFamily: HEADING_FONT,
-                fontSize: 'clamp(36px, 6vw, 80px)',
+                fontSize: 'clamp(28px, 3.6vw, 44px)',
                 fontWeight: 700,
-                color: '#111111',
-                textTransform: 'uppercase',
-                letterSpacing: '-1px',
-                lineHeight: 1.05,
+                color: '#023A23',
+                letterSpacing: '-0.02em',
+                lineHeight: 1.12,
                 margin: 0,
                 marginBottom: '20px'
               }}>

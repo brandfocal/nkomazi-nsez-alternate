@@ -1132,12 +1132,11 @@ const ImpactStatsStrip = () => <section id="impact" style={{
             </div>
             <h2 style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(36px, 6vw, 80px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
               color: '#ffffff',
-              textTransform: 'uppercase',
-              letterSpacing: '-1px',
-              lineHeight: 1.05,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
               margin: 0,
               marginBottom: '18px'
             }}>
@@ -1227,12 +1226,11 @@ const ContactCTA = () => <section style={{
             </div>
             <h2 style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(36px, 6vw, 80px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
-              color: '#111111',
-              textTransform: 'uppercase',
-              letterSpacing: '-1px',
-              lineHeight: 1.05,
+              color: '#023A23',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
               margin: 0,
               marginBottom: '18px'
             }}>

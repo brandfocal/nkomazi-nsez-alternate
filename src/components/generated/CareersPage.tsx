@@ -690,10 +690,10 @@ const WhyWorkAtNSEZ = () => <section className="py-16 sm:py-24 bg-white px-4 sm:
           Why MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
         </span>
       </FadeUp>
-      <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] text-[#023A23] uppercase text-center mb-4" style={{
-        lineHeight: 1.05
+      <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold tracking-[-0.02em] text-[#023A23] text-center mb-4" style={{
+        lineHeight: 1.12
       }}>
-        Why Work at MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
+        Why Work at Mpumalanga Nkomazi Special Economic Zone
       </AnimatedHeading>
       <div style={{
         height: '2px',
@@ -774,8 +774,8 @@ const CareersSection = () => {
   return <section className="py-16 sm:py-24 bg-white border-t border-b border-gray-200 px-4 sm:px-6 lg:px-12" id="opportunities">
     <div className="max-w-[1440px] mx-auto">
       <div className="text-center mb-10 sm:mb-12">
-        <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] text-[#023A23] uppercase text-center mb-4" style={{
-          lineHeight: 1.05
+        <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold tracking-[-0.02em] text-[#023A23] text-center mb-4" style={{
+          lineHeight: 1.12
         }}>
           Open Positions
         </AnimatedHeading>
@@ -936,8 +936,8 @@ const LearnershipsBand = () => <section className="bg-[#023A23] text-white relat
           Opportunities for Young Talent
         </span>
       </FadeUp>
-      <AnimatedHeading className="text-[32px] sm:text-[48px] lg:text-[60px] text-white uppercase text-center mb-4" style={{
-        lineHeight: 1.0
+      <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold tracking-[-0.02em] text-white text-center mb-4" style={{
+        lineHeight: 1.12
       }}>
         Learnerships and Graduate Programmes
       </AnimatedHeading>
@@ -1075,12 +1075,11 @@ const RegisterInterestCTA = () => {
               </div>
               <h2 style={{
                 fontFamily: HEADING_FONT,
-                fontSize: 'clamp(32px, 6vw, 80px)',
+                fontSize: 'clamp(28px, 3.6vw, 44px)',
                 fontWeight: 700,
-                color: '#111111',
-                textTransform: 'uppercase',
-                letterSpacing: '-1px',
-                lineHeight: 1.05,
+                color: '#023A23',
+                letterSpacing: '-0.02em',
+                lineHeight: 1.12,
                 margin: 0,
                 marginBottom: '20px'
               }}>

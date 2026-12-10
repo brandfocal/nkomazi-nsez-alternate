@@ -995,12 +995,12 @@ const ZoneOverview = () => {
           <div className="bg-[#023A23] px-10 py-14 flex flex-col justify-between gap-10">
             <div className="flex flex-col gap-6">
               <Subtitle>Zone Overview</Subtitle>
-              <AnimatedHeading className="text-white font-light m-0" style={{
-              fontSize: 'clamp(30px, 3vw, 48px)',
-              lineHeight: '1.1',
-              letterSpacing: '-2px'
+              <AnimatedHeading className="text-white font-bold m-0" style={{
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              lineHeight: '1.12',
+              letterSpacing: '-0.02em'
             }}>
-                A world-class investment destination in Mpumalanga
+                A World-Class Investment Destination in Mpumalanga
               </AnimatedHeading>
               <FadeUp delay={0.1}>
                 <p className="text-white/60 text-[16px] font-normal leading-[1.85] m-0" style={{
@@ -1053,12 +1053,12 @@ const HowToInvest = () => {
           <div className="flex flex-col lg:flex-row justify-between items-end gap-6">
             <div className="flex flex-col items-start gap-3 max-w-[520px]">
               <Subtitle>How to Invest</Subtitle>
-              <AnimatedHeading className="text-[#023A23] font-light m-0" style={{
-              fontSize: 'clamp(32px, 3.5vw, 52px)',
-              lineHeight: '1.1',
-              letterSpacing: '-2px'
+              <AnimatedHeading className="text-[#023A23] font-bold m-0" style={{
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              lineHeight: '1.12',
+              letterSpacing: '-0.02em'
             }}>
-                Your pathway to the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
+                Your Pathway to the Mpumalanga Nkomazi Special Economic Zone
               </AnimatedHeading>
             </div>
             <FadeUp delay={0.1}><GreenButton label="Start your journey" href="/contact" /></FadeUp>
@@ -1323,12 +1323,12 @@ const KeySectors = ({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="flex flex-col items-start gap-3">
               <Subtitle>Key Sectors</Subtitle>
-              <AnimatedHeading className="text-white font-light m-0" style={{
-              fontSize: 'clamp(32px, 4vw, 52px)',
-              lineHeight: '1.1',
-              letterSpacing: '-2px'
+              <AnimatedHeading className="text-white font-bold m-0" style={{
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              lineHeight: '1.12',
+              letterSpacing: '-0.02em'
             }}>
-                Priority investment sectors
+                Priority Investment Sectors
               </AnimatedHeading>
             </div>
             {/* Tab pills */}
@@ -1798,12 +1798,12 @@ export const AirCargoPage = () => {
           <div className="flex flex-col gap-10 overflow-hidden">
             <div className="flex flex-col items-center gap-3 text-center">
               <Subtitle>FAQs</Subtitle>
-              <AnimatedHeading className="text-[#023A23] font-light m-0" style={{
-              fontSize: 'clamp(34px, 4vw, 52px)',
-              lineHeight: '1.1',
-              letterSpacing: '-2px'
+              <AnimatedHeading className="text-[#023A23] font-bold m-0" style={{
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              lineHeight: '1.12',
+              letterSpacing: '-0.02em'
             }}>
-                Questions? Glad you asked
+                Questions? Glad You Asked
               </AnimatedHeading>
             </div>
             <div className="border border-[rgba(0,0,0,0.08)] rounded-2xl overflow-hidden">
@@ -1848,12 +1848,12 @@ export const AirCargoPage = () => {
               fontFamily: BODY_FONT
             }}>Begin Your Journey</span>
             </motion.div>
-            <AnimatedHeading className="text-white font-light m-0" style={{
-            fontSize: 'clamp(36px, 5.5vw, 76px)',
-            lineHeight: '1.06',
-            letterSpacing: '-3px'
+            <AnimatedHeading className="text-white font-bold m-0" style={{
+            fontSize: 'clamp(28px, 3.6vw, 44px)',
+            lineHeight: '1.12',
+            letterSpacing: '-0.02em'
           }}>
-              Build your future in Southern Africa's growth engine
+              Build Your Future in Southern Africa's Growth Engine
             </AnimatedHeading>
             <FadeUp delay={0.3} className="flex flex-wrap gap-4 items-center">
               <GreenButton label="Start your investment journey" href="/contact" />

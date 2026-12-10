@@ -1088,13 +1088,13 @@ const OfficeLocations = () => <section id="offices" className="py-16 sm:py-20 md
       </FadeUp>
       <FadeUp delay={0.1}>
         <AnimatedHeading as="h2" style={{
-          fontSize: 'clamp(28px, 4vw, 52px)',
+          fontSize: 'clamp(28px, 3.6vw, 44px)',
           fontWeight: 700,
           color: '#023A23',
-          lineHeight: '1.1',
+          lineHeight: '1.12',
           marginTop: '12px',
           marginBottom: 0,
-          letterSpacing: '-0.5px'
+          letterSpacing: '-0.02em'
         }}>
           Where to Find Us
         </AnimatedHeading>
@@ -1230,12 +1230,11 @@ const InvestmentCallout = () => <section style={{
             </div>
             <h2 style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(28px, 5vw, 80px)',
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
-              color: '#111111',
-              textTransform: 'uppercase',
-              letterSpacing: '-1px',
-              lineHeight: 1.05,
+              color: '#023A23',
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
               margin: 0,
               marginBottom: '20px'
             }}>
