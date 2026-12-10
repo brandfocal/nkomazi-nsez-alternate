@@ -241,7 +241,7 @@ export const AdminApprovalsPage: React.FC = () => {
       <html>
         <head>
           <meta charset="utf-8" />
-          <title>Mpumalanga Nkomazi SEZ — Approval Centre Report</title>
+          <title>Mpumalanga Nkomazi Special Economic Zone — Approval Centre Report</title>
           <style>
             body { font-family: 'Poppins', Arial, sans-serif; color: #111827; margin: 32px; }
             .header { border-bottom: 3px solid #023A23; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
@@ -258,7 +258,7 @@ export const AdminApprovalsPage: React.FC = () => {
         <body>
           <div class="header">
             <div>
-              <h1 class="title">Mpumalanga Nkomazi SEZ — Governance &amp; Approval Centre</h1>
+              <h1 class="title">Mpumalanga Nkomazi Special Economic Zone — Governance &amp; Approval Centre</h1>
               <p class="subtitle">Dual-Control Sign-Off Report (${filteredApprovals.length} record${filteredApprovals.length === 1 ? '' : 's'})</p>
             </div>
             <div class="meta">

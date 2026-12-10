@@ -297,7 +297,7 @@ export const NsezValuesSection = () => {
       <span aria-hidden="true" className="nsez-values-arc pointer-events-none absolute -bottom-64 -right-48 z-0 h-[520px] w-[520px] rounded-full border-[3px] border-[#F2AE37]/[0.05] md:-bottom-80 md:-right-56 md:h-[720px] md:w-[720px]" />
       <div className="pointer-events-none absolute inset-0 z-0 flex select-none items-center justify-center overflow-hidden">
         <span className="text-[30vw] font-black tracking-tighter text-[#023A23] opacity-[0.015]">
-          NSEZ
+          MNSEZ
         </span>
       </div>
 

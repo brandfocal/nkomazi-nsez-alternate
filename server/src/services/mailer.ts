@@ -30,7 +30,7 @@ async function deliverEmail(params: {
     const resendFrom =
       process.env.RESEND_FROM?.trim() ||
       process.env.SMTP_FROM?.trim() ||
-      'Mpumalanga Nkomazi SEZ <onboarding@resend.dev>';
+      'Mpumalanga Nkomazi Special Economic Zone <onboarding@resend.dev>';
 
     try {
       const res = await fetch('https://api.resend.com/emails', {
@@ -90,7 +90,7 @@ async function deliverEmail(params: {
     });
 
     await transporter.sendMail({
-      from: `"Mpumalanga Nkomazi SEZ Portal" <${from}>`,
+      from: `"Mpumalanga Nkomazi Special Economic Zone Portal" <${from}>`,
       to: params.to,
       subject: params.subject,
       text: params.text,
@@ -116,11 +116,11 @@ export async function sendAdminInviteEmail(payload: InviteEmailPayload): Promise
 
   return deliverEmail({
     to: payload.toEmail,
-    subject: 'Your Mpumalanga Nkomazi SEZ Admin Portal Account',
+    subject: 'Your Mpumalanga Nkomazi Special Economic Zone Admin Portal Account',
     text: [
       `Hello ${payload.name},`,
       '',
-      `${payload.invitedBy} has provisioned an administrator account for you on the Mpumalanga Nkomazi SEZ Portal.`,
+      `${payload.invitedBy} has provisioned an administrator account for you on the Mpumalanga Nkomazi Special Economic Zone Portal.`,
       '',
       `Role: ${roleLabel}`,
       `Department: ${payload.department}`,
@@ -133,12 +133,12 @@ export async function sendAdminInviteEmail(payload: InviteEmailPayload): Promise
     html: `
       <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 580px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
         <div style="background: #023A23; padding: 24px 28px; color: #ffffff;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi Special Economic Zone</p>
           <h1 style="margin: 6px 0 0; font-size: 20px; font-weight: 700;">Administrator Portal Invitation</h1>
         </div>
         <div style="padding: 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">
           <p style="margin-top: 0;">Hello <strong>${payload.name}</strong>,</p>
-          <p><strong>${payload.invitedBy}</strong> has provisioned an administrator account for you on the Mpumalanga Nkomazi SEZ Governance Portal.</p>
+          <p><strong>${payload.invitedBy}</strong> has provisioned an administrator account for you on the Mpumalanga Nkomazi Special Economic Zone Governance Portal.</p>
           <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin: 20px 0;">
             <p style="margin: 4px 0;"><strong>Role:</strong> ${roleLabel}</p>
             <p style="margin: 4px 0;"><strong>Department:</strong> ${payload.department}</p>
@@ -171,11 +171,11 @@ export interface ResetEmailPayload {
 export async function sendPasswordResetEmail(payload: ResetEmailPayload): Promise<MailResult> {
   return deliverEmail({
     to: payload.toEmail,
-    subject: 'Password Reset Request — Mpumalanga Nkomazi SEZ Admin Portal',
+    subject: 'Password Reset Request — Mpumalanga Nkomazi Special Economic Zone Admin Portal',
     text: [
       `Hello ${payload.name},`,
       '',
-      'A password reset was requested for your Mpumalanga Nkomazi SEZ Admin Portal account.',
+      'A password reset was requested for your Mpumalanga Nkomazi Special Economic Zone Admin Portal account.',
       'Reset your password using this single-use link (valid for 30 minutes):',
       payload.resetUrl,
       '',
@@ -184,12 +184,12 @@ export async function sendPasswordResetEmail(payload: ResetEmailPayload): Promis
     html: `
       <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 580px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
         <div style="background: #023A23; padding: 24px 28px; color: #ffffff;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi Special Economic Zone</p>
           <h1 style="margin: 6px 0 0; font-size: 20px; font-weight: 700;">Admin Password Recovery</h1>
         </div>
         <div style="padding: 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">
           <p style="margin-top: 0;">Hello <strong>${payload.name}</strong>,</p>
-          <p>We received a request to reset the password for your Mpumalanga Nkomazi SEZ Admin Portal account. Click the button below to choose a new password (this link expires in 30 minutes):</p>
+          <p>We received a request to reset the password for your Mpumalanga Nkomazi Special Economic Zone Admin Portal account. Click the button below to choose a new password (this link expires in 30 minutes):</p>
           <p style="margin: 24px 0;">
             <a href="${payload.resetUrl}" style="display: inline-block; background: #F2AE37; color: #023A23; text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 700;">
               Reset My Password
@@ -232,7 +232,7 @@ export async function sendInquiryNotificationEmail(payload: InquiryEmailPayload)
     to: payload.recipientEmail,
     subject: subjectLine,
     text: [
-      `New submission received via the Mpumalanga Nkomazi SEZ website.`,
+      `New submission received via the Mpumalanga Nkomazi Special Economic Zone website.`,
       '',
       `Reference ID: ${payload.inquiryId}`,
       `Form Type: ${formLabel}`,
@@ -248,7 +248,7 @@ export async function sendInquiryNotificationEmail(payload: InquiryEmailPayload)
     html: `
       <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
         <div style="background: #023A23; padding: 22px 28px; color: #ffffff;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi Special Economic Zone</p>
           <h1 style="margin: 6px 0 0; font-size: 19px; font-weight: 700;">New Website Form Submission</h1>
         </div>
         <div style="padding: 26px 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">
@@ -276,7 +276,7 @@ export async function sendInquiryConfirmationEmail(payload: Omit<InquiryEmailPay
   const formLabel = payload.type.replace(/_/g, ' ');
   return deliverEmail({
     to: payload.email,
-    subject: 'We Received Your Submission — Mpumalanga Nkomazi SEZ',
+    subject: 'We Received Your Submission — Mpumalanga Nkomazi Special Economic Zone',
     text: [
       `Hello ${payload.name},`,
       '',
@@ -288,7 +288,7 @@ export async function sendInquiryConfirmationEmail(payload: Omit<InquiryEmailPay
     html: `
       <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 580px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
         <div style="background: #023A23; padding: 22px 28px; color: #ffffff;">
-          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi SEZ</p>
+          <p style="margin: 0; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #F2AE37; font-weight: 700;">Mpumalanga Nkomazi Special Economic Zone</p>
           <h1 style="margin: 6px 0 0; font-size: 19px; font-weight: 700;">Submission Received</h1>
         </div>
         <div style="padding: 26px 28px; color: #1f2937; font-size: 14px; line-height: 1.6;">

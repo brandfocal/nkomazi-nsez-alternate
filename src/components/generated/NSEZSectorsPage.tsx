@@ -15,9 +15,9 @@ const GOLD = "#F2AE37";
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
 const NAV_SECTORS = ['Agro-processing', 'Manufacturing', 'Green Economy', 'Logistics and Warehousing'];
-const NAV_LEFT_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Invest'];
+const NAV_LEFT_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest'];
 const NAV_RIGHT_LINKS = ['MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
-const NAV_ALL_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Invest', 'Sectors', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
+const NAV_ALL_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest', 'Sectors', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
 const SOCIAL_ICON_ITEMS = [{
   label: 'Instagram',
   href: 'https://www.instagram.com/nkomazisez/',
@@ -68,7 +68,7 @@ const SECTORS = [{
 }, {
   id: '02',
   title: 'Manufacturing',
-  description: 'Access strategic industrial development opportunities supported by serviced land, utilities infrastructure, logistics connectivity and a growing regional supply chain. From light manufacturing to specialised industrial production, MPUMALANGA NKOMAZI SEZ provides a competitive base for building for Africa.',
+  description: 'Access strategic industrial development opportunities supported by serviced land, utilities infrastructure, logistics connectivity and a growing regional supply chain. From light manufacturing to specialised industrial production, MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE provides a competitive base for building for Africa.',
   details: [{
     label: 'Sector Overview',
     content: 'High-growth manufacturing zone with world-class utilities.'
@@ -88,7 +88,7 @@ const SECTORS = [{
 }, {
   id: '03',
   title: 'Logistics and Warehousing',
-  description: "Benefit from MPUMALANGA NKOMAZI SEZ's position on the Maputo Corridor, with customs facilitation, warehousing opportunities and direct access to the Port of Maputo and SADC markets. Proximity to the Maputo Corridor, one of the busiest freight routes in Southern Africa, positions MPUMALANGA NKOMAZI SEZ as a natural logistics and distribution hub.",
+  description: "Benefit from MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE's position on the Maputo Corridor, with customs facilitation, warehousing opportunities and direct access to the Port of Maputo and SADC markets. Proximity to the Maputo Corridor, one of the busiest freight routes in Southern Africa, positions MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE as a natural logistics and distribution hub.",
   details: [{
     label: 'Sector Overview',
     content: 'Strategic gateway to Southern African markets.'
@@ -108,7 +108,7 @@ const SECTORS = [{
 }, {
   id: '04',
   title: 'Green Economy',
-  description: "Explore investment opportunities in renewable energy generation, green hydrogen, energy storage and sustainable industrial infrastructure aligned with South Africa's energy transition agenda. MPUMALANGA NKOMAZI SEZ actively supports green economy investment as part of its long-term industrial vision.",
+  description: "Explore investment opportunities in renewable energy generation, green hydrogen, energy storage and sustainable industrial infrastructure aligned with South Africa's energy transition agenda. MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE actively supports green economy investment as part of its long-term industrial vision.",
   details: [{
     label: 'Sector Overview',
     content: 'A future-proofed industrial ecosystem focused on sustainability.'
@@ -128,7 +128,7 @@ const SECTORS = [{
 }, {
   id: '05',
   title: 'Nutraceuticals',
-  description: "A high-growth emerging sector leveraging Mpumalanga's agricultural abundance to produce health-focused, value-added products for regional and export markets. MPUMALANGA NKOMAZI SEZ provides the research and production environment needed to lead in this high-value global market.",
+  description: "A high-growth emerging sector leveraging Mpumalanga's agricultural abundance to produce health-focused, value-added products for regional and export markets. MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE provides the research and production environment needed to lead in this high-value global market.",
   details: [{
     label: 'Sector Overview',
     content: 'Combining biotech innovation with traditional agricultural strength.'
@@ -147,7 +147,7 @@ const SECTORS = [{
   color: '#E77227'
 }];
 const FOOTER_EXPLORE_LINKS = [{
-  label: 'About MPUMALANGA NKOMAZI SEZ',
+  label: 'About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE',
   href: '#'
 }, {
   label: 'Why Invest',
@@ -871,7 +871,7 @@ const SectorsHero = () => {
                 color: 'rgba(255,255,255,0.85)',
                 margin: 0
               }}>
-                MPUMALANGA NKOMAZI SEZ has identified five priority sectors where the intersection of regional advantage, infrastructure, and market demand creates exceptional conditions for investment and growth.
+                MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE has identified five priority sectors where the intersection of regional advantage, infrastructure, and market demand creates exceptional conditions for investment and growth.
               </p>
               <p style={{
                 fontFamily: BODY_FONT,
@@ -1251,7 +1251,7 @@ const CTASection = () => <section style={{
               margin: 0,
               maxWidth: '400px'
             }}>
-              Connect with our investment facilitation team and take the first step toward establishing your business in MPUMALANGA NKOMAZI SEZ.
+              Connect with our investment facilitation team and take the first step toward establishing your business in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.
             </p>
           </div>
         </div>

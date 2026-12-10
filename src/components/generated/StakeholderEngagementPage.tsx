@@ -72,7 +72,7 @@ const SOCIAL_LINKS: SocialLinkItem[] = [{
   href: 'https://www.linkedin.com/company/nkomazi-special-economic-zone/'
 }];
 const NAV_SECTORS = ['Agro-processing & Agriculture', 'Manufacturing', 'Green Economy', 'Logistics & Warehousing'];
-const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
+const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
 
 const IMPACT_STATS: StatItem[] = [{
   id: 'communities',
@@ -109,7 +109,7 @@ const HERO_STATS: HeroStatData[] = [{
   suffix: '+',
   label: 'Registered Investors'
 }];
-const FOOTER_EXPLORE_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Why Invest', 'Priority Sectors', 'Investor Hub'];
+const FOOTER_EXPLORE_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Why Invest', 'Priority Sectors', 'Investor Hub'];
 const FOOTER_CONNECT_LINKS = ['Investment Process', 'Resources', 'Partners', 'Contact'];
 const FOOTER_LEGAL_LINKS = ['Privacy Policy', 'Terms of Use'];
 
@@ -641,7 +641,7 @@ const StickyNav = ({
     });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const desktopLinks = ['About MPUMALANGA NKOMAZI SEZ', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
+  const desktopLinks = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
   return <nav className="fixed left-0 right-0 z-[9999] px-4 sm:px-6" style={{
     top: '36px',
     paddingTop: scrolled ? '0px' : '20px',
@@ -667,7 +667,7 @@ const StickyNav = ({
         transition: 'padding 0.35s ease'
       }}>
         <a href="/" className="flex-shrink-0 flex items-center no-underline">
-          <img src="/NSEZ-Horizontal-Logo-white.png" alt="MPUMALANGA NKOMAZI SEZ" className="h-12 sm:h-[60px] w-auto object-contain" />
+          <img src="/NSEZ-Horizontal-Logo-white.png" alt="MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" className="h-12 sm:h-[60px] w-auto object-contain" />
         </a>
 
         <div className="hidden lg:flex items-center gap-0 backdrop-blur-[26px] bg-white/10 border border-white/20 rounded-xl p-[4.6px]">
@@ -845,7 +845,7 @@ const Hero = () => {
         userSelect: 'none',
         letterSpacing: '-0.04em'
       }}>
-        MPUMALANGA NKOMAZI SEZ
+        MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </span>
     </div>
 
@@ -927,7 +927,7 @@ const Hero = () => {
             fontWeight: 500,
             maxWidth: '520px'
           }}>
-            MPUMALANGA NKOMAZI SEZ is committed to inclusive economic growth and community development across the Nkomazi Local Municipality and the broader Ehlanzeni District.
+            MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is committed to inclusive economic growth and community development across the Nkomazi Local Municipality and the broader Ehlanzeni District.
           </motion.p>
         </div>
 
@@ -970,7 +970,7 @@ const Hero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-            The MPUMALANGA NKOMAZI SEZ is driving inclusive economic growth by investing in the communities at the heart of the zone — supporting skills development, youth empowerment, and stakeholder partnerships.
+            The MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is driving inclusive economic growth by investing in the communities at the heart of the zone — supporting skills development, youth empowerment, and stakeholder partnerships.
           </motion.p>
 
           <motion.p initial={{
@@ -992,7 +992,7 @@ const Hero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-            Whether you're a community organisation, government partner, or resident of the Nkomazi region, discover how MPUMALANGA NKOMAZI SEZ is building a future that works for everyone.
+            Whether you're a community organisation, government partner, or resident of the Nkomazi region, discover how MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is building a future that works for everyone.
           </motion.p>
 
           <motion.div className="flex flex-row flex-wrap items-center gap-2 sm:gap-3 mt-1 sm:mt-0" initial={{
@@ -1246,7 +1246,7 @@ const ContactCTA = () => <section style={{
               margin: 0,
               maxWidth: '420px'
             }}>
-              Connect with our stakeholder relations team and learn how your organisation can partner with MPUMALANGA NKOMAZI SEZ.
+              Connect with our stakeholder relations team and learn how your organisation can partner with MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.
             </p>
           </div>
         </div>

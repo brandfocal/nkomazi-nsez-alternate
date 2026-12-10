@@ -15,7 +15,7 @@ const GOLD = "#F2AE37";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const NAV_SECTORS = ['Agro-processing & Agriculture', 'Manufacturing', 'Green Economy', 'Logistics & Warehousing'];
-const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
+const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
 const CAREER_CATEGORIES = [{
   id: 'all',
   label: 'All Positions'
@@ -89,7 +89,7 @@ const WHY_WORK_CARDS = [{
   id: 'ww2',
   icon: Briefcase,
   title: 'Growth Opportunities',
-  description: 'MPUMALANGA NKOMAZI SEZ offers a dynamic environment where your career can grow alongside a rapidly developing economic zone.',
+  description: 'MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE offers a dynamic environment where your career can grow alongside a rapidly developing economic zone.',
   image: '/community-development.jpg'
 }, {
   id: 'ww3',
@@ -504,7 +504,7 @@ const PageHero = () => {
         userSelect: 'none',
         letterSpacing: '-0.04em'
       }}>
-        MPUMALANGA NKOMAZI SEZ
+        MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </span>
     </div>
 
@@ -564,7 +564,7 @@ const PageHero = () => {
             <span style={{
               color: '#FFFFFF',
               display: 'block'
-            }}>Careers at MPUMALANGA NKOMAZI SEZ.</span>
+            }}>Careers at MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.</span>
           </motion.h1>
           <motion.p initial={{
             opacity: 0,
@@ -632,7 +632,7 @@ const PageHero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-            MPUMALANGA NKOMAZI SEZ is driving economic transformation in Mpumalanga and the broader Southern African region. We are actively seeking passionate individuals to join our growing team across investment facilitation, infrastructure, operations, and more.
+            MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is driving economic transformation in Mpumalanga and the broader Southern African region. We are actively seeking passionate individuals to join our growing team across investment facilitation, infrastructure, operations, and more.
           </motion.p>
           <motion.p initial={{
             opacity: 0,
@@ -653,7 +653,7 @@ const PageHero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-            Whether you are a recent graduate, an experienced professional, or looking for a learnership opportunity — MPUMALANGA NKOMAZI SEZ offers a meaningful career with real impact.
+            Whether you are a recent graduate, an experienced professional, or looking for a learnership opportunity — MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE offers a meaningful career with real impact.
           </motion.p>
 
           <motion.div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3" initial={{
@@ -668,7 +668,7 @@ const PageHero = () => {
             ease: 'easeOut'
           }}>
             <GoldButton label="View Open Positions" href="#opportunities" />
-            <GhostButton label="Learn About MPUMALANGA NKOMAZI SEZ" href="/about-us" />
+            <GhostButton label="Learn About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" href="/about-us" />
           </motion.div>
         </div>
       </motion.div>
@@ -677,7 +677,7 @@ const PageHero = () => {
   </section>;
 };
 
-// ─── Why Work at NSEZ ─────────────────────────────────────────────────────────
+// ─── Why Work at MNSEZ ─────────────────────────────────────────────────────────
 
 const WhyWorkAtNSEZ = () => <section className="py-16 sm:py-24 bg-white px-4 sm:px-6 lg:px-12">
   <div className="max-w-[1440px] mx-auto">
@@ -687,13 +687,13 @@ const WhyWorkAtNSEZ = () => <section className="py-16 sm:py-24 bg-white px-4 sm:
           fontFamily: BODY_FONT,
           background: '#28B674'
         }}>
-          Why MPUMALANGA NKOMAZI SEZ
+          Why MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
         </span>
       </FadeUp>
       <AnimatedHeading className="text-[32px] sm:text-[40px] lg:text-[52px] text-[#023A23] uppercase text-center mb-4" style={{
         lineHeight: 1.05
       }}>
-        Why Work at MPUMALANGA NKOMAZI SEZ
+        Why Work at MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </AnimatedHeading>
       <div style={{
         height: '2px',
@@ -955,7 +955,7 @@ const LearnershipsBand = () => <section className="bg-[#023A23] text-white relat
           lineHeight: 1.8,
           maxWidth: '560px'
         }}>
-          MPUMALANGA NKOMAZI SEZ is committed to developing young talent through structured learnerships, graduate placements, and internships aligned with our priority sectors.
+          MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is committed to developing young talent through structured learnerships, graduate placements, and internships aligned with our priority sectors.
         </p>
       </FadeUp>
     </div>
@@ -980,7 +980,7 @@ const RegisterInterestCTA = () => {
     setIsSubmitting(true);
     setErrorMsg(null);
 
-    const refNumber = `#NSEZ-TALENT-${Math.floor(100000 + Math.random() * 900000)}`;
+    const refNumber = `#MNSEZ-TALENT-${Math.floor(100000 + Math.random() * 900000)}`;
 
     const newInquiry: InquiryItem = {
       id: `talent-${Date.now()}`,
@@ -990,7 +990,7 @@ const RegisterInterestCTA = () => {
       company: 'General Talent Pool Candidate',
       sector: 'Human Resources / Talent Pool',
       subject: `Talent Pool Registration (${refNumber})`,
-      message: `Applicant registered interest for upcoming career opportunities at Mpumalanga Nkomazi SEZ.\nCandidate Contact: ${email.trim()}`,
+      message: `Applicant registered interest for upcoming career opportunities at Mpumalanga Nkomazi Special Economic Zone.\nCandidate Contact: ${email.trim()}`,
       type: 'CAREER_TALENT',
       submittedAt: new Date().toISOString(),
       status: 'NEW',
@@ -1259,7 +1259,7 @@ const Footer = () => <footer style={{
         color: '#ffffff',
         letterSpacing: '-0.5px'
       }}>
-        MPUMALANGA NKOMAZI SEZ
+        MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </div>
       <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
         <span style={{
@@ -1322,7 +1322,7 @@ const Footer = () => <footer style={{
           letterSpacing: '-0.5px',
           lineHeight: 1
         }}>
-          MPUMALANGA NKOMAZI SEZ
+          MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
         </div>
         <p style={{
           fontFamily: BODY_FONT,
@@ -1332,7 +1332,7 @@ const Footer = () => <footer style={{
           lineHeight: 1.75,
           margin: 0
         }}>
-          Nkomazi Special Economic Zone (MPUMALANGA NKOMAZI SEZ) is an entity of the Mpumalanga Department of Economic Development and Tourism (DEDT), established to drive sustainable industrialisation, attract regional and international investment, and create lasting economic transformation for the people of Mpumalanga and South Africa.
+          Nkomazi Special Economic Zone (MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE) is an entity of the Mpumalanga Department of Economic Development and Tourism (DEDT), established to drive sustainable industrialisation, attract regional and international investment, and create lasting economic transformation for the people of Mpumalanga and South Africa.
         </p>
         <div style={{
           display: 'flex',
@@ -1382,7 +1382,7 @@ const Footer = () => <footer style={{
             Explore
           </span>
           <div className="flex flex-col gap-2.5">
-            {['About MPUMALANGA NKOMAZI SEZ', 'Why Invest', 'Priority Sectors', 'Investor Hub'].map(link => <a key={link} href="#" onClick={e => e.preventDefault()} style={{
+            {['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Why Invest', 'Priority Sectors', 'Investor Hub'].map(link => <a key={link} href="#" onClick={e => e.preventDefault()} style={{
               fontFamily: BODY_FONT,
               fontSize: '13px',
               color: 'rgba(255,255,255,0.65)',

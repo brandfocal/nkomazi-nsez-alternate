@@ -62,7 +62,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'online',
     timestamp: new Date().toISOString(),
-    entity: 'Mpumalanga Nkomazi SEZ Bespoke Core API',
+    entity: 'Mpumalanga Nkomazi Special Economic Zone Bespoke Core API',
     popiaCompliant: true,
     jurisdiction: 'Republic of South Africa'
   });
@@ -124,7 +124,7 @@ async function ensureInitialSeed() {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`================================================================`);
-  console.log(`🚀 Mpumalanga Nkomazi SEZ Bespoke API running on port ${PORT}`);
+  console.log(`🚀 Mpumalanga Nkomazi Special Economic Zone Bespoke API running on port ${PORT}`);
   console.log(`📁 Local file storage active at: ${uploadsDir}`);
   console.log(`🔒 100% Self-Hosted & POPIA Compliant (Zero 3rd-party SaaS)`);
   console.log(`================================================================`);

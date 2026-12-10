@@ -57,7 +57,7 @@ export const AdminResetPasswordPage: React.FC = () => {
           <Link to="/" className="inline-block mb-4 hover:opacity-90 transition-opacity" title="Back to Public Website">
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
-              alt="Mpumalanga Nkomazi SEZ"
+              alt="Mpumalanga Nkomazi Special Economic Zone"
               className="h-12 w-auto object-contain drop-shadow mx-auto"
             />
           </Link>
@@ -65,7 +65,7 @@ export const AdminResetPasswordPage: React.FC = () => {
             Set New Password
           </h1>
           <p className="text-xs uppercase tracking-widest text-[#F2AE37] font-semibold">
-            Mpumalanga Nkomazi SEZ Admin Access
+            Mpumalanga Nkomazi Special Economic Zone Admin Access
           </p>
         </div>
 

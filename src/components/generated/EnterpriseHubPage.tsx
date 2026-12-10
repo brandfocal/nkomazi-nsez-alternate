@@ -27,7 +27,7 @@ const SURFACE_WARM = "#EEEEE8";
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 const NAV_SECTORS = ["Agro-processing & Agriculture", "Manufacturing", "Green Economy", "Logistics & Warehousing"];
-const NAV_LINKS = ["About MPUMALANGA NKOMAZI SEZ", "Invest", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers", "Contact Us"];
+const NAV_LINKS = ["About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE", "Invest", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers", "Contact Us"];
 interface MSMEProgrammeCard {
   id: string;
   number: string;
@@ -40,7 +40,7 @@ const MSME_PROGRAMME_CARDS: MSMEProgrammeCard[] = [{
   id: "supplier",
   number: "01",
   title: "Supplier Registration",
-  description: "Register your business to participate in MPUMALANGA NKOMAZI SEZ supply chains and be considered for procurement and service opportunities within the zone.",
+  description: "Register your business to participate in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE supply chains and be considered for procurement and service opportunities within the zone.",
   bgImage: "/enterprise-development3.jpg",
   bottomColor: "#162E20"
 }, {
@@ -62,7 +62,7 @@ const PROCESS_STEPS: ProcessStep[] = [{
   id: "register",
   step: "01",
   title: "Register",
-  desc: "Submit your business details through the MPUMALANGA NKOMAZI SEZ MSME registration portal to join our supplier network.",
+  desc: "Submit your business details through the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE MSME registration portal to join our supplier network.",
   image: "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=1000&q=90"
 }, {
   id: "verify",
@@ -80,7 +80,7 @@ const PROCESS_STEPS: ProcessStep[] = [{
   id: "grow",
   step: "04",
   title: "Grow",
-  desc: "Scale your business through sustained support, funding access and integration into the MPUMALANGA NKOMAZI SEZ industrial ecosystem.",
+  desc: "Scale your business through sustained support, funding access and integration into the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE industrial ecosystem.",
   image: "https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=1000&q=90"
 }];
 interface MetricItem {
@@ -586,7 +586,7 @@ const Hero = () => {
         userSelect: "none",
         letterSpacing: "-0.05em"
       }}>
-        MPUMALANGA NKOMAZI SEZ
+        MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </span>
     </div>
 
@@ -996,7 +996,7 @@ const MSMEProgrammes = () => <section id="programmes" className="py-16 sm:py-24 
           fontSize: "14px",
           fontWeight: 400
         }}>
-          Explore our specialized support initiatives designed to empower local businesses and facilitate their integration into the MPUMALANGA NKOMAZI SEZ industrial ecosystem.
+          Explore our specialized support initiatives designed to empower local businesses and facilitate their integration into the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE industrial ecosystem.
         </p>
       </FadeUp>
     </div>
@@ -1103,7 +1103,7 @@ const PartnerLogos = () => <section id="sec-partners" className="py-[80px] sm:py
       fontFamily: HEADING_FONT,
       letterSpacing: '-0.5px'
     }}>
-      MPUMALANGA NKOMAZI SEZ — your gateway to growth on the African continent
+      MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE — your gateway to growth on the African continent
     </p>
   </FadeUp>
   <p style={{
@@ -1182,7 +1182,7 @@ const HowToJoin = () => <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8
           fontSize: "14px",
           fontWeight: 400
         }}>
-          A clear, supported process to help your business access the full range of MPUMALANGA NKOMAZI SEZ MSME opportunities.
+          A clear, supported process to help your business access the full range of MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE MSME opportunities.
         </p>
       </FadeUp>
     </div>
@@ -1291,7 +1291,7 @@ const RegistrationForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    const refCode = `NSEZ-MSME-${Date.now().toString().slice(-6)}`;
+    const refCode = `MNSEZ-MSME-${Date.now().toString().slice(-6)}`;
     const fullName = `${firstName} ${surname}`.trim() || 'MSME Applicant';
     const subTitle = `MSME Incubator Application: ${businessName || fullName}`;
     const detailedMessage = `Applicant: ${fullName} (${role || 'Representative'})\nContact: ${email} | ${phone}\nBusiness: ${businessName}\nSector/Type: ${businessType}\nStaff Size: ${employees || 'Unspecified'}\nLocation: ${municipality}, ${province}`;
@@ -1357,7 +1357,7 @@ const RegistrationForm = () => {
             lineHeight: 1.75,
             fontWeight: 400
           }}>
-            Join the MPUMALANGA NKOMAZI SEZ supplier network and unlock new growth opportunities.
+            Join the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE supplier network and unlock new growth opportunities.
           </p>
         </FadeUp>
       </div>
@@ -1376,7 +1376,7 @@ const RegistrationForm = () => {
                 Registration Submitted Successfully
               </h3>
               <p className="text-sm text-gray-600 max-w-lg mx-auto leading-relaxed" style={{ fontFamily: BODY_FONT }}>
-                Thank you for applying to the MPUMALANGA NKOMAZI SEZ MSME Hub. Your details have been delivered to our Enterprise Development Desk for accreditation and compliance verification.
+                Thank you for applying to the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE MSME Hub. Your details have been delivered to our Enterprise Development Desk for accreditation and compliance verification.
               </p>
               <div className="inline-block bg-emerald-100 text-[#023A23] px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider my-2">
                 Application Reference: {referenceNo}
@@ -1812,7 +1812,7 @@ const RegistrationForm = () => {
                       color: `rgba(22,46,32,0.65)`,
                       fontWeight: 400
                     }}>
-                      I consent to MPUMALANGA NKOMAZI SEZ storing my information in accordance with POPIA.
+                      I consent to MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE storing my information in accordance with POPIA.
                     </span>
                   </label>
                 </div>
@@ -1929,7 +1929,7 @@ const ContactCTA = () => {
                   maxWidth: "400px",
                   margin: 0
                 }}>
-                  Get in touch with our dedicated MSME support team today. We are here to help your business access the full range of MPUMALANGA NKOMAZI SEZ opportunities and programmes.
+                  Get in touch with our dedicated MSME support team today. We are here to help your business access the full range of MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE opportunities and programmes.
                 </p>
               </div>
             </div>

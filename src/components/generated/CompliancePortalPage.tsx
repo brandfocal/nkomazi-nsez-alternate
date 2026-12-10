@@ -315,10 +315,10 @@ const Footer = () => {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 sm:gap-12 border-b border-white/10 pb-12 mb-12">
             <div>
               <a href="/" className="flex-shrink-0 flex items-center no-underline">
-                <img src="/NSEZ-Horizontal-Logo-white.png" alt="NSEZ Logo" className="h-10 sm:h-12 w-auto object-contain mb-6 sm:mb-8" />
+                <img src="/NSEZ-Horizontal-Logo-white.png" alt="MNSEZ Logo" className="h-10 sm:h-12 w-auto object-contain mb-6 sm:mb-8" />
               </a>
               <p className="text-white/40 text-[14px]">
-                Copyright 2026 MPUMALANGA NKOMAZI SEZ All Rights Reserved.
+                Copyright 2026 MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE All Rights Reserved.
               </p>
             </div>
             <div className="flex flex-col gap-6 w-full lg:max-w-xl">
@@ -383,14 +383,14 @@ const Hero = () => {
         
         <FadeUp delay={0.2}>
           <SubtitlePill className="mb-6 sm:mb-8">
-            REGULATORY AND COMPLIANCE PORTAL - MPUMALANGA NKOMAZI SEZ
+            REGULATORY AND COMPLIANCE PORTAL - MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
           </SubtitlePill>
         </FadeUp>
 
         <AnimatedHeading as="h1" className="text-[40px] sm:text-[52px] lg:text-[72px] font-light leading-[1.05] tracking-[-2px] text-white font-['Inter'] mb-6 sm:mb-8 max-w-4xl" style={{
         color: '#FFFFFF'
       }}>
-          The NSEZ One-Stop-Shop: Streamlining Institutional Approvals.
+          The MNSEZ One-Stop-Shop: Streamlining Institutional Approvals.
         </AnimatedHeading>
 
         <FadeUp delay={0.4} className="mb-8 sm:mb-10 w-full sm:max-w-[540px]">
@@ -460,7 +460,7 @@ const CentralizedServices = () => {
             </AnimatedHeading>
             <FadeUp delay={0.2} className="max-w-2xl">
               <p className="text-[#023A23]/70 text-[15px] sm:text-[17px] leading-[1.65]">
-                Every approval required to commence industrial operations in the MPUMALANGA NKOMAZI SEZ is coordinated through a single submission desk eliminating multi-agency delays.
+                Every approval required to commence industrial operations in the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is coordinated through a single submission desk eliminating multi-agency delays.
               </p>
             </FadeUp>
           </div>
@@ -564,7 +564,7 @@ const IncentiveTracking = () => {
           </AnimatedHeading>
           <FadeUp delay={0.2} className="max-w-2xl">
             <p className="text-[#023A23]/70 text-[15px] sm:text-[17px] leading-[1.65]">
-              Operational tenants use the NSEZ digital compliance dashboard to log ongoing performance metrics and protect their active SEZ fiscal benefit status.
+              Operational tenants use the MNSEZ digital compliance dashboard to log ongoing performance metrics and protect their active SEZ fiscal benefit status.
             </p>
           </FadeUp>
         </div>
@@ -663,7 +663,7 @@ const ContactSection = () => {
               <MapPin className="w-5 h-5 text-white/40 mt-1 shrink-0" />
               <p className="text-white/65 text-[15px] sm:text-[16px] leading-relaxed">
                 Office First Floor, One-Stop-Shop Centre,<br />
-                NSEZ Administration Precinct, Nkomazi, Mpumalanga
+                MNSEZ Administration Precinct, Nkomazi, Mpumalanga
               </p>
             </div>
 
@@ -687,7 +687,7 @@ const ContactSection = () => {
             </div>
             
             <blockquote className="text-white text-[16px] sm:text-[18px] md:text-[20px] leading-relaxed font-['Inter'] italic mb-6 sm:mb-8">
-              "The NSEZ one-stop-shop consolidated what would have been a 14-month multi-agency process into a single 30-day digital submission. Our environmental and CIPC approvals arrived simultaneously."
+              "The MNSEZ one-stop-shop consolidated what would have been a 14-month multi-agency process into a single 30-day digital submission. Our environmental and CIPC approvals arrived simultaneously."
             </blockquote>
             
             <div className="text-white/50 text-sm mb-8 sm:mb-10">

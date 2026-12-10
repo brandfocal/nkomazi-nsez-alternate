@@ -78,12 +78,12 @@ export const AdminLoginPage: React.FC = () => {
           <Link to="/" className="inline-block mb-3 hover:opacity-90 transition-opacity" title="Back to Public Website">
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
-              alt="Mpumalanga Nkomazi SEZ"
+              alt="Mpumalanga Nkomazi Special Economic Zone"
               className="h-12 sm:h-14 w-auto object-contain drop-shadow mx-auto"
             />
           </Link>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-1">
-            Mpumalanga Nkomazi SEZ
+            Mpumalanga Nkomazi Special Economic Zone
           </h1>
           <p className="text-xs uppercase tracking-widest text-[#F2AE37] font-semibold">
             Admin Management Portal

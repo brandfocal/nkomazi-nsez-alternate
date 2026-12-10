@@ -346,7 +346,7 @@ export const LeadershipTeam = () => {
               Our Leadership Team
             </h2>
             <p className="leadership-intro">
-              Experienced leaders committed to driving sustainable industrial growth and meaningful economic transformation across the Mpumalanga Nkomazi SEZ.
+              Experienced leaders committed to driving sustainable industrial growth and meaningful economic transformation across the Mpumalanga Nkomazi Special Economic Zone.
             </p>
             <div aria-hidden="true" className="gold-divider" />
           </header>
@@ -354,7 +354,7 @@ export const LeadershipTeam = () => {
           <section id="board" aria-labelledby="board-heading" style={{ marginTop: 48 }}>
             <p className="section-eyebrow">Board of Directors</p>
             <h2 id="board-heading" className="subsection-title">
-              NSEZ Board of Directors
+              MNSEZ Board of Directors
             </h2>
             {chair && (
               <motion.article

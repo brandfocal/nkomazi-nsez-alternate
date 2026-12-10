@@ -71,7 +71,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               </h3>
             </div>
             <p className="text-sm text-neutral-600 leading-relaxed m-0">
-              This policy explains how the Mpumalanga Nkomazi SEZ collects, stores, processes, and protects personal information submitted through our investor portals, procurement tenders, career applications, and whistleblower channels. Formal policy revisions are managed through the Office of the Information Officer.
+              This policy explains how the Mpumalanga Nkomazi Special Economic Zone collects, stores, processes, and protects personal information submitted through our investor portals, procurement tenders, career applications, and whistleblower channels. Formal policy revisions are managed through the Office of the Information Officer.
             </p>
           </div>
 

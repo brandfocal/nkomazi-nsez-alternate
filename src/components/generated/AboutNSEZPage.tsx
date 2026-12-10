@@ -19,8 +19,8 @@ const EASE_V5 = [0.22, 1, 0.36, 1] as const;
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const NAV_SECTORS = ["Agro-processing & Agriculture", "Manufacturing", "Green Economy", "Logistics & Warehousing"];
-const NAV_SIMPLE_LINKS = ["About MPUMALANGA NKOMAZI SEZ", "Invest", "Sectors", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers", "Contact Us"];
-const DESKTOP_NAV_LINKS = ["About MPUMALANGA NKOMAZI SEZ", "Invest", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers"];
+const NAV_SIMPLE_LINKS = ["About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE", "Invest", "Sectors", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers", "Contact Us"];
+const DESKTOP_NAV_LINKS = ["About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE", "Invest", "MSME Hub", "Tenders", "News and Media", "Stakeholder Relations", "Careers"];
 interface ValueItem {
   letter: string;
   name: string;
@@ -132,7 +132,7 @@ const LOCATIONS: LocationItem[] = [{
   bgPosition: "center 50%",
   tags: ["Administrative", "Liaison"]
 }];
-const FOOTER_EXPLORE_LINKS = ["About MPUMALANGA NKOMAZI SEZ", "Why Invest", "Priority Sectors", "Investor Hub"];
+const FOOTER_EXPLORE_LINKS = ["About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE", "Why Invest", "Priority Sectors", "Investor Hub"];
 const FOOTER_CONNECT_LINKS = ["Investment Process", "Resources", "Partners", "Contact"];
 interface SocialLinkItem {
   Icon: React.FC;
@@ -758,7 +758,7 @@ const StickyNav = ({
         transition: "padding 0.35s ease"
       }}>
         <a href="/" className="flex-shrink-0 flex items-center no-underline">
-          <img src="/NSEZ-Horizontal-Logo-white.png" alt="MPUMALANGA NKOMAZI SEZ" style={{
+          <img src="/NSEZ-Horizontal-Logo-white.png" alt="MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" style={{
             height: "54px",
             width: "auto",
             objectFit: "contain"
@@ -896,7 +896,7 @@ const HeroSection = () => {
         userSelect: "none",
         letterSpacing: "-0.04em"
       }}>
-        MPUMALANGA NKOMAZI SEZ
+        MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
       </span>
     </div>
 
@@ -957,7 +957,7 @@ const HeroSection = () => {
           <span style={{
             color: "#ffffff",
             display: "block"
-          }}>MPUMALANGA NKOMAZI SEZ.</span>
+          }}>MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.</span>
         </motion.h1>
 
         <motion.p initial={{
@@ -1029,14 +1029,14 @@ const WhoWeAreSection = () => <section id="story" style={{
           lineHeight: "1.85"
         }}>
           <p>
-            The Nkomazi Special Economic Zone (NSEZ) is a strategic industrial development initiative established to drive inclusive economic growth, industrialisation and regional competitiveness within Mpumalanga and the broader Southern African region.
+            The Nkomazi Special Economic Zone (MNSEZ) is a strategic industrial development initiative established to drive inclusive economic growth, industrialisation and regional competitiveness within Mpumalanga and the broader Southern African region.
           </p>
           <p>
-            Located in Komatipoort, at the convergence of fertile agricultural corridors, cross-border trade routes and emerging industrial value chains, NSEZ represents a strategic platform for industrialisation, beneficiation and regional economic integration.
+            Located in Komatipoort, at the convergence of fertile agricultural corridors, cross-border trade routes and emerging industrial value chains, MNSEZ represents a strategic platform for industrialisation, beneficiation and regional economic integration.
           </p>
         </div>
         <div className="mt-10">
-          <GreenButton label="Learn More About NSEZ" href="#strategy" />
+          <GreenButton label="Learn More About MNSEZ" href="#strategy" />
         </div>
       </FadeUp>
 
@@ -1091,7 +1091,7 @@ const WhoWeAreSection = () => <section id="story" style={{
               textTransform: "uppercase" as const,
               letterSpacing: "-0.01em"
             }}>
-              MPUMALANGA NKOMAZI SEZ Development Site
+              MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Development Site
             </p>
           </div>
           <div style={{
@@ -1591,7 +1591,7 @@ const LeadershipSection = () => <section style={{
   </div>
 </section>;
 
-// ─── Why NSEZ Section ─────────────────────────────────────────────────────────
+// ─── Why MNSEZ Section ─────────────────────────────────────────────────────────
 
 const WhyNSEZSection = () => <section id="strategy" style={{
   background: "#FFFFFF",
@@ -1601,7 +1601,7 @@ const WhyNSEZSection = () => <section id="strategy" style={{
   <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid md:grid-cols-2 gap-20 items-start">
       <FadeUp>
-        <EyebrowLabel label="Why MPUMALANGA NKOMAZI SEZ" />
+        <EyebrowLabel label="Why MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE" />
         <SplitHeading text="The Challenge We Are Solving" lightBg />
       </FadeUp>
       <FadeUp delay={0.15} className="flex flex-col gap-10">
@@ -1625,7 +1625,7 @@ const WhyNSEZSection = () => <section id="strategy" style={{
           lineHeight: "1.85",
           fontWeight: 300
         }}>
-          MPUMALANGA NKOMAZI SEZ exists to unlock value-added production, create jobs, strengthen supply chains and facilitate regional trade across the SADC corridor.
+          MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE exists to unlock value-added production, create jobs, strengthen supply chains and facilitate regional trade across the SADC corridor.
         </p>
         <div className="flex gap-3 flex-wrap pt-2">
           <GreenButton label="Download Brochure" href="#" />
@@ -1652,7 +1652,7 @@ const ValuesSection = () => {
     overflow: "hidden",
     position: "relative"
   }}>
-    {/* NSEZ watermark background */}
+    {/* MNSEZ watermark background */}
     <div aria-hidden="true" style={{
       position: "absolute",
       top: "50%",
@@ -1669,7 +1669,7 @@ const ValuesSection = () => {
       letterSpacing: "-0.04em",
       zIndex: 0
     }}>
-      MPUMALANGA NKOMAZI SEZ
+      MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
     </div>
 
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8" style={{

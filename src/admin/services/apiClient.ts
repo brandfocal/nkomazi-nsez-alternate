@@ -1,5 +1,5 @@
 /**
- * Mpumalanga Nkomazi SEZ - Bespoke API Client
+ * Mpumalanga Nkomazi Special Economic Zone - Bespoke API Client
  * Seamlessly interfaces with our self-hosted Node.js + Express backend.
  * Automatically attaches JWT session tokens to requests.
  */

@@ -90,7 +90,7 @@ router.post('/', async (req, res): Promise<void> => {
     }
 
     res.status(201).json({
-      message: 'Your inquiry has been received by Mpumalanga Nkomazi SEZ administration.',
+      message: 'Your inquiry has been received by Mpumalanga Nkomazi Special Economic Zone administration.',
       inquiryId: inquiry.id,
       emailSent,
     });

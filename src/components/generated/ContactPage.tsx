@@ -615,7 +615,7 @@ const Hero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-            MPUMALANGA NKOMAZI SEZ (NSEZ) is positioned as a gateway for regional and international investment, offering world-class infrastructure, investor-focused incentives, and access to key trade corridors connecting South Africa to the African continent.
+            MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE (MNSEZ) is positioned as a gateway for regional and international investment, offering world-class infrastructure, investor-focused incentives, and access to key trade corridors connecting South Africa to the African continent.
           </motion.p>
 
           <motion.p initial={{
@@ -678,7 +678,7 @@ const ContactSplit = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    const refCode = `NSEZ-INQ-${Date.now().toString().slice(-6)}`;
+    const refCode = `MNSEZ-INQ-${Date.now().toString().slice(-6)}`;
     const fullName = `${firstName} ${surname}`.trim() || 'Website Visitor';
     const finalSubject = subject.trim() || `General Inquiry from ${fullName}`;
 
@@ -899,7 +899,7 @@ const ContactSplit = () => {
               <p className="text-sm text-gray-400 mb-6 sm:mb-8" style={{
                 fontFamily: BODY_FONT
               }}>
-                Fill in the form below and a member of the NSEZ investment team will respond within 2 business days.
+                Fill in the form below and a member of the MNSEZ investment team will respond within 2 business days.
               </p>
 
               {submitted ? <motion.div initial={{
@@ -920,7 +920,7 @@ const ContactSplit = () => {
                 <p className="text-gray-500 text-sm mb-3" style={{
                   fontFamily: BODY_FONT
                 }}>
-                  A member of the NSEZ investment team will be in touch within 2 business days.
+                  A member of the MNSEZ investment team will be in touch within 2 business days.
                 </p>
                 <div className="inline-block bg-[#023A23]/10 text-[#023A23] px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider mb-2">
                   Reference: {referenceNo}
@@ -1061,7 +1061,7 @@ const ContactSplit = () => {
                   <p className="text-[11px] text-gray-400 leading-relaxed" style={{
                     fontFamily: BODY_FONT
                   }}>
-                    Your information will be handled in accordance with NSEZ privacy policy and used solely to respond to your investment enquiry.
+                    Your information will be handled in accordance with MNSEZ privacy policy and used solely to respond to your investment enquiry.
                   </p>
                 </div>
               </form>}
@@ -1249,7 +1249,7 @@ const InvestmentCallout = () => <section style={{
               margin: 0,
               maxWidth: '400px'
             }}>
-              Contact our dedicated investment facilitation team to discuss opportunities site availability incentives and the NSEZ application process.
+              Contact our dedicated investment facilitation team to discuss opportunities site availability incentives and the MNSEZ application process.
             </p>
           </div>
         </div>

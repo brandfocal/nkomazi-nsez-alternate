@@ -20,7 +20,7 @@ const DESTINATION_LIST = [{
   label: 'Mbombela'
 }, {
   id: 'kmt',
-  label: 'Komatipoort / NSEZ'
+  label: 'Komatipoort / MNSEZ'
 }, {
   id: 'mpt',
   label: 'Maputo Port'
@@ -49,7 +49,7 @@ const CORRIDOR_PTS = [{
   x: 312,
   y: 172
 },
-// Komatipoort / NSEZ
+// Komatipoort / MNSEZ
 {
   x: 374,
   y: 162
@@ -318,7 +318,7 @@ export const InvestmentCorridors: React.FC = () => {
           margin: 0,
           maxWidth: '520px'
         }}>
-            Positioned at the crossroads of the Maputo Development Corridor, NSEZ provides direct access to South Africa, Mozambique, Eswatini and broader SADC markets — connecting investors to Indian Ocean ports and sub-Saharan Africa.
+            Positioned at the crossroads of the Maputo Development Corridor, MNSEZ provides direct access to South Africa, Mozambique, Eswatini and broader SADC markets — connecting investors to Indian Ocean ports and sub-Saharan Africa.
           </p>
 
           <div style={{
@@ -633,7 +633,7 @@ export const InvestmentCorridors: React.FC = () => {
                 </text>
               </motion.g>
 
-              {/* NSEZ Komatipoort — layered pulsing beacon + diamond pin */}
+              {/* MNSEZ Komatipoort — layered pulsing beacon + diamond pin */}
               <motion.g initial={{
               opacity: 0,
               scale: 0.5
@@ -664,7 +664,7 @@ export const InvestmentCorridors: React.FC = () => {
                 fontWeight: 700,
                 letterSpacing: '0.05em'
               }}>
-                  NSEZ
+                  MNSEZ
                 </text>
                 <line x1={330} y1={172} x2={406} y2={172} stroke="rgba(242, 174, 55,0.35)" strokeWidth="0.5" />
                 <text x={364} y={181} textAnchor="middle" fontSize="6.5" fill="rgba(2, 58, 35,0.6)" style={{
@@ -695,11 +695,11 @@ export const InvestmentCorridors: React.FC = () => {
               delay: 1.6
             }}>
                 <rect x="8" y="270" width="230" height="62" rx="5" fill="rgba(255,255,255,0.82)" stroke="rgba(242, 174, 55,0.25)" strokeWidth="0.7" />
-                {/* NSEZ diamond */}
+                {/* MNSEZ diamond */}
                 <polygon points="22,284 27,290 22,296 17,290" fill="#F2AE37" />
                 <text x="34" y="294" fontSize="7.5" fill="rgba(60,40,10,0.7)" style={{
                 fontFamily: BODY_FONT
-              }}>NSEZ Location</text>
+              }}>MNSEZ Location</text>
                 {/* Corridor line */}
                 <line x1="12" y1="308" x2="32" y2="308" stroke="#F2AE37" strokeWidth="2" strokeLinecap="round" />
                 <text x="38" y="312" fontSize="7.5" fill="rgba(60,40,10,0.7)" style={{

@@ -287,7 +287,7 @@ export const AdminCareersPage: React.FC = () => {
             Careers &amp; Vacancies Manager
           </h1>
           <p className="text-emerald-100/80 text-sm max-w-2xl leading-relaxed">
-            Publish employment openings, learnership programmes, and graduate development opportunities for the Mpumalanga Nkomazi SEZ.
+            Publish employment openings, learnership programmes, and graduate development opportunities for the Mpumalanga Nkomazi Special Economic Zone.
           </p>
         </div>
         <button

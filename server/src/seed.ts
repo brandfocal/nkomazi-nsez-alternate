@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import { prisma } from './db.js';
 
 async function seed() {
-  console.log('🌱 Seeding Mpumalanga Nkomazi SEZ database...');
+  console.log('🌱 Seeding Mpumalanga Nkomazi Special Economic Zone database...');
 
   // 1. Seed Administrators
   const hashedSuperPassword = await bcrypt.hash('Admin@2026!', 10);

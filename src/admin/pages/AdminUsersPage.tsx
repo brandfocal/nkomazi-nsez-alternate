@@ -356,7 +356,7 @@ export const AdminUsersPage: React.FC = () => {
   const handleCopyCredentials = () => {
     if (!inviteResult) return;
     const loginUrl = `${window.location.origin}/admin/login`;
-    const text = `Mpumalanga Nkomazi SEZ Admin Portal\nLogin URL: ${loginUrl}\nEmail: ${inviteResult.email}\nTemporary Password: ${inviteResult.tempPassword}`;
+    const text = `Mpumalanga Nkomazi Special Economic Zone Admin Portal\nLogin URL: ${loginUrl}\nEmail: ${inviteResult.email}\nTemporary Password: ${inviteResult.tempPassword}`;
     navigator.clipboard?.writeText(text).then(() => {
       setCopiedCredentials(true);
       setTimeout(() => setCopiedCredentials(false), 3000);

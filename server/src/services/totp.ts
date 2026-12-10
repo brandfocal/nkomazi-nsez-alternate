@@ -82,6 +82,6 @@ export function verifyTotpToken(secret: string, token: string, window = 1): bool
 }
 
 export function buildOtpAuthUri(email: string, secret: string): string {
-  const issuer = 'Mpumalanga Nkomazi SEZ';
+  const issuer = 'Mpumalanga Nkomazi Special Economic Zone';
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(email)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }

@@ -104,7 +104,7 @@ export function NSEZFooterSection() {
             <div>
               <img
                 src="/NSEZ-Horizontal-Logo-white.png"
-                alt="MPUMALANGA NKOMAZI SEZ"
+                alt="MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE"
                 className="h-10 sm:h-12 w-auto object-contain self-start"
               />
               <span

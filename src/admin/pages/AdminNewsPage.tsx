@@ -417,7 +417,7 @@ export const AdminNewsPage: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. MPUMALANGA NKOMAZI SEZ Occupies Strategic Economic Position"
+                  placeholder="e.g. MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Occupies Strategic Economic Position"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#023A23]/20 focus:border-[#023A23]"

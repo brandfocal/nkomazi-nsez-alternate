@@ -150,7 +150,7 @@ export const AdminLayout: React.FC = () => {
 
     const buildOtpUri = (secret: string) => {
       const account = encodeURIComponent(user?.email || 'admin@nkomazisez.co.za');
-      const issuer = encodeURIComponent('Mpumalanga Nkomazi SEZ');
+      const issuer = encodeURIComponent('Mpumalanga Nkomazi Special Economic Zone');
       return `otpauth://totp/${issuer}:${account}?secret=${secret}&issuer=${issuer}&algorithm=SHA1&digits=6&period=30`;
     };
 
@@ -338,7 +338,7 @@ export const AdminLayout: React.FC = () => {
         <Link to="/admin" className="flex items-center gap-2.5 no-underline">
           <img
             src="/NSEZ-Horizontal-Logo-white.png"
-            alt="Mpumalanga Nkomazi SEZ"
+            alt="Mpumalanga Nkomazi Special Economic Zone"
             className="h-7 w-auto object-contain"
           />
           <span className="text-[10px] bg-[#28B674]/20 text-[#28B674] font-semibold px-1.5 py-0.5 rounded">
@@ -453,7 +453,7 @@ export const AdminLayout: React.FC = () => {
           <Link to="/admin" className="block no-underline">
             <img
               src="/NSEZ-Horizontal-Logo-white.png"
-              alt="Mpumalanga Nkomazi SEZ"
+              alt="Mpumalanga Nkomazi Special Economic Zone"
               className="h-9 w-auto object-contain mb-2.5"
             />
             <div className="flex items-center justify-between">

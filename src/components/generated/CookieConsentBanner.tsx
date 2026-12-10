@@ -106,7 +106,7 @@ export const CookieConsentBanner: React.FC = () => {
                       textTransform: 'uppercase'
                     }}
                   >
-                    Mpumalanga Nkomazi SEZ
+                    Mpumalanga Nkomazi Special Economic Zone
                   </span>
                 </div>
               </div>

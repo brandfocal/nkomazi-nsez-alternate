@@ -46,7 +46,7 @@ const OPPORTUNITIES: Opportunity[] = [{
   description: 'Appointment of qualified and experienced panel members for the provision of tax practitioners/specialists, and financial advisory services for a period of three (3) years. Bid No: NSEZ/2026/03.',
   closingDate: '11 August 2026',
   status: 'Open',
-  pdfUrl: '/tenders/tenders/05-08-2026/BID NSEZ202603 TAX.pdf'
+  pdfUrl: '/tenders/tenders/05-08-2026/BID MNSEZ202603 TAX.pdf'
 }, {
   id: 'nsez-2026-04',
   category: 'Tender',
@@ -54,12 +54,12 @@ const OPPORTUNITIES: Opportunity[] = [{
   description: 'Appointment of qualified and experienced panel members for the provision of internal audit and risk management services for a period of three (3) years. Bid No: NSEZ/2026/04.',
   closingDate: '12 August 2026',
   status: 'Open',
-  pdfUrl: '/tenders/tenders/05-08-2026/BID NSEZ202604 INTERNAL AUDIT.pdf'
+  pdfUrl: '/tenders/tenders/05-08-2026/BID MNSEZ202604 INTERNAL AUDIT.pdf'
 }, {
   id: 'nsez-2026-05',
   category: 'Tender',
   title: 'Construction of External Electrical Bulk Infrastructure for Phase 1',
-  description: 'Construction of external electrical bulk infrastructure for Phase 1 at Nkomazi Special Economic Zone (NSEZ) situated at Komatipoort, Mpumalanga Province. Bid No: NSEZ/2026/05.',
+  description: 'Construction of external electrical bulk infrastructure for Phase 1 at Nkomazi Special Economic Zone (MNSEZ) situated at Komatipoort, Mpumalanga Province. Bid No: NSEZ/2026/05.',
   closingDate: '13 August 2026',
   status: 'Open',
   pdfUrl: '/tenders/tenders/05-08-2026/Bid Documentation -Bulk Electrical Construction.pdf'
@@ -98,10 +98,10 @@ const CATEGORIES: {
 }];
 
 // --- Footer Data ---
-const EXPLORE_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Why Invest', 'Priority Sectors', 'Investor Hub'];
+const EXPLORE_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Why Invest', 'Priority Sectors', 'Investor Hub'];
 const CONNECT_LINKS = ['Investment Process', 'Resources', 'Partners', 'Contact'];
 const NAV_SECTORS = ['Agro-processing', 'Manufacturing', 'Green Economy', 'Logistics and Warehousing'];
-const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SEZ', 'Invest', 'Sectors', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
+const NAV_SIMPLE_LINKS = ['About MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE', 'Invest', 'Sectors', 'MSME Hub', 'Tenders', 'News and Media', 'Stakeholder Relations', 'Careers', 'Contact Us'];
 
 // --- Icons ---
 const ArrowUpRightIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -689,7 +689,7 @@ const Hero = () => {
             marginTop: 0,
             textShadow: '0 1px 3px rgba(0,0,0,0.5)'
           }}>
-              MPUMALANGA NKOMAZI SEZ is positioned as a gateway for regional and international investment, offering world-class
+              MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is positioned as a gateway for regional and international investment, offering world-class
               infrastructure, investor-focused incentives, and access to key trade corridors connecting South Africa to the
               African continent.
             </motion.p>
@@ -1115,7 +1115,7 @@ const ConnectSection = () => {
                 textTransform: 'uppercase',
                 marginBottom: '16px'
               }}>
-                  Connect With MPUMALANGA NKOMAZI SEZ
+                  Connect With MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE
                 </div>
                 <h2 style={{
                 fontFamily: HEADING_FONT,
@@ -1139,7 +1139,7 @@ const ConnectSection = () => {
                 maxWidth: '400px'
               }}>
                   Connect with our investment facilitation team and take the first step toward establishing your business in
-                  MPUMALANGA NKOMAZI SEZ.
+                  MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.
                 </p>
               </div>
             </div>
@@ -1405,7 +1405,7 @@ export const TendersPage = () => {
               fontFamily: BODY_FONT,
               color: 'rgba(255,255,255,0.7)'
             }}>
-                Subscribe to receive the latest opportunities, tenders and news from MPUMALANGA NKOMAZI SEZ directly to your inbox.
+                Subscribe to receive the latest opportunities, tenders and news from MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE directly to your inbox.
               </p>
             </div>
             <div className="w-full max-w-lg">

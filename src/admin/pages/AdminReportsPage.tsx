@@ -231,7 +231,7 @@ export const AdminReportsPage: React.FC = () => {
     DATASETS[0].columns.map((c) => c.key)
   );
   const [reportTitle, setReportTitle] = useState(
-    'Mpumalanga Nkomazi SEZ — Investment Opportunities Report'
+    'Mpumalanga Nkomazi Special Economic Zone — Investment Opportunities Report'
   );
   const [reportNotes, setReportNotes] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -250,7 +250,7 @@ export const AdminReportsPage: React.FC = () => {
     setDateTo('');
     setCurrentPage(1);
     setSelectedColumns(activeConfig.columns.map((c) => c.key));
-    setReportTitle(`Mpumalanga Nkomazi SEZ — ${activeConfig.label} Report`);
+    setReportTitle(`Mpumalanga Nkomazi Special Economic Zone — ${activeConfig.label} Report`);
   }, [activeConfig]);
 
   const loadDataset = useCallback(async () => {
@@ -639,7 +639,7 @@ export const AdminReportsPage: React.FC = () => {
         doc.setFontSize(8);
         doc.setTextColor(156, 163, 175);
         doc.text(
-          `Mpumalanga Nkomazi SEZ Governance Portal • Page ${data.pageNumber}`,
+          `Mpumalanga Nkomazi Special Economic Zone Governance Portal • Page ${data.pageNumber}`,
           36,
           pageHeight - 16
         );

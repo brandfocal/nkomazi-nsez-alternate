@@ -187,7 +187,7 @@ export const INITIAL_RESOURCES: ResourceItem[] = [
     downloadsCount: 890,
     status: 'PUBLISHED',
     updatedAt: '2026-11-10',
-    description: 'An overview of the four key tax incentives available to qualifying companies in the Mpumalanga Nkomazi SEZ.'
+    description: 'An overview of the four key tax incentives available to qualifying companies in the Mpumalanga Nkomazi Special Economic Zone.'
   },
   {
     id: 'res-3',
@@ -206,7 +206,7 @@ export const INITIAL_NEWS: NewsArticleItem[] = [
   {
     id: 'news-1',
     category: 'Featured Article',
-    title: 'MPUMALANGA NKOMAZI SEZ Occupies One of the Most Strategically Important Economic Positions in South Africa',
+    title: 'MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Occupies One of the Most Strategically Important Economic Positions in South Africa',
     excerpt: 'An in-depth look at how the Nkomazi Special Economic Zone is positioned along the Maputo Development Corridor to drive SADC trade and regional industrial growth.',
     date: '2026-11-18',
     authorOrSource: 'Mpumalanga 247',
@@ -217,7 +217,7 @@ export const INITIAL_NEWS: NewsArticleItem[] = [
   {
     id: 'news-2',
     category: 'Video Highlights',
-    title: 'MPUMALANGA NKOMAZI SEZ Special Broadcast & Milestone Presentation',
+    title: 'MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Special Broadcast & Milestone Presentation',
     excerpt: 'Watch our corporate video and progress update presentation showing development milestones and active construction sites.',
     date: '2026-11-10',
     authorOrSource: 'Corporate Communications',
@@ -228,7 +228,7 @@ export const INITIAL_NEWS: NewsArticleItem[] = [
   {
     id: 'news-3',
     category: 'Media Statement',
-    title: 'MPUMALANGA NKOMAZI SEZ Executive Showcase on Regional Integration',
+    title: 'MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE Executive Showcase on Regional Integration',
     excerpt: 'A media statement covering the Mozambique Investment Summit (MIS) highlights, bilateral trade agreements, and border corridor benefits.',
     date: '2026-11-04',
     authorOrSource: 'Office of the CEO',

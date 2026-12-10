@@ -14,16 +14,16 @@ const DEFAULT_IMAGE = '/NSEZ-logo.jpg';
 
 const ROUTE_SEO: Record<string, RouteSEOConfig> = {
   '/': {
-    title: 'Mpumalanga Nkomazi SEZ | Treasure of Opportunities',
+    title: 'Mpumalanga Nkomazi Special Economic Zone | Treasure of Opportunities',
     description:
-      'Mpumalanga Nkomazi Special Economic Zone (NSEZ) is a strategic industrial, agro-processing, manufacturing, green economy, and logistics gateway along the Maputo Development Corridor in South Africa.',
+      'Mpumalanga Nkomazi Special Economic Zone (MNSEZ) is a strategic industrial, agro-processing, manufacturing, green economy, and logistics gateway along the Maputo Development Corridor in South Africa.',
     keywords:
       'Nkomazi SEZ, Mpumalanga Special Economic Zone, Maputo Development Corridor, South Africa industrial investment, Komatipoort SEZ',
     faqs: [
       {
         question: 'Where is the Mpumalanga Nkomazi Special Economic Zone located?',
         answer:
-          'Mpumalanga Nkomazi SEZ is located in Komatipoort along the N4 Maputo Development Corridor near the Lebombo Border Post, providing direct multimodal road and rail access to the Port of Maputo (~90 km) and SADC markets.'
+          'Mpumalanga Nkomazi Special Economic Zone is located in Komatipoort along the N4 Maputo Development Corridor near the Lebombo Border Post, providing direct multimodal road and rail access to the Port of Maputo (~90 km) and SADC markets.'
       },
       {
         question: 'What are the priority investment sectors at Nkomazi SEZ?',
@@ -38,15 +38,15 @@ const ROUTE_SEO: Record<string, RouteSEOConfig> = {
     ]
   },
   '/about-us': {
-    title: 'About Us | Mpumalanga Nkomazi SEZ',
+    title: 'About Us | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Learn about the mandate, leadership, governance, and regional economic impact of the Mpumalanga Nkomazi Special Economic Zone.',
-    keywords: 'About Nkomazi SEZ, NSEZ mandate, Mpumalanga economic development, SEZ leadership'
+    keywords: 'About Nkomazi SEZ, MNSEZ mandate, Mpumalanga economic development, SEZ leadership'
   },
   '/investor-hub': {
-    title: 'Investor Hub & Industrial Leasing | Mpumalanga Nkomazi SEZ',
+    title: 'Investor Hub & Industrial Leasing | Mpumalanga Nkomazi Special Economic Zone',
     description:
-      'Explore serviced industrial land leases, SEZ tax incentives, One-Stop Shop facilitation, and downloadable investor guides for Mpumalanga Nkomazi SEZ.',
+      'Explore serviced industrial land leases, SEZ tax incentives, One-Stop Shop facilitation, and downloadable investor guides for Mpumalanga Nkomazi Special Economic Zone.',
     keywords:
       'Nkomazi SEZ Investor Hub, industrial land lease Mpumalanga, South Africa SEZ incentives, 15% corporate tax SEZ',
     faqs: [
@@ -63,24 +63,24 @@ const ROUTE_SEO: Record<string, RouteSEOConfig> = {
     ]
   },
   '/sectors': {
-    title: 'Priority Sectors | Mpumalanga Nkomazi SEZ',
+    title: 'Priority Sectors | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Discover high-growth investment opportunities across Agro-Processing, Manufacturing, Green Economy, and Logistics & Warehousing at Nkomazi SEZ.',
     keywords:
       'Nkomazi SEZ sectors, agro-processing Mpumalanga, cold chain warehousing, green economy South Africa, light manufacturing SEZ'
   },
   '/enterprise-hub': {
-    title: 'MSME & Enterprise Hub | Mpumalanga Nkomazi SEZ',
+    title: 'MSME & Enterprise Hub | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Supplier development, SMME onboarding, and local enterprise integration programmes within the Mpumalanga Nkomazi Special Economic Zone.',
     keywords: 'Nkomazi SEZ MSME Hub, SMME supplier registration Mpumalanga, local enterprise development'
   },
   '/tenders': {
-    title: 'Tenders & Procurement | Mpumalanga Nkomazi SEZ',
+    title: 'Tenders & Procurement | Mpumalanga Nkomazi Special Economic Zone',
     description:
-      'View open tenders, RFQs, expressions of interest, and downloadable bid documentation from Mpumalanga Nkomazi SEZ.',
+      'View open tenders, RFQs, expressions of interest, and downloadable bid documentation from Mpumalanga Nkomazi Special Economic Zone.',
     keywords:
-      'Nkomazi SEZ tenders, Mpumalanga government procurement, NSEZ RFQ, South Africa infrastructure tenders',
+      'Nkomazi SEZ tenders, Mpumalanga government procurement, MNSEZ RFQ, South Africa infrastructure tenders',
     faqs: [
       {
         question: 'Where can suppliers download official Nkomazi SEZ tender documents?',
@@ -90,50 +90,50 @@ const ROUTE_SEO: Record<string, RouteSEOConfig> = {
     ]
   },
   '/news-media': {
-    title: 'News & Media Releases | Mpumalanga Nkomazi SEZ',
+    title: 'News & Media Releases | Mpumalanga Nkomazi Special Economic Zone',
     description:
-      'Read the latest press releases, media statements, project milestones, and event updates from Mpumalanga Nkomazi SEZ.',
-    keywords: 'Nkomazi SEZ news, NSEZ press releases, Mpumalanga SEZ updates',
+      'Read the latest press releases, media statements, project milestones, and event updates from Mpumalanga Nkomazi Special Economic Zone.',
+    keywords: 'Nkomazi SEZ news, MNSEZ press releases, Mpumalanga SEZ updates',
     ogType: 'article'
   },
   '/careers': {
-    title: 'Careers & Vacancies | Mpumalanga Nkomazi SEZ',
+    title: 'Careers & Vacancies | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Explore open vacancies, internships, learnerships, and graduate programmes at Mpumalanga Nkomazi Special Economic Zone.',
-    keywords: 'Nkomazi SEZ careers, NSEZ jobs Mpumalanga, Komatipoort vacancies, SEZ internships'
+    keywords: 'Nkomazi SEZ careers, MNSEZ jobs Mpumalanga, Komatipoort vacancies, SEZ internships'
   },
   '/stakeholder-engagement': {
-    title: 'Stakeholder Relations | Mpumalanga Nkomazi SEZ',
+    title: 'Stakeholder Relations | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Community partnerships, government collaboration, and regional stakeholder engagement across Ehlanzeni District and Nkomazi.',
     keywords: 'Nkomazi SEZ stakeholders, Ehlanzeni District partnerships, Mpumalanga community development'
   },
   '/compliance-portal': {
-    title: 'Compliance & Governance Portal | Mpumalanga Nkomazi SEZ',
+    title: 'Compliance & Governance Portal | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Access regulatory compliance frameworks, POPIA governance standards, and public accountability resources for Nkomazi SEZ.',
     keywords: 'Nkomazi SEZ compliance, POPIA governance, South Africa SEZ regulations'
   },
   '/air-cargo': {
-    title: 'Air Cargo & Multimodal Corridors | Mpumalanga Nkomazi SEZ',
+    title: 'Air Cargo & Multimodal Corridors | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Multimodal freight connectivity linking Nkomazi SEZ to KMIA air cargo, rail corridors, and the Port of Maputo.',
     keywords: 'Nkomazi SEZ air cargo, Maputo Corridor logistics, Mpumalanga freight hub'
   },
   '/contact': {
-    title: 'Contact Us | Mpumalanga Nkomazi SEZ',
+    title: 'Contact Us | Mpumalanga Nkomazi Special Economic Zone',
     description:
-      'Get in touch with the Mpumalanga Nkomazi SEZ investment facilitation, procurement, and corporate communications teams.',
+      'Get in touch with the Mpumalanga Nkomazi Special Economic Zone investment facilitation, procurement, and corporate communications teams.',
     keywords: 'Contact Nkomazi SEZ, Komatipoort SEZ office, invest@nkomazisez.gov.za'
   },
   '/privacy-policy': {
-    title: 'Privacy Policy (POPIA) | Mpumalanga Nkomazi SEZ',
+    title: 'Privacy Policy (POPIA) | Mpumalanga Nkomazi Special Economic Zone',
     description:
-      'POPIA-compliant privacy notice detailing how Mpumalanga Nkomazi SEZ collects, stores, and protects personal information.',
+      'POPIA-compliant privacy notice detailing how Mpumalanga Nkomazi Special Economic Zone collects, stores, and protects personal information.',
     keywords: 'Nkomazi SEZ privacy policy, POPIA compliance South Africa'
   },
   '/cookie-policy': {
-    title: 'Cookie Policy | Mpumalanga Nkomazi SEZ',
+    title: 'Cookie Policy | Mpumalanga Nkomazi Special Economic Zone',
     description:
       'Cookie usage and consent preferences for the Mpumalanga Nkomazi Special Economic Zone portal.',
     keywords: 'Nkomazi SEZ cookie policy'
@@ -169,9 +169,9 @@ export function SEOHead() {
     const origin = window.location.origin;
 
     if (isAdmin) {
-      document.title = 'Admin Portal | Mpumalanga Nkomazi SEZ';
+      document.title = 'Admin Portal | Mpumalanga Nkomazi Special Economic Zone';
       upsertMeta('name', 'robots', 'noindex, nofollow');
-      upsertMeta('name', 'description', 'Internal governance and administration portal for Mpumalanga Nkomazi SEZ.');
+      upsertMeta('name', 'description', 'Internal governance and administration portal for Mpumalanga Nkomazi Special Economic Zone.');
       return;
     }
 
