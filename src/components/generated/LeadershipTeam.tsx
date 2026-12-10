@@ -73,7 +73,7 @@ const BOARD_MEMBERS: BoardMember[] = [{
 const EXCO_MEMBERS: ExcoMember[] = [{
   name: 'Dr Nontobeko Mahlalela',
   role: 'Chief Executive Officer',
-  image: localLeaderImage('CEO-Dr-N Mahlalela.jpg'),
+  image: localLeaderImage('CEO-Dr-N-Mahlalela.jpg'),
   reports: [{
     name: 'Ms Norma Fakude',
     role: 'Manager: Office of the CEO',
@@ -82,7 +82,7 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Bongani Khoza',
   role: 'Chief Financial Officer',
-  image: localLeaderImage('Mr-Bongani- Khoza.jpg'),
+  image: localLeaderImage('Mr-Bongani-Khoza.jpg'),
   reports: [{
     name: 'Ms Tiyani Khoza CA(SA)',
     role: 'Financial Manager',
@@ -91,11 +91,11 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Bernard Shabangu',
   role: 'General Manager: Corporate Services',
-  image: localLeaderImage('Mr-Bernard- Shabangu.jpg'),
+  image: localLeaderImage('Mr-Bernard-Shabangu.jpg'),
   reports: [{
     name: 'Ms Siphumeze Mazomba',
     role: 'Manager: Infrastructure',
-    image: localLeaderImage('Ms-Siphumeze- Mazomba.jpeg')
+    image: localLeaderImage('Ms-Siphumeze-Mazomba.jpg')
   }, {
     name: 'Ms Bridgette Mahlalela',
     role: 'Manager: Supply Chain Management',
@@ -107,7 +107,7 @@ const EXCO_MEMBERS: ExcoMember[] = [{
   }, {
     name: 'Ms Dumisile Le Roux',
     role: 'Manager: Public Relations and Communications',
-    image: localLeaderImage('Ms-Dumisile-Le- Roux.jpg')
+    image: localLeaderImage('Ms-Dumisile-Le-Roux.jpg')
   }, {
     name: 'Mr Sibusiso Mathonsi',
     role: 'Information Communications Specialist',
@@ -116,7 +116,7 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Mzwakhe Lubisi',
   role: 'General Manager: Investment Promotion and Business Development',
-  image: localLeaderImage('Mr-Mzwakhe- Lubisi.jpg'),
+  image: localLeaderImage('Mr-Mzwakhe-Lubisi.jpg'),
   reports: [{
     name: 'Mr Mpendulo Mbatha',
     role: 'Manager: Investment Promotion and Business Development',
