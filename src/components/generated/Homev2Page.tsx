@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring 
 import { Menu, X, ChevronRight, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { InvestmentCorridors } from './InvestmentCorridors';
+import { IndustrialFootprint } from './IndustrialFootprint';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
 import { loadFromStorage, STORAGE_KEYS, INITIAL_OPPORTUNITIES, INITIAL_TENDERS } from '../../admin/mockData';
@@ -960,7 +961,7 @@ const HeroStatItem = ({
 const STATIC_HERO_IMAGE = '/komatipoort-site.jpg';
 const STATIC_HERO_HEADLINE_GREEN = 'Invest in Opportunity.';
 const STATIC_HERO_HEADLINE_GOLD = 'Invest in MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE.';
-const STATIC_HERO_SUB = 'A strategically positioned Special Economic Zone in the heart of Mpumalanga, driving agro-processing, manufacturing, logistics, and green economy investment in Mpumalanga, South Africa.';
+const STATIC_HERO_SUB = 'MNSEZ is an industrial property developer and landlord offering fully serviced industrial, agro-processing, and logistics sites with bulk infrastructure, security, and amenities on long-term leases. As a cross-border Special Economic Zone linking Mozambique, eSwatini, and South Africa, it connects investors to regional trade corridors while driving industrial growth, job creation, and sustainable economic development.';
 const STATIC_HERO_BODY = 'MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE is positioned as a gateway for regional and international investment, offering world-class infrastructure, investor-focused incentives, and access to key trade corridors connecting South Africa to the African continent and global markets.';
 const STATIC_HERO_CTA_PRIMARY = 'Explore Investment Opportunities';
 const STATIC_HERO_CTA_SECONDARY = 'Speak to the Investment Team';
@@ -3378,9 +3379,9 @@ export function Homev2Page() {
       <AboutUs />
     </div>
 
-    {/* Statistics Section — 1,600 Hectares Featured */}
+    {/* Zone at a Glance — Industrial Footprint */}
     <div id="sec-stats">
-      <StatsStrip />
+      <IndustrialFootprint />
     </div>
 
     <GoldDivider />
