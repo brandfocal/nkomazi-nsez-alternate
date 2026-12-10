@@ -351,7 +351,7 @@ export const LeadershipTeam = () => {
             <div aria-hidden="true" className="gold-divider" />
           </header>
 
-          <section aria-labelledby="board-heading" style={{ marginTop: 48 }}>
+          <section id="board" aria-labelledby="board-heading" style={{ marginTop: 48 }}>
             <p className="section-eyebrow">Board of Directors</p>
             <h2 id="board-heading" className="subsection-title">
               NSEZ Board of Directors

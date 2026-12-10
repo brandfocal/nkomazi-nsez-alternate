@@ -190,7 +190,7 @@ export function NSEZNavbar() {
       submenu: [
         { label: 'Finance', inactive: true },
         { label: 'Office of the CEO', inactive: true },
-        { label: 'Our Board', inactive: true }
+        { label: 'Our Board', href: '/about-us#board' }
       ]
     },
     {
