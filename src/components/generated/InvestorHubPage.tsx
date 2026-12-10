@@ -11,7 +11,7 @@ import { ResourceItem as AdminResourceItem, OpportunityItem as AdminOpportunityI
 import { apiClient } from '../../admin/services/apiClient';
 
 import { motion, AnimatePresence, useInView, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
-import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search, BadgePercent, Wrench, HardHat, Banknote, Download } from 'lucide-react';
+import { MapPin, Globe, Zap, ShieldCheck, Wheat, Factory, Truck, FlaskConical, Sun, Menu, X, ChevronLeft, ChevronRight, ArrowDownToLine, Building2, Warehouse, Layers, CheckCircle2, FileText, Check, ArrowRight, Search, BadgePercent, Wrench, HardHat, Banknote, Download } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 // ─── Fonts ────────────────────────────────────────────────────────────────────
@@ -1929,11 +1929,15 @@ const PROPERTY_PROFILES: PropertyProfileData[] = [
 const LEASING_CATEGORIES = ['All', 'Agro-Processing', 'Logistics & Warehousing', 'Manufacturing', 'Commercial & Office'] as const;
 
 // ─── Leasing Listings Section ────────────────────────────────────────────────
+const PROPERTIES_PER_PAGE = 3;
+
 const LeasingListingsSection = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [focused, setFocused] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedProfile, setSelectedProfile] = useState<PropertyProfileData | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [adminOpps, setAdminOpps] = useState<AdminOpportunityItem[]>(() =>
     loadFromStorage<AdminOpportunityItem[]>(STORAGE_KEYS.OPPORTUNITIES, INITIAL_OPPORTUNITIES)
   );
@@ -2000,12 +2004,28 @@ const LeasingListingsSection = () => {
     return matchesFilter && matchesSearch;
   });
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredListings.length / PROPERTIES_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PROPERTIES_PER_PAGE;
+  const paginatedListings = filteredListings.slice(startIndex, startIndex + PROPERTIES_PER_PAGE);
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const activeHeading = selectedCategory === 'All'
     ? 'Industrial Property Portfolio'
     : `${selectedCategory} Properties`;
 
   return (
     <section
+      ref={sectionRef}
       id="leasing"
       style={{
         background: '#ffffff',
@@ -2090,7 +2110,7 @@ const LeasingListingsSection = () => {
 
         {/* Filter Bar with tabs and search matching Tenders FilterBar */}
         <div className="bg-[#FAFAF8] border border-black/5 rounded-2xl p-3 sm:p-4 mb-8 sm:mb-10 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* Pill tabs */}
             <div
               className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0"
@@ -2128,7 +2148,7 @@ const LeasingListingsSection = () => {
             </div>
 
             {/* Search input */}
-            <div className="relative w-full md:w-80 flex-shrink-0">
+            <div className="relative w-full lg:w-80 flex-shrink-0">
               <input
                 type="text"
                 placeholder="Search lease properties..."
@@ -2182,18 +2202,86 @@ const LeasingListingsSection = () => {
             </a>
           </div>
         ) : filteredListings.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filteredListings.map((listing, index) => (
-                <PropertyProfileCard
-                  key={listing.id}
-                  item={listing}
-                  index={index}
-                  onSelectProfile={setSelectedProfile}
-                />
-              ))}
-            </AnimatePresence>
-          </div>
+          <>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {paginatedListings.map((listing, index) => (
+                  <PropertyProfileCard
+                    key={listing.id}
+                    item={listing}
+                    index={index}
+                    onSelectProfile={setSelectedProfile}
+                  />
+                ))}
+              </AnimatePresence>
+            </div>
+
+            {totalPages > 1 && (
+              <nav
+                aria-label="Property listings pagination"
+                className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#023A23]/10 pt-6 sm:mt-10 sm:flex-row"
+              >
+                <p
+                  className="m-0 text-xs font-medium text-[#111111]/60 sm:text-[13px]"
+                  style={{ fontFamily: BODY_FONT }}
+                >
+                  Showing <span className="font-semibold text-[#023A23]">{startIndex + 1}</span>–
+                  <span className="font-semibold text-[#023A23]">
+                    {Math.min(startIndex + PROPERTIES_PER_PAGE, filteredListings.length)}
+                  </span>{' '}
+                  of <span className="font-semibold text-[#023A23]">{filteredListings.length}</span> properties
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage - 1)}
+                    disabled={safePage === 1}
+                    aria-label="Previous page"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#023A23]/15 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                    style={{ fontFamily: BODY_FONT }}
+                  >
+                    <ChevronLeft size={15} />
+                    <span className="hidden sm:inline">Previous</span>
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => {
+                    const isCurrent = page === safePage;
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => handlePageChange(page)}
+                        aria-label={`Page ${page}`}
+                        aria-current={isCurrent ? 'page' : undefined}
+                        className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-bold transition-colors"
+                        style={{
+                          fontFamily: BODY_FONT,
+                          background: isCurrent ? '#023A23' : '#FFFFFF',
+                          color: isCurrent ? '#FFFFFF' : '#023A23',
+                          border: isCurrent ? '1px solid #023A23' : '1px solid rgba(2, 58, 35, 0.15)',
+                        }}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    type="button"
+                    onClick={() => handlePageChange(safePage + 1)}
+                    disabled={safePage === totalPages}
+                    aria-label="Next page"
+                    className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#023A23]/15 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                    style={{ fontFamily: BODY_FONT }}
+                  >
+                    <span className="hidden sm:inline">Next</span>
+                    <ChevronRight size={15} />
+                  </button>
+                </div>
+              </nav>
+            )}
+          </>
         ) : (
           <div className="py-20 flex flex-col items-center justify-center text-center">
             <div className="w-16 h-16 rounded-full bg-black/[0.04] flex items-center justify-center mb-4">
