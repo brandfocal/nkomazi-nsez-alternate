@@ -272,18 +272,30 @@ export async function sendInquiryNotificationEmail(payload: InquiryEmailPayload)
 /**
  * Sends a confirmation receipt to the visitor who submitted a public website form.
  */
-export async function sendInquiryConfirmationEmail(payload: Omit<InquiryEmailPayload, 'recipientEmail'>): Promise<MailResult> {
+export async function sendInquiryConfirmationEmail(
+  payload: Omit<InquiryEmailPayload, 'recipientEmail'> & {
+    customSubject?: string | null;
+    customBody?: string | null;
+  }
+): Promise<MailResult> {
   const formLabel = payload.type.replace(/_/g, ' ');
+  const subject =
+    payload.customSubject?.trim() ||
+    'We Received Your Submission — Mpumalanga Nkomazi Special Economic Zone';
+  const bodyNote =
+    payload.customBody?.trim() ||
+    'A representative from our team will review your details and follow up with you shortly.';
+
   return deliverEmail({
     to: payload.email,
-    subject: 'We Received Your Submission — Mpumalanga Nkomazi Special Economic Zone',
+    subject,
     text: [
       `Hello ${payload.name},`,
       '',
       `Thank you for contacting the Mpumalanga Nkomazi Special Economic Zone (${formLabel}).`,
       `Your reference number is: ${payload.inquiryId}`,
       '',
-      'Our team has received your submission and will respond shortly.',
+      bodyNote,
     ].join('\n'),
     html: `
       <div style="font-family: 'Poppins', Arial, sans-serif; max-width: 580px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
@@ -297,8 +309,8 @@ export async function sendInquiryConfirmationEmail(payload: Omit<InquiryEmailPay
           <p style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 14px;">
             <strong>Reference ID:</strong> <code>${payload.inquiryId}</code>
           </p>
-          <p style="font-size: 12.5px; color: #6b7280; margin-bottom: 0;">
-            A representative from our team will review your details and follow up with you shortly.
+          <p style="font-size: 13px; color: #4b5563; margin-bottom: 0;">
+            ${bodyNote}
           </p>
         </div>
       </div>

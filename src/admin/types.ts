@@ -144,6 +144,15 @@ export interface SiteSettings {
   bannerTitle?: string;
   bannerText: string;
   bannerLink?: string;
+  contactConfirmationTitle?: string;
+  contactConfirmationMessage?: string;
+  msmeConfirmationTitle?: string;
+  msmeConfirmationMessage?: string;
+  careersConfirmationMessage?: string;
+  tendersConfirmationMessage?: string;
+  newsConfirmationMessage?: string;
+  emailConfirmationSubject?: string;
+  emailConfirmationBody?: string;
   lastUpdated: string;
   updatedBy?: string;
 }

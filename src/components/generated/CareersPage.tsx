@@ -7,6 +7,7 @@ import { NSEZFooterSection } from './NSEZFooterSection';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_CAREERS } from '../../admin/mockData';
 import { CareerItem, InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
+import { useSiteSettings } from '../../lib/useSiteSettings';
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -1105,6 +1106,7 @@ const LearnershipsBand = () => <section className="bg-[#023A23] text-white relat
 // ─── Register Interest CTA ────────────────────────────────────────────────────
 
 const RegisterInterestCTA = () => {
+  const siteSettings = useSiteSettings();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -1265,7 +1267,7 @@ const RegisterInterestCTA = () => {
                     <span>Interest Successfully Registered</span>
                   </div>
                   <p className="text-sm leading-relaxed text-emerald-700 mb-3">
-                    Thank you! Your profile has been added to our central talent pool. When a matching opening is published, our Human Capital team will be in touch.
+                    {siteSettings.careersConfirmationMessage || 'Your interest has been registered in our Talent Pool. Our Human Resources team will contact you when suitable opportunities arise.'}
                   </p>
                   <div className="text-xs font-mono bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-lg inline-block">
                     Reference ID: {submittedRef}

@@ -33,17 +33,56 @@ router.get('/', async (req, res): Promise<void> => {
 router.put('/', authenticateToken, requireSuperAdmin, async (req: AuthenticatedRequest, res: Response): Promise<void> => {
   try {
     const user = req.user!;
+    const b = req.body || {};
+    const data: Record<string, any> = {
+      ...(b.primaryPhone !== undefined || b.contactPhone !== undefined
+        ? { primaryPhone: b.primaryPhone ?? b.contactPhone }
+        : {}),
+      ...(b.primaryEmail !== undefined || b.generalEmail !== undefined
+        ? { primaryEmail: b.primaryEmail ?? b.generalEmail }
+        : {}),
+      ...(b.physicalAddress !== undefined && { physicalAddress: b.physicalAddress }),
+      ...(b.officeHours !== undefined && { officeHours: b.officeHours }),
+      ...(b.linkedinUrl !== undefined || b.socialLinkedIn !== undefined
+        ? { linkedinUrl: b.linkedinUrl ?? b.socialLinkedIn }
+        : {}),
+      ...(b.twitterUrl !== undefined || b.socialTwitter !== undefined
+        ? { twitterUrl: b.twitterUrl ?? b.socialTwitter }
+        : {}),
+      ...(b.alertBannerText !== undefined || b.bannerText !== undefined
+        ? { alertBannerText: b.alertBannerText ?? b.bannerText }
+        : {}),
+      ...(b.alertBannerActive !== undefined || b.bannerEnabled !== undefined
+        ? { alertBannerActive: Boolean(b.alertBannerActive ?? b.bannerEnabled) }
+        : {}),
+      ...(b.contactConfirmationTitle !== undefined && { contactConfirmationTitle: b.contactConfirmationTitle }),
+      ...(b.contactConfirmationMessage !== undefined && { contactConfirmationMessage: b.contactConfirmationMessage }),
+      ...(b.msmeConfirmationTitle !== undefined && { msmeConfirmationTitle: b.msmeConfirmationTitle }),
+      ...(b.msmeConfirmationMessage !== undefined && { msmeConfirmationMessage: b.msmeConfirmationMessage }),
+      ...(b.careersConfirmationMessage !== undefined && { careersConfirmationMessage: b.careersConfirmationMessage }),
+      ...(b.tendersConfirmationMessage !== undefined && { tendersConfirmationMessage: b.tendersConfirmationMessage }),
+      ...(b.newsConfirmationMessage !== undefined && { newsConfirmationMessage: b.newsConfirmationMessage }),
+      ...(b.emailConfirmationSubject !== undefined && { emailConfirmationSubject: b.emailConfirmationSubject }),
+      ...(b.emailConfirmationBody !== undefined && { emailConfirmationBody: b.emailConfirmationBody }),
+    };
+
     const settings = await prisma.siteSettings.findFirst();
 
     let updated;
     if (settings) {
       updated = await prisma.siteSettings.update({
         where: { id: settings.id },
-        data: req.body
+        data
       });
     } else {
       updated = await prisma.siteSettings.create({
-        data: req.body
+        data: {
+          primaryPhone: data.primaryPhone || '+27 (0) 13 752 4000',
+          primaryEmail: data.primaryEmail || 'info@nkomazisez.co.za',
+          physicalAddress: data.physicalAddress || 'Komatipoort, Mpumalanga, 1340',
+          officeHours: data.officeHours || 'Monday – Friday: 08:00 – 16:30 CAT',
+          ...data,
+        }
       });
     }
 

@@ -8,6 +8,7 @@ import { NSEZFooterSection } from './NSEZFooterSection';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_INQUIRIES } from '../../admin/mockData';
 import { InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
+import { useSiteSettings } from '../../lib/useSiteSettings';
 
 
 // ─── Font constants ────────────────────────────────────────────────────────────
@@ -1274,6 +1275,7 @@ const HowToJoin = () => <section className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8
 
 // ─── Registration Form ─────────────────────────────────────────────────────────
 const RegistrationForm = () => {
+  const siteSettings = useSiteSettings();
   const [firstName, setFirstName] = useState('');
   const [surname, setSurname] = useState('');
   const [role, setRole] = useState('');
@@ -1375,11 +1377,11 @@ const RegistrationForm = () => {
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-[#28B674] flex items-center justify-center mx-auto mb-4">
                 <Check size={32} strokeWidth={3} />
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold uppercase text-[#023A23]" style={{ fontFamily: HEADING_FONT }}>
-                Registration Submitted Successfully
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#023A23]" style={{ fontFamily: HEADING_FONT }}>
+                {siteSettings.msmeConfirmationTitle || 'Registration Submitted Successfully'}
               </h3>
               <p className="text-sm text-gray-600 max-w-lg mx-auto leading-relaxed" style={{ fontFamily: BODY_FONT }}>
-                Thank you for applying to the MPUMALANGA NKOMAZI SPECIAL ECONOMIC ZONE MSME Hub. Your details have been delivered to our Enterprise Development Desk for accreditation and compliance verification.
+                {siteSettings.msmeConfirmationMessage || 'Thank you for applying to the Mpumalanga Nkomazi Special Economic Zone MSME Hub. Your details have been delivered to our Enterprise Development Desk for accreditation and compliance verification.'}
               </p>
               <div className="inline-block bg-emerald-100 text-[#023A23] px-4 py-2 rounded-lg text-xs font-mono font-bold tracking-wider my-2">
                 Application Reference: {referenceNo}

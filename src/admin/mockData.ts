@@ -41,6 +41,15 @@ export const INITIAL_SETTINGS: SiteSettings = {
   bannerTitle: 'Tender Notice NSEZ/ENG/2026/014',
   bannerText: 'Compulsory site inspection briefing for 33kV dedicated substation is scheduled for 2 December 2026.',
   bannerLink: '/tenders',
+  contactConfirmationTitle: 'Thank you for your enquiry',
+  contactConfirmationMessage: 'Your enquiry has been received by our investment facilitation team. We will respond within 24–48 business hours.',
+  msmeConfirmationTitle: 'Registration Submitted Successfully',
+  msmeConfirmationMessage: 'Thank you for applying to the Mpumalanga Nkomazi Special Economic Zone MSME Hub. Your details have been delivered to our Enterprise Development Desk for accreditation and compliance verification.',
+  careersConfirmationMessage: 'Your interest has been registered in our Talent Pool. Our Human Resources team will contact you when suitable opportunities arise.',
+  tendersConfirmationMessage: 'Subscribed! You will receive tender and procurement updates directly in your inbox.',
+  newsConfirmationMessage: 'Thank you for subscribing to Mpumalanga Nkomazi Special Economic Zone updates.',
+  emailConfirmationSubject: 'We Received Your Submission — Mpumalanga Nkomazi Special Economic Zone',
+  emailConfirmationBody: 'A representative from our team will review your details and follow up with you shortly.',
   lastUpdated: '2026-11-26',
   updatedBy: 'Sipho Ndlovu'
 };

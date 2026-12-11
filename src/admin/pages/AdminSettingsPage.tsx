@@ -23,6 +23,7 @@ import {
   ShieldCheck,
   AlertTriangle,
   Building2,
+  MessageSquareText,
 } from 'lucide-react';
 
 export const AdminSettingsPage: React.FC = () => {
@@ -53,7 +54,51 @@ export const AdminSettingsPage: React.FC = () => {
   const [bannerText, setBannerText] = useState(settings.bannerText);
   const [bannerLink, setBannerLink] = useState(settings.bannerLink || '/tenders');
 
-  const [activeTab, setActiveTab] = useState<'CONTACT' | 'OFFICE' | 'SOCIAL' | 'BANNER'>('CONTACT');
+  // Form Confirmation states
+  const [contactConfirmationTitle, setContactConfirmationTitle] = useState(
+    settings.contactConfirmationTitle || INITIAL_SETTINGS.contactConfirmationTitle || ''
+  );
+  const [contactConfirmationMessage, setContactConfirmationMessage] = useState(
+    settings.contactConfirmationMessage || INITIAL_SETTINGS.contactConfirmationMessage || ''
+  );
+  const [msmeConfirmationTitle, setMsmeConfirmationTitle] = useState(
+    settings.msmeConfirmationTitle || INITIAL_SETTINGS.msmeConfirmationTitle || ''
+  );
+  const [msmeConfirmationMessage, setMsmeConfirmationMessage] = useState(
+    settings.msmeConfirmationMessage || INITIAL_SETTINGS.msmeConfirmationMessage || ''
+  );
+  const [careersConfirmationMessage, setCareersConfirmationMessage] = useState(
+    settings.careersConfirmationMessage || INITIAL_SETTINGS.careersConfirmationMessage || ''
+  );
+  const [tendersConfirmationMessage, setTendersConfirmationMessage] = useState(
+    settings.tendersConfirmationMessage || INITIAL_SETTINGS.tendersConfirmationMessage || ''
+  );
+  const [newsConfirmationMessage, setNewsConfirmationMessage] = useState(
+    settings.newsConfirmationMessage || INITIAL_SETTINGS.newsConfirmationMessage || ''
+  );
+  const [emailConfirmationSubject, setEmailConfirmationSubject] = useState(
+    settings.emailConfirmationSubject || INITIAL_SETTINGS.emailConfirmationSubject || ''
+  );
+  const [emailConfirmationBody, setEmailConfirmationBody] = useState(
+    settings.emailConfirmationBody || INITIAL_SETTINGS.emailConfirmationBody || ''
+  );
+
+  const [activeTab, setActiveTab] = useState<'CONTACT' | 'OFFICE' | 'SOCIAL' | 'BANNER' | 'CONFIRMATIONS'>('CONTACT');
+
+  useEffect(() => {
+    apiClient.getSettings().then((remote: any) => {
+      if (!remote || typeof remote !== 'object') return;
+      if (remote.contactConfirmationTitle) setContactConfirmationTitle(remote.contactConfirmationTitle);
+      if (remote.contactConfirmationMessage) setContactConfirmationMessage(remote.contactConfirmationMessage);
+      if (remote.msmeConfirmationTitle) setMsmeConfirmationTitle(remote.msmeConfirmationTitle);
+      if (remote.msmeConfirmationMessage) setMsmeConfirmationMessage(remote.msmeConfirmationMessage);
+      if (remote.careersConfirmationMessage) setCareersConfirmationMessage(remote.careersConfirmationMessage);
+      if (remote.tendersConfirmationMessage) setTendersConfirmationMessage(remote.tendersConfirmationMessage);
+      if (remote.newsConfirmationMessage) setNewsConfirmationMessage(remote.newsConfirmationMessage);
+      if (remote.emailConfirmationSubject) setEmailConfirmationSubject(remote.emailConfirmationSubject);
+      if (remote.emailConfirmationBody) setEmailConfirmationBody(remote.emailConfirmationBody);
+    }).catch(() => {});
+  }, []);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,6 +119,15 @@ export const AdminSettingsPage: React.FC = () => {
       bannerTitle,
       bannerText,
       bannerLink,
+      contactConfirmationTitle,
+      contactConfirmationMessage,
+      msmeConfirmationTitle,
+      msmeConfirmationMessage,
+      careersConfirmationMessage,
+      tendersConfirmationMessage,
+      newsConfirmationMessage,
+      emailConfirmationSubject,
+      emailConfirmationBody,
       lastUpdated: new Date().toISOString().split('T')[0],
       updatedBy: user?.name || 'Administrator',
     };
@@ -184,6 +238,17 @@ export const AdminSettingsPage: React.FC = () => {
             {bannerEnabled && (
  <span className="w-2 h-2 rounded-full bg-[#28B674]"></span>
             )}
+          </button>
+          <button
+            onClick={() => setActiveTab('CONFIRMATIONS')}
+            className={`px-5 py-3 text-xs font-semibold flex items-center gap-2 border-b-2 transition-colors whitespace-nowrap ${
+              activeTab === 'CONFIRMATIONS'
+ ? 'border-[#023A23] text-[#023A23] bg-white'
+ : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100/50'
+            }`}
+          >
+            <MessageSquareText className="w-3.5 h-3.5" />
+            Form Confirmations
           </button>
         </div>
 
@@ -474,6 +539,119 @@ export const AdminSettingsPage: React.FC = () => {
                   <span className="text-[#28B674] text-xs font-semibold hover:underline cursor-pointer shrink-0 ml-2">
                     View Details &rarr;
                   </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Tab 5: Form Confirmations */}
+          {activeTab === 'CONFIRMATIONS' && (
+            <div className="space-y-6 max-w-3xl">
+              <div>
+                <h3 className="text-sm font-bold text-[#023A23]">Form Confirmation &amp; Auto-Reply Messages</h3>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  Customize the on-screen confirmation messages shown after visitors submit public forms, as well as the automatic email receipt sent via Resend.
+                </p>
+              </div>
+
+              {/* Contact Us Form */}
+              <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/40 space-y-3">
+                <div className="text-xs font-bold text-[#023A23] uppercase tracking-wider">Contact Us Page Form</div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Confirmation Heading</label>
+                  <input
+                    type="text"
+                    value={contactConfirmationTitle}
+                    onChange={(e) => setContactConfirmationTitle(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Confirmation Message</label>
+                  <textarea
+                    rows={2}
+                    value={contactConfirmationMessage}
+                    onChange={(e) => setContactConfirmationMessage(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+              </div>
+
+              {/* MSME Hub Form */}
+              <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/40 space-y-3">
+                <div className="text-xs font-bold text-[#023A23] uppercase tracking-wider">MSME Hub Registration Form</div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Confirmation Heading</label>
+                  <input
+                    type="text"
+                    value={msmeConfirmationTitle}
+                    onChange={(e) => setMsmeConfirmationTitle(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Confirmation Message</label>
+                  <textarea
+                    rows={2}
+                    value={msmeConfirmationMessage}
+                    onChange={(e) => setMsmeConfirmationMessage(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+              </div>
+
+              {/* Careers, Tenders & News */}
+              <div className="p-4 rounded-xl border border-gray-200 bg-gray-50/40 space-y-3">
+                <div className="text-xs font-bold text-[#023A23] uppercase tracking-wider">Careers &amp; Newsletter Subscriptions</div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Careers Talent Pool Confirmation</label>
+                  <textarea
+                    rows={2}
+                    value={careersConfirmationMessage}
+                    onChange={(e) => setCareersConfirmationMessage(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Tenders Page Subscription Confirmation</label>
+                  <input
+                    type="text"
+                    value={tendersConfirmationMessage}
+                    onChange={(e) => setTendersConfirmationMessage(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">News &amp; Media Subscription Confirmation</label>
+                  <input
+                    type="text"
+                    value={newsConfirmationMessage}
+                    onChange={(e) => setNewsConfirmationMessage(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+              </div>
+
+              {/* Email Auto-Reply */}
+              <div className="p-4 rounded-xl border border-[#28B674]/30 bg-[#ECF9F2]/60 space-y-3">
+                <div className="text-xs font-bold text-[#023A23] uppercase tracking-wider">Automatic Email Receipt (Sent to Submitter)</div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Email Subject Line</label>
+                  <input
+                    type="text"
+                    value={emailConfirmationSubject}
+                    onChange={(e) => setEmailConfirmationSubject(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-700 mb-1">Email Closing / Follow-up Message</label>
+                  <textarea
+                    rows={2}
+                    value={emailConfirmationBody}
+                    onChange={(e) => setEmailConfirmationBody(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#28B674]/30 focus:border-[#28B674]"
+                  />
                 </div>
               </div>
             </div>

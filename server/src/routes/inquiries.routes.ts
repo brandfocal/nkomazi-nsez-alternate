@@ -81,6 +81,8 @@ router.post('/', async (req, res): Promise<void> => {
             company: resolvedCompany,
             subject,
             message,
+            customSubject: settings?.emailConfirmationSubject,
+            customBody: settings?.emailConfirmationBody,
           }),
         ]);
         emailSent = notifyRes.sent;

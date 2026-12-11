@@ -186,14 +186,23 @@ model AuditLog {
 }
 
 model SiteSettings {
-  id                String   @id @default(uuid())
-  primaryPhone      String
-  primaryEmail      String
-  physicalAddress   String
-  officeHours       String
-  linkedinUrl       String?
-  twitterUrl        String?
-  alertBannerText   String?
-  alertBannerActive Boolean  @default(false)
-  updatedAt         DateTime @updatedAt
+  id                         String   @id @default(uuid())
+  primaryPhone               String
+  primaryEmail               String
+  physicalAddress            String
+  officeHours                String
+  linkedinUrl                String?
+  twitterUrl                 String?
+  alertBannerText            String?
+  alertBannerActive          Boolean  @default(false)
+  contactConfirmationTitle   String?
+  contactConfirmationMessage String?
+  msmeConfirmationTitle      String?
+  msmeConfirmationMessage    String?
+  careersConfirmationMessage String?
+  tendersConfirmationMessage String?
+  newsConfirmationMessage    String?
+  emailConfirmationSubject   String?
+  emailConfirmationBody      String?
+  updatedAt                  DateTime @updatedAt
 }

@@ -7,6 +7,7 @@ import { NSEZFooterSection } from './NSEZFooterSection';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_INQUIRIES } from '../../admin/mockData';
 import { InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
+import { useSiteSettings } from '../../lib/useSiteSettings';
 
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
 const BODY_FONT = "'Poppins', system-ui, sans-serif";
@@ -664,6 +665,7 @@ const Hero = () => {
 // ─── Contact Split Section ────────────────────────────────────────────────────
 
 const ContactSplit = () => {
+  const siteSettings = useSiteSettings();
   const querySubject = new URLSearchParams(window.location.search).get('subject') || '';
   const [firstName, setFirstName] = useState('');
   const [surname, setSurname] = useState('');
@@ -915,15 +917,15 @@ const ContactSplit = () => {
                 <div className="w-14 h-14 bg-[#28B674] text-white rounded-full flex items-center justify-center mx-auto mb-4">
                   <ArrowRightIcon />
                 </div>
-                <h4 className="text-2xl font-bold text-[#023A23] mb-2 uppercase" style={{
+                <h4 className="text-2xl font-bold text-[#023A23] mb-2" style={{
                   fontFamily: HEADING_FONT
                 }}>
-                  Thank you for your enquiry
+                  {siteSettings.contactConfirmationTitle || 'Thank you for your enquiry'}
                 </h4>
                 <p className="text-gray-500 text-sm mb-3" style={{
                   fontFamily: BODY_FONT
                 }}>
-                  A member of the MNSEZ investment team will be in touch within 2 business days.
+                  {siteSettings.contactConfirmationMessage || 'Your enquiry has been received by our investment facilitation team. We will respond within 24–48 business hours.'}
                 </p>
                 <div className="inline-block bg-[#023A23]/10 text-[#023A23] px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold tracking-wider mb-2">
                   Reference: {referenceNo}

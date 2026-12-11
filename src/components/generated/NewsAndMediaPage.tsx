@@ -7,6 +7,7 @@ import { NSEZFooterSection } from './NSEZFooterSection';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_NEWS } from '../../admin/mockData';
 import { NewsArticleItem, InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
+import { useSiteSettings } from '../../lib/useSiteSettings';
 
 // ─── STYLING CONSTANTS ─────────────────────────────────────────────────────────
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -1389,6 +1390,7 @@ const PressReleasesSection = () => <section className="py-16 sm:py-20 lg:py-24" 
 // ─── NEWSLETTER CTA ────────────────────────────────────────────────────────────
 
 const NewsletterSection = () => {
+  const siteSettings = useSiteSettings();
   const [subEmail, setSubEmail] = useState('');
   const [subLoading, setSubLoading] = useState(false);
   const [subSuccess, setSubSuccess] = useState(false);
@@ -1546,7 +1548,7 @@ const NewsletterSection = () => {
               {subSuccess ? (
                 <div className="rounded-xl border border-[#28B674]/35 bg-[#ECF9F2] p-4">
                   <p className="m-0 text-sm font-semibold text-[#023A23]" style={{ fontFamily: BODY_FONT }}>
-                    Thank you for subscribing to Mpumalanga Nkomazi Special Economic Zone updates.
+                    {siteSettings.newsConfirmationMessage || 'Thank you for subscribing to Mpumalanga Nkomazi Special Economic Zone updates.'}
                   </p>
                   <button
                     type="button"

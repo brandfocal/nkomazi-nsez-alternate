@@ -16,6 +16,7 @@ import {
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
 import { TenderItem, InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
+import { useSiteSettings } from '../../lib/useSiteSettings';
 
 // --- Constants & Styling ---
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -914,6 +915,7 @@ const ConnectSection = () => {
 const TENDERS_PER_PAGE = 3;
 
 export const TendersPage = () => {
+  const siteSettings = useSiteSettings();
   const [activeFilter, setActiveFilter] = useState<TenderCategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'newest' | 'closing' | 'alpha'>('newest');
@@ -1268,7 +1270,7 @@ export const TendersPage = () => {
             {subSuccess ? (
               <div className="rounded-2xl border border-[#28B674]/40 bg-[#28B674]/15 p-5 text-center sm:text-left">
                 <p className="m-0 text-sm font-semibold text-white" style={{ fontFamily: BODY_FONT }}>
-                  Subscribed! You will receive tender and procurement updates directly in your inbox.
+                  {siteSettings.tendersConfirmationMessage || 'Subscribed! You will receive tender and procurement updates directly in your inbox.'}
                 </p>
                 <button
                   type="button"
