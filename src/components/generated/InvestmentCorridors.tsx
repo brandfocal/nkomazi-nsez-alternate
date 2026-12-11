@@ -368,9 +368,9 @@ export const InvestmentCorridors: React.FC = () => {
               </div>
             </div>
 
-            {/* SVG Map — Realistic Southern Africa */}
+            {/* SVG Map — Zoomed on Maputo Trade Corridor */}
             <svg
-              viewBox="35 35 490 350"
+              viewBox="240 120 265 190"
               preserveAspectRatio="xMidYMid meet"
               style={{ display: 'block', width: '100%', borderRadius: '12px' }}
               aria-label="Maputo Development Corridor Southern Africa map"
@@ -432,24 +432,14 @@ export const InvestmentCorridors: React.FC = () => {
 
               {/* Ocean labels */}
               <text
-                x="468"
-                y="275"
+                x="466"
+                y="255"
                 textAnchor="middle"
-                fontSize="8"
+                fontSize="5.5"
                 fill="rgba(45, 95, 115, 0.45)"
-                style={{ fontFamily: BODY_FONT, letterSpacing: '2.5px', fontStyle: 'italic' }}
+                style={{ fontFamily: BODY_FONT, letterSpacing: '1.8px', fontStyle: 'italic' }}
               >
                 INDIAN OCEAN
-              </text>
-              <text
-                x="72"
-                y="325"
-                textAnchor="middle"
-                fontSize="7.5"
-                fill="rgba(45, 95, 115, 0.4)"
-                style={{ fontFamily: BODY_FONT, letterSpacing: '2px', fontStyle: 'italic' }}
-              >
-                ATLANTIC
               </text>
 
               {/* Corridor-adjacent country glowing aura (pulsing emerald border) */}
@@ -459,7 +449,7 @@ export const InvestmentCorridors: React.FC = () => {
                   d={country.d}
                   fill="none"
                   stroke="#28B674"
-                  strokeWidth="2.4"
+                  strokeWidth="1.6"
                   strokeLinejoin="round"
                   style={{ filter: 'url(#ic-sage-glow)' }}
                   animate={{ opacity: [0.3, 0.75, 0.3] }}
@@ -474,7 +464,7 @@ export const InvestmentCorridors: React.FC = () => {
                   d={country.d}
                   fill={country.fill}
                   stroke={country.stroke}
-                  strokeWidth={CORRIDOR_ADJACENT_IDS.has(country.id) ? '1.1' : '0.85'}
+                  strokeWidth={CORRIDOR_ADJACENT_IDS.has(country.id) ? '0.85' : '0.65'}
                   strokeLinejoin="round"
                   initial={{ opacity: 0 }}
                   animate={mapInView ? { opacity: 1 } : {}}
@@ -483,16 +473,22 @@ export const InvestmentCorridors: React.FC = () => {
               ))}
 
               {/* Country labels */}
-              {COUNTRIES.filter(c => c.id !== 'sz' && c.id !== 'ls').map((country, i) => (
+              {[
+                { id: 'za', label: 'SOUTH AFRICA', x: 292, y: 256, size: 5.2 },
+                { id: 'mz', label: 'MOZAMBIQUE', x: 448, y: 150, size: 5.2 },
+                { id: 'zw', label: 'ZIMBABWE', x: 365, y: 136, size: 4.5 },
+                { id: 'bw', label: 'BOTSWANA', x: 274, y: 164, size: 4.5 },
+                { id: 'sz', label: 'ESWATINI', x: 389, y: 232, size: 3.2 },
+              ].map((country, i) => (
                 <motion.text
                   key={`${country.id}-lbl`}
-                  x={country.lx}
-                  y={country.ly}
+                  x={country.x}
+                  y={country.y}
                   textAnchor="middle"
-                  fontSize="6.8"
+                  fontSize={country.size}
                   fontWeight={600}
-                  fill={CORRIDOR_ADJACENT_IDS.has(country.id) ? 'rgba(2, 58, 35, 0.55)' : 'rgba(90, 82, 65, 0.55)'}
-                  style={{ fontFamily: BODY_FONT, letterSpacing: '1.4px', userSelect: 'none' }}
+                  fill={CORRIDOR_ADJACENT_IDS.has(country.id) ? 'rgba(2, 58, 35, 0.55)' : 'rgba(90, 82, 65, 0.5)'}
+                  style={{ fontFamily: BODY_FONT, letterSpacing: '1px', userSelect: 'none' }}
                   initial={{ opacity: 0 }}
                   animate={mapInView ? { opacity: 1 } : {}}
                   transition={{ duration: 0.45, delay: i * 0.06 + 0.35 }}
@@ -508,8 +504,8 @@ export const InvestmentCorridors: React.FC = () => {
                   d={d}
                   fill="none"
                   stroke="#28B674"
-                  strokeWidth="1.2"
-                  strokeDasharray="3 3"
+                  strokeWidth="0.9"
+                  strokeDasharray="2.5 2.5"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={mapInView ? { pathLength: 1, opacity: 0.65 } : {}}
                   transition={{ duration: 1.2, delay: 1.0 + idx * 0.2 }}
@@ -521,12 +517,12 @@ export const InvestmentCorridors: React.FC = () => {
                 d={corridorPathD}
                 fill="none"
                 stroke="#F2AE37"
-                strokeWidth="8"
+                strokeWidth="5.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 style={{ filter: 'url(#ic-gold-glow)' }}
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={mapInView ? { pathLength: 1, opacity: 0.16 } : {}}
+                animate={mapInView ? { pathLength: 1, opacity: 0.18 } : {}}
                 transition={{ duration: 1.4, delay: 0.7, ease: 'easeOut' }}
               />
 
@@ -535,7 +531,7 @@ export const InvestmentCorridors: React.FC = () => {
                 d={corridorPathD}
                 fill="none"
                 stroke="url(#ic-corridor-grad)"
-                strokeWidth="2.4"
+                strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -552,14 +548,14 @@ export const InvestmentCorridors: React.FC = () => {
                     x2={cometHead.x}
                     y2={cometHead.y}
                     stroke="#F2AE37"
-                    strokeWidth="2"
+                    strokeWidth="1.4"
                     strokeLinecap="round"
-                    opacity={0.65}
+                    opacity={0.7}
                     style={{ filter: 'url(#ic-gold-glow)' }}
                   />
-                  <circle cx={cometHead.x} cy={cometHead.y} r={6} fill="#F2AE37" opacity={0.22} style={{ filter: 'url(#ic-gold-glow)' }} />
-                  <circle cx={cometHead.x} cy={cometHead.y} r={3.4} fill="#F2AE37" style={{ filter: 'url(#ic-gold-glow)' }} />
-                  <circle cx={cometHead.x} cy={cometHead.y} r={1.6} fill="#FFFFFF" />
+                  <circle cx={cometHead.x} cy={cometHead.y} r={4.5} fill="#F2AE37" opacity={0.25} style={{ filter: 'url(#ic-gold-glow)' }} />
+                  <circle cx={cometHead.x} cy={cometHead.y} r={2.5} fill="#F2AE37" style={{ filter: 'url(#ic-gold-glow)' }} />
+                  <circle cx={cometHead.x} cy={cometHead.y} r={1.2} fill="#FFFFFF" />
                 </g>
               )}
 
@@ -569,9 +565,21 @@ export const InvestmentCorridors: React.FC = () => {
                 animate={mapInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.4, delay: 1.0 }}
               >
-                <circle cx={324} cy={224} r={3.5} fill="#FFFFFF" stroke="#023A23" strokeWidth="1" />
-                <text x={320} y={237} textAnchor="middle" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 600 }}>
+                <circle cx={324} cy={224} r={2.6} fill="#FFFFFF" stroke="#023A23" strokeWidth="0.8" />
+                <text x={320} y={234} textAnchor="middle" fontSize="5" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 600 }}>
                   Johannesburg
+                </text>
+              </motion.g>
+
+              {/* eMalahleni / Middelburg */}
+              <motion.g
+                initial={{ opacity: 0, scale: 0 }}
+                animate={mapInView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.4, delay: 1.05 }}
+              >
+                <circle cx={350} cy={217} r={2} fill="#FFFFFF" stroke="#023A23" strokeWidth="0.7" />
+                <text x={346} y={210} textAnchor="middle" fontSize="4.2" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 500 }}>
+                  eMalahleni
                 </text>
               </motion.g>
 
@@ -581,8 +589,8 @@ export const InvestmentCorridors: React.FC = () => {
                 animate={mapInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.4, delay: 1.1 }}
               >
-                <circle cx={379} cy={212} r={2.8} fill="#FFFFFF" stroke="#023A23" strokeWidth="0.9" />
-                <text x={368} y={204} textAnchor="middle" fontSize="6.5" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 500 }}>
+                <circle cx={379} cy={212} r={2.2} fill="#FFFFFF" stroke="#023A23" strokeWidth="0.75" />
+                <text x={372} y={204} textAnchor="middle" fontSize="4.6" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 600 }}>
                   Mbombela
                 </text>
               </motion.g>
@@ -597,17 +605,17 @@ export const InvestmentCorridors: React.FC = () => {
                   <motion.circle
                     cx={410}
                     cy={220}
-                    r={5}
+                    r={3.5}
                     fill="none"
                     stroke="#0D9488"
-                    strokeWidth="1"
-                    animate={{ r: [5, 14], opacity: [0.75, 0] }}
+                    strokeWidth="0.8"
+                    animate={{ r: [3.5, 10], opacity: [0.75, 0] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
                   />
                 )}
-                <circle cx={410} cy={220} r={3.6} fill="#0D9488" style={{ filter: 'url(#ic-teal-glow)' }} />
-                <circle cx={410} cy={220} r={1.6} fill="#FFFFFF" />
-                <text x={452} y={223} textAnchor="start" fontSize="7" fill="#0F766E" style={{ fontFamily: BODY_FONT, fontWeight: 700 }}>
+                <circle cx={410} cy={220} r={2.8} fill="#0D9488" style={{ filter: 'url(#ic-teal-glow)' }} />
+                <circle cx={410} cy={220} r={1.2} fill="#FFFFFF" />
+                <text x={418} y={222} textAnchor="start" fontSize="5" fill="#0F766E" style={{ fontFamily: BODY_FONT, fontWeight: 700 }}>
                   Port of Maputo
                 </text>
               </motion.g>
@@ -618,48 +626,48 @@ export const InvestmentCorridors: React.FC = () => {
                 animate={mapInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.6, delay: 1.2 }}
               >
-                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={0} maxR={16} />}
-                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={0.75} maxR={23} />}
-                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={1.5} maxR={30} />}
+                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={0} maxR={11} />}
+                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={0.75} maxR={16} />}
+                {mapInView && <PulseRing cx={398} cy={211} color="#F2AE37" delay={1.5} maxR={21} />}
 
                 {/* Gold diamond pin */}
-                <polygon points="398,203 403,211 398,219 393,211" fill="#F2AE37" style={{ filter: 'url(#ic-nsez-glow)' }} />
-                <polygon points="398,205 401.5,211 398,217 394.5,211" fill="#FFE19C" />
+                <polygon points="398,205 402,211 398,217 394,211" fill="#F2AE37" style={{ filter: 'url(#ic-nsez-glow)' }} />
+                <polygon points="398,206.5 400.8,211 398,215.5 395.2,211" fill="#FFE19C" />
 
                 {/* Elevated label card */}
                 <rect
-                  x={398}
-                  y={168}
-                  width={76}
-                  height={26}
-                  rx={5}
+                  x={404}
+                  y={174}
+                  width={58}
+                  height={21}
+                  rx={4}
                   fill="#FFFFFF"
                   stroke="#F2AE37"
-                  strokeWidth="1.2"
-                  style={{ filter: 'drop-shadow(0px 2px 6px rgba(2, 58, 35, 0.18))' }}
+                  strokeWidth="0.9"
+                  style={{ filter: 'drop-shadow(0px 2px 5px rgba(2, 58, 35, 0.18))' }}
                 />
                 <text
-                  x={436}
-                  y={179}
+                  x={433}
+                  y={183}
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="6"
                   fill="#023A23"
-                  style={{ fontFamily: BODY_FONT, fontWeight: 700, letterSpacing: '0.05em' }}
+                  style={{ fontFamily: BODY_FONT, fontWeight: 700, letterSpacing: '0.04em' }}
                 >
                   MNSEZ
                 </text>
-                <line x1={408} y1={182} x2={464} y2={182} stroke="rgba(242, 174, 55, 0.4)" strokeWidth="0.6" />
-                <text x={436} y={190} textAnchor="middle" fontSize="6" fill="rgba(2, 58, 35, 0.7)" style={{ fontFamily: BODY_FONT }}>
+                <line x1={412} y1={185.5} x2={454} y2={185.5} stroke="rgba(242, 174, 55, 0.4)" strokeWidth="0.5" />
+                <text x={433} y={191.5} textAnchor="middle" fontSize="4.6" fill="rgba(2, 58, 35, 0.72)" style={{ fontFamily: BODY_FONT }}>
                   Komatipoort
                 </text>
               </motion.g>
 
               {/* Compass rose */}
               <g>
-                <circle cx={496} cy={58} r={12} stroke="rgba(2, 58, 35, 0.25)" strokeWidth="0.8" fill="rgba(255,255,255,0.72)" />
-                <line x1={496} y1={58} x2={496} y2={48} stroke="#023A23" strokeWidth="1.1" />
-                <polygon points="496,46 494,52 498,52" fill="#F2AE37" />
-                <text x={496} y={44} textAnchor="middle" fontSize="6" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 700 }}>
+                <circle cx={487} cy={138} r={8.5} stroke="rgba(2, 58, 35, 0.25)" strokeWidth="0.6" fill="rgba(255,255,255,0.78)" />
+                <line x1={487} y1={138} x2={487} y2={131} stroke="#023A23" strokeWidth="0.8" />
+                <polygon points="487,129.5 485.5,133.5 488.5,133.5" fill="#F2AE37" />
+                <text x={487} y={128} textAnchor="middle" fontSize="4.5" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 700 }}>
                   N
                 </text>
               </g>
@@ -671,37 +679,37 @@ export const InvestmentCorridors: React.FC = () => {
                 transition={{ duration: 0.5, delay: 1.5 }}
               >
                 <rect
-                  x="45"
-                  y="322"
-                  width="205"
-                  height="54"
-                  rx="6"
+                  x="248"
+                  y="268"
+                  width="142"
+                  height="36"
+                  rx="4.5"
                   fill="rgba(255,255,255,0.92)"
                   stroke="rgba(40, 182, 116, 0.35)"
-                  strokeWidth="0.8"
+                  strokeWidth="0.6"
                 />
-                <polygon points="58,334 62.5,339 58,344 53.5,339" fill="#F2AE37" />
-                <text x="69" y="342" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 600 }}>
+                <polygon points="257,276 260,279.5 257,283 254,279.5" fill="#F2AE37" />
+                <text x="265" y="281.5" fontSize="4.8" fill="#023A23" style={{ fontFamily: BODY_FONT, fontWeight: 600 }}>
                   MNSEZ Location
                 </text>
 
-                <line x1="51" y1="354" x2="66" y2="354" stroke="#F2AE37" strokeWidth="2" strokeLinecap="round" />
-                <text x="71" y="357" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
+                <line x1="252" y1="289" x2="262" y2="289" stroke="#F2AE37" strokeWidth="1.5" strokeLinecap="round" />
+                <text x="265" y="291" fontSize="4.8" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
                   Maputo Corridor
                 </text>
 
-                <circle cx="58" cy="368" r="3" fill="#0D9488" />
-                <text x="69" y="371" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
+                <circle cx="257" cy="298" r="2" fill="#0D9488" />
+                <text x="265" y="300" fontSize="4.8" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
                   Port of Maputo
                 </text>
 
-                <line x1="150" y1="339" x2="165" y2="339" stroke="#28B674" strokeWidth="1.2" strokeDasharray="3 2" />
-                <text x="170" y="342" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
+                <line x1="322" y1="279.5" x2="332" y2="279.5" stroke="#28B674" strokeWidth="0.9" strokeDasharray="2 1.5" />
+                <text x="336" y="281.5" fontSize="4.8" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
                   SADC Links
                 </text>
 
-                <circle cx="157" cy="354" r="2.8" fill="#FFFFFF" stroke="#023A23" strokeWidth="0.9" />
-                <text x="170" y="357" fontSize="7" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
+                <circle cx="327" cy="289" r="2" fill="#FFFFFF" stroke="#023A23" strokeWidth="0.7" />
+                <text x="336" y="291" fontSize="4.8" fill="#023A23" style={{ fontFamily: BODY_FONT }}>
                   Key Cities
                 </text>
               </motion.g>
