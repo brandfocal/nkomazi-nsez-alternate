@@ -4,8 +4,9 @@ import { Menu, X, ChevronRight, Play, Facebook, ArrowRight, ExternalLink, Calend
 import { Link } from 'react-router-dom';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
-import { loadFromStorage, STORAGE_KEYS, INITIAL_NEWS } from '../../admin/mockData';
-import { NewsArticleItem } from '../../admin/types';
+import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_NEWS } from '../../admin/mockData';
+import { NewsArticleItem, InquiryItem } from '../../admin/types';
+import { apiClient } from '../../admin/services/apiClient';
 
 // ─── STYLING CONSTANTS ─────────────────────────────────────────────────────────
 const HEADING_FONT = "'Poppins', system-ui, sans-serif";
@@ -343,7 +344,7 @@ const SectionHeading = ({
     y: 0
   }} viewport={{
     once: true
-  }} className={`text-3xl sm:text-4xl md:text-5xl font-bold uppercase ${light ? 'text-white' : 'text-[#023A23]'}`} style={{
+  }} className={`text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.12] tracking-[-0.02em] ${light ? 'text-white' : 'text-[#023A23]'}`} style={{
     fontFamily: HEADING_FONT
   }}>
       {children}
@@ -1387,7 +1388,51 @@ const PressReleasesSection = () => <section className="py-16 sm:py-20 lg:py-24" 
 
 // ─── NEWSLETTER CTA ────────────────────────────────────────────────────────────
 
-const NewsletterSection = () => <section style={{
+const NewsletterSection = () => {
+  const [subEmail, setSubEmail] = useState('');
+  const [subLoading, setSubLoading] = useState(false);
+  const [subSuccess, setSubSuccess] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = subEmail.trim();
+    if (!trimmed) return;
+    setSubLoading(true);
+    try {
+      const existing = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
+      const newInq: InquiryItem = {
+        id: `inq-sub-news-${Date.now()}`,
+        name: 'Newsletter Subscriber',
+        email: trimmed,
+        phone: 'N/A',
+        company: 'News & Media Subscription',
+        type: 'GENERAL_CONTACT',
+        subject: 'News & Media Mailing List Subscription',
+        message: `Subscribed email ${trimmed} to receive MNSEZ news, media releases, and zone updates via the News & Media page.`,
+        submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+        status: 'NEW',
+        priority: 'LOW',
+      };
+      saveToStorage(STORAGE_KEYS.INQUIRIES, [newInq, ...existing]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
+      await apiClient.submitInquiry({
+        name: newInq.name,
+        email: newInq.email,
+        phone: newInq.phone,
+        organization: newInq.company,
+        type: newInq.type,
+        subject: newInq.subject,
+        message: newInq.message,
+        priority: newInq.priority,
+      }).catch(() => {});
+      setSubSuccess(true);
+      setSubEmail('');
+    } finally {
+      setSubLoading(false);
+    }
+  };
+
+  return <section style={{
   background: '#FFFFFF',
   paddingTop: 'clamp(40px, 8vw, 96px)',
   paddingBottom: 'clamp(40px, 8vw, 96px)',
@@ -1498,37 +1543,68 @@ const NewsletterSection = () => <section style={{
                 Join our mailing list
               </p>
               {/* Email input + subscribe — stacked on mobile, inline on sm+ */}
-              <div className="flex flex-col sm:flex-row w-full">
-                <input type="email" placeholder="Your email address" aria-label="Email address for newsletter" className="flex-1 min-w-0 rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none" style={{
-                fontFamily: BODY_FONT,
-                fontSize: '14px',
-                padding: '13px 16px',
-                border: '1px solid rgba(17,17,17,0.15)',
-                borderBottom: 'none',
-                background: '#FFFFFF',
-                color: '#111111',
-                outline: 'none'
-              }} />
-                <button className="rounded-b-lg sm:rounded-r-lg sm:rounded-bl-none" style={{
-                fontFamily: BODY_FONT,
-                fontSize: '14px',
-                fontWeight: 600,
-                color: '#FFFFFF',
-                background: '#e87326',
-                border: 'none',
-                padding: '13px 20px',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                letterSpacing: '0.02em',
-                transition: 'opacity 0.2s'
-              }} onMouseEnter={e => {
-                (e.currentTarget as HTMLButtonElement).style.opacity = '0.85';
-              }} onMouseLeave={e => {
-                (e.currentTarget as HTMLButtonElement).style.opacity = '1';
-              }}>
-                  Subscribe
-                </button>
-              </div>
+              {subSuccess ? (
+                <div className="rounded-xl border border-[#28B674]/35 bg-[#ECF9F2] p-4">
+                  <p className="m-0 text-sm font-semibold text-[#023A23]" style={{ fontFamily: BODY_FONT }}>
+                    Thank you for subscribing to Mpumalanga Nkomazi Special Economic Zone updates.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubSuccess(false)}
+                    className="mt-1.5 cursor-pointer border-none bg-transparent p-0 text-xs font-semibold text-[#28B674] underline"
+                    style={{ fontFamily: BODY_FONT }}
+                  >
+                    Subscribe another email
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row w-full">
+                  <input
+                    type="email"
+                    required
+                    value={subEmail}
+                    onChange={e => setSubEmail(e.target.value)}
+                    placeholder="Your email address"
+                    aria-label="Email address for newsletter"
+                    className="flex-1 min-w-0 rounded-t-lg sm:rounded-l-lg sm:rounded-tr-none sm:border-b sm:border-r-0"
+                    style={{
+                      fontFamily: BODY_FONT,
+                      fontSize: '14px',
+                      padding: '13px 16px',
+                      border: '1px solid rgba(17,17,17,0.15)',
+                      background: '#FFFFFF',
+                      color: '#111111',
+                      outline: 'none'
+                    }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={subLoading}
+                    className="rounded-b-lg sm:rounded-r-lg sm:rounded-bl-none disabled:opacity-60"
+                    style={{
+                      fontFamily: BODY_FONT,
+                      fontSize: '14px',
+                      fontWeight: 600,
+                      color: '#FFFFFF',
+                      background: '#e87326',
+                      border: 'none',
+                      padding: '13px 20px',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      letterSpacing: '0.02em',
+                      transition: 'opacity 0.2s'
+                    }}
+                    onMouseEnter={e => {
+                      (e.currentTarget as HTMLButtonElement).style.opacity = '0.85';
+                    }}
+                    onMouseLeave={e => {
+                      (e.currentTarget as HTMLButtonElement).style.opacity = '1';
+                    }}
+                  >
+                    {subLoading ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </form>
+              )}
             </div>
 
             <div style={{
@@ -1573,6 +1649,7 @@ const NewsletterSection = () => <section style={{
       </div>
     </div>
   </section>;
+};
 
 // ─── MAIN PAGE COMPONENT ───────────────────────────────────────────────────────
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from 'framer-motion';
-import { Menu, X, Mail, MapPin, Calendar, Briefcase, Info, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { Menu, X, Mail, MapPin, Calendar, Briefcase, Info, ArrowUpRight, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NSEZNavbar } from './NSEZNavbar';
 import { NSEZFooterSection } from './NSEZFooterSection';
@@ -741,8 +741,12 @@ const WhyWorkAtNSEZ = () => <section className="py-16 sm:py-24 bg-white px-4 sm:
 
 // ─── Careers Section ──────────────────────────────────────────────────────────
 
+const CAREERS_PER_PAGE = 3;
+
 const CareersSection = () => {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [storedCareers, setStoredCareers] = useState<CareerItem[]>(() =>
     loadFromStorage<CareerItem[]>(STORAGE_KEYS.CAREERS, INITIAL_CAREERS)
   );
@@ -751,6 +755,26 @@ const CareersSection = () => {
     const handleUpdate = () => {
       setStoredCareers(loadFromStorage<CareerItem[]>(STORAGE_KEYS.CAREERS, INITIAL_CAREERS));
     };
+
+    apiClient.getCareers().then((data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const mapped: CareerItem[] = data.map((c: any) => ({
+          id: c.id,
+          title: c.title,
+          category: c.category || 'Vacancy',
+          department: c.department || 'Corporate Services',
+          location: c.location || 'Mbombela & Komatipoort',
+          closingDate: c.closingDate || '15 Dec 2026',
+          type: c.type || 'Permanent',
+          status: c.status || 'OPEN',
+          description: c.description || c.requirements || '',
+          pdfUrl: c.pdfUrl || undefined,
+        }));
+        setStoredCareers(mapped);
+        saveToStorage(STORAGE_KEYS.CAREERS, mapped);
+      }
+    }).catch(() => {});
+
     window.addEventListener('storage', handleUpdate);
     window.addEventListener('nkomazi_storage_update', handleUpdate);
     window.addEventListener('focus', handleUpdate);
@@ -762,16 +786,31 @@ const CareersSection = () => {
   }, []);
 
   const openJobs = storedCareers.filter((job) => job.status === 'OPEN');
-  const jobsToDisplay = openJobs.length > 0 ? openJobs : JOB_LISTINGS;
 
-  const filteredJobs = activeCategory === 'all' ? jobsToDisplay : jobsToDisplay.filter(job => {
+  const filteredJobs = activeCategory === 'all' ? openJobs : openJobs.filter(job => {
     if (activeCategory === 'vacancy') return job.category === 'Vacancy';
     if (activeCategory === 'learnership') return job.category === 'Learnership';
     if (activeCategory === 'graduate') return job.category === 'Graduate Programme';
     if (activeCategory === 'internship') return job.category === 'Internship';
     return true;
   });
-  return <section className="py-16 sm:py-24 bg-white border-t border-b border-gray-200 px-4 sm:px-6 lg:px-12" id="opportunities">
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredJobs.length / CAREERS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * CAREERS_PER_PAGE;
+  const paginatedJobs = filteredJobs.slice(startIndex, startIndex + CAREERS_PER_PAGE);
+
+  const handlePageChange = (page: number) => {
+    const next = Math.max(1, Math.min(page, totalPages));
+    setCurrentPage(next);
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return <section ref={sectionRef} className="py-16 sm:py-24 bg-white border-t border-b border-gray-200 px-4 sm:px-6 lg:px-12" id="opportunities">
     <div className="max-w-[1440px] mx-auto">
       <div className="text-center mb-10 sm:mb-12">
         <AnimatedHeading className="text-[clamp(28px,3.6vw,44px)] font-bold tracking-[-0.02em] text-[#023A23] text-center mb-4" style={{
@@ -791,92 +830,193 @@ const CareersSection = () => {
       <div className="flex overflow-x-auto gap-2 mb-10 sm:mb-12 pb-2 sm:flex-wrap sm:justify-center scrollbar-none" style={{
         WebkitOverflowScrolling: 'touch'
       }}>
-        {CAREER_CATEGORIES.map(cat => <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`flex-shrink-0 px-5 sm:px-6 py-2.5 rounded-full text-[12px] sm:text-[13px] font-medium tracking-[0.04em] uppercase transition-all duration-300 border min-h-[44px] ${activeCategory === cat.id ? 'bg-[#023A23] text-white border-[#023A23] shadow-lg shadow-green-900/20' : 'bg-white text-gray-500 border-gray-200 hover:border-[#023A23]/30'}`} style={{
+        {CAREER_CATEGORIES.map(cat => <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`flex-shrink-0 px-5 sm:px-6 py-2.5 rounded-full text-[13px] transition-all duration-300 border min-h-[44px] cursor-pointer ${activeCategory === cat.id ? 'bg-[#28B674] text-[#023A23] font-bold border-[#28B674]' : 'bg-white text-[#023A23] font-medium border-[#28B674]/30 hover:border-[#28B674]'}`} style={{
           fontFamily: BODY_FONT
         }}>
           {cat.label}
         </button>)}
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:gap-6">
+      <div>
         <AnimatePresence mode="wait">
-          {filteredJobs.length > 0 ? <motion.div key={activeCategory} initial={{
-            opacity: 0,
-            y: 20
-          }} animate={{
-            opacity: 1,
-            y: 0
-          }} exit={{
-            opacity: 0,
-            y: -20
-          }} transition={{
-            duration: 0.4
-          }} className="space-y-4 sm:space-y-6">
-            {filteredJobs.map(job => <div key={job.id} onClick={() => {
-              if (job.pdfUrl) {
-                window.open(job.pdfUrl, '_blank');
-              }
-            }} className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 hover:shadow-lg hover:border-[#28B674]/20 transition-all duration-300 cursor-pointer">
-              <div className="flex-1 min-w-0 space-y-3 sm:space-y-4">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span className="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-widest" style={{
-                    fontFamily: BODY_FONT,
-                    background: 'rgba(242, 174, 55,0.12)',
-                    color: '#F2AE37'
-                  }}>
-                    {job.category}
-                  </span>
-                  <span className="text-gray-400 text-sm flex items-center gap-1" style={{
-                    fontFamily: BODY_FONT
-                  }}>
-                    <Briefcase size={14} />
-                    <span>{job.department}</span>
-                  </span>
-                </div>
-                <h4 className="text-[24px] sm:text-[28px] lg:text-[32px] font-bold text-[#023A23] uppercase leading-tight" style={{
-                  fontFamily: HEADING_FONT
-                }}>
-                  {job.title}
-                </h4>
-                <p className="text-gray-600 text-[14px] sm:text-[15px] leading-relaxed" style={{
-                  fontFamily: BODY_FONT
-                }}>
-                  {job.description}
-                </p>
-                <div className="flex flex-wrap gap-4 sm:gap-6 pt-1">
-                  <div className="flex items-center gap-2 text-gray-500 text-sm" style={{
-                    fontFamily: BODY_FONT
-                  }}>
-                    <MapPin size={16} className="text-[#28B674] flex-shrink-0" />
-                    <span>{job.location}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-500 text-sm" style={{
-                    fontFamily: BODY_FONT
-                  }}>
-                    <Calendar size={16} className="text-[#28B674] flex-shrink-0" />
-                    <span>
-                      <span>Closing: </span>
-                      <strong className="text-gray-700">{job.closingDate}</strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0 w-full sm:w-auto">
-                {job.pdfUrl && (
-                  <GhostButtonDark
-                    label="View Advert"
-                    fullWidth
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      window.open(job.pdfUrl, '_blank');
+          {filteredJobs.length > 0 ? (
+            <>
+              <motion.div
+                key={`${activeCategory}-${safePage}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35 }}
+                className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
+              >
+                {paginatedJobs.map(job => (
+                  <article
+                    key={job.id}
+                    onClick={() => {
+                      if (job.pdfUrl) {
+                        window.open(job.pdfUrl, '_blank');
+                      } else {
+                        document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+                      }
                     }}
-                  />
-                )}
-                <GreenButton label="Apply Now" fullWidth href="#register" />
-              </div>
-            </div>)}
-          </motion.div> : <motion.div className="text-center py-16 sm:py-20 bg-white rounded-2xl border border-dashed border-gray-200" initial={{
+                    className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#28B674]/25 bg-white shadow-[0_4px_20px_rgba(40,182,116,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674] hover:shadow-[0_16px_40px_rgba(40,182,116,0.14)]"
+                  >
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      {/* Status & Category Pills */}
+                      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.1em] sm:px-3 sm:text-[10px]"
+                          style={{
+                            fontFamily: BODY_FONT,
+                            background: 'rgba(40, 182, 116, 0.12)',
+                            color: '#023A23'
+                          }}
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#28B674]" />
+                          Open
+                        </span>
+
+                        <span
+                          className="rounded-full border border-[#28B674]/30 bg-[#28B674]/15 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#023A23] sm:px-3 sm:text-[10px]"
+                          style={{ fontFamily: HEADING_FONT }}
+                        >
+                          {job.category}
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h3
+                        className="m-0 mb-2.5 line-clamp-2 min-h-[3.1rem] text-[19px] font-bold leading-[1.3] tracking-[-0.015em] text-[#023A23] sm:text-[20px]"
+                        style={{ fontFamily: HEADING_FONT }}
+                      >
+                        {job.title}
+                      </h3>
+
+                      {/* Description */}
+                      <p
+                        className="m-0 mb-4 flex-1 line-clamp-3 text-[13.5px] leading-[1.7] text-[#111111]/65"
+                        style={{ fontFamily: BODY_FONT }}
+                      >
+                        {job.description}
+                      </p>
+
+                      {/* Department & Location Meta */}
+                      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-[#111111]/60" style={{ fontFamily: BODY_FONT }}>
+                        <span className="inline-flex items-center gap-1.5">
+                          <Briefcase size={13} className="shrink-0 text-[#28B674]" />
+                          <span>{job.department}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin size={13} className="shrink-0 text-[#F2AE37]" />
+                          <span>{job.location}</span>
+                        </span>
+                      </div>
+
+                      {/* Card Footer */}
+                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#28B674]/20 pt-4">
+                        <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#111111]/65">
+                          <Calendar size={13} className="shrink-0 text-[#F2AE37]" />
+                          <span className="truncate" style={{ fontFamily: BODY_FONT }}>
+                            {job.closingDate}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          {job.pdfUrl && (
+                            <button
+                              type="button"
+                              onClick={e => {
+                                e.stopPropagation();
+                                window.open(job.pdfUrl, '_blank');
+                              }}
+                              className="cursor-pointer border-none bg-transparent p-0 text-[11px] font-bold uppercase tracking-[0.08em] text-[#023A23]/70 hover:text-[#023A23]"
+                              style={{ fontFamily: BODY_FONT }}
+                            >
+                              Advert
+                            </button>
+                          )}
+                          <a
+                            href="#register"
+                            onClick={e => {
+                              e.stopPropagation();
+                            }}
+                            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#28B674] no-underline transition-colors group-hover:text-[#023A23]"
+                            style={{ fontFamily: BODY_FONT }}
+                          >
+                            <span>Apply Now</span>
+                            <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </motion.div>
+
+              {totalPages > 1 && (
+                <nav
+                  aria-label="Open positions pagination"
+                  className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#28B674]/20 pt-6 sm:mt-10 sm:flex-row"
+                >
+                  <p className="m-0 text-xs font-medium text-[#111111]/60 sm:text-[13px]" style={{ fontFamily: BODY_FONT }}>
+                    Showing <span className="font-semibold text-[#023A23]">{startIndex + 1}</span>–
+                    <span className="font-semibold text-[#023A23]">
+                      {Math.min(startIndex + CAREERS_PER_PAGE, filteredJobs.length)}
+                    </span>{' '}
+                    of <span className="font-semibold text-[#023A23]">{filteredJobs.length}</span> positions
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(safePage - 1)}
+                      disabled={safePage === 1}
+                      aria-label="Previous page"
+                      className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#28B674]/30 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                      style={{ fontFamily: BODY_FONT }}
+                    >
+                      <ChevronLeft size={15} />
+                      <span className="hidden sm:inline">Previous</span>
+                    </button>
+
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => {
+                      const isCurrent = page === safePage;
+                      return (
+                        <button
+                          key={page}
+                          type="button"
+                          onClick={() => handlePageChange(page)}
+                          aria-label={`Page ${page}`}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-bold transition-colors"
+                          style={{
+                            fontFamily: BODY_FONT,
+                            background: isCurrent ? '#28B674' : '#FFFFFF',
+                            color: '#023A23',
+                            border: isCurrent ? '1px solid #28B674' : '1px solid rgba(40, 182, 116, 0.3)',
+                          }}
+                        >
+                          {page}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(safePage + 1)}
+                      disabled={safePage === totalPages}
+                      aria-label="Next page"
+                      className="inline-flex h-10 cursor-pointer items-center gap-1 rounded-lg border border-[#28B674]/30 bg-white px-3 text-xs font-semibold text-[#023A23] transition-colors hover:border-[#28B674] hover:text-[#28B674] disabled:cursor-not-allowed disabled:opacity-40"
+                      style={{ fontFamily: BODY_FONT }}
+                    >
+                      <span className="hidden sm:inline">Next</span>
+                      <ChevronRight size={15} />
+                    </button>
+                  </div>
+                </nav>
+              )}
+            </>
+          ) : <motion.div className="text-center py-16 sm:py-20 bg-white rounded-2xl border border-dashed border-gray-200" initial={{
             opacity: 0
           }} animate={{
             opacity: 1

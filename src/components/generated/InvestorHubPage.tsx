@@ -333,13 +333,12 @@ const AnimatedHeading = ({
     </div>
     <h2 style={{
       fontFamily: HEADING_FONT,
-      fontSize: 'clamp(32px, 5vw, 72px)',
+      fontSize: 'clamp(28px, 3.6vw, 44px)',
       fontWeight: 700,
-      lineHeight: 1.05,
-      letterSpacing: '-1px',
+      lineHeight: 1.12,
+      letterSpacing: '-0.02em',
       color: headingColor,
-      margin: 0,
-      textTransform: 'uppercase'
+      margin: 0
     }}>
       {heading}
     </h2>
@@ -944,12 +943,12 @@ const TaxIncentivesSection = () => {
           <h2
             style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(28px, 4vw, 44px)',
-              fontWeight: 800,
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              fontWeight: 700,
               color: '#023A23',
               margin: '0 0 16px 0',
-              letterSpacing: '-0.5px',
-              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
             }}
           >
             SEZ Tax Incentives
@@ -1359,12 +1358,12 @@ const OneStopShopSection = () => {
           <h2
             style={{
               fontFamily: HEADING_FONT,
-              fontSize: 'clamp(28px, 4vw, 44px)',
-              fontWeight: 800,
+              fontSize: 'clamp(28px, 3.6vw, 44px)',
+              fontWeight: 700,
               color: '#023A23',
               margin: '0 0 18px 0',
-              letterSpacing: '-0.5px',
-              lineHeight: 1.1,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.12,
             }}
           >
             One Stop Shop
@@ -1514,7 +1513,7 @@ const OpportunitiesSection = () => {
   }}>
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-14 gap-6 sm:gap-4">
-        <AnimatedHeading eyebrow="Priority Sectors" heading="Investment Opportunities" eyebrowColor="#e87326" headingColor="#111111" />
+        <AnimatedHeading eyebrow="Priority Sectors" heading="Investment Opportunities" eyebrowColor="#e87326" headingColor="#023A23" />
         <FadeUp delay={0.1}>
           <p style={{
             fontFamily: BODY_FONT,
@@ -2319,7 +2318,7 @@ const ResourcesSection = () => {
   }}>
     <div className="max-w-[1372px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-16 gap-6 sm:gap-4">
-        <AnimatedHeading eyebrow="Downloads & Guides" heading="Investor Resources" eyebrowColor="#e87326" headingColor="#111111" />
+        <AnimatedHeading eyebrow="Downloads & Guides" heading="Investor Resources" eyebrowColor="#e87326" headingColor="#023A23" />
         <FadeUp delay={0.1}>
           <p style={{
             fontFamily: BODY_FONT,

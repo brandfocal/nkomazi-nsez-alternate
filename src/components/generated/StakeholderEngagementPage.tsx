@@ -1031,9 +1031,9 @@ const StatCounter = ({
   });
   const count = useCountUp(stat.value, inView, 2.0);
   return <div ref={ref} className="flex flex-col gap-3 p-6 rounded-2xl" style={{
-    background: 'rgba(255,255,255,0.05)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    boxShadow: '0 1px 20px rgba(0,0,0,0.2)'
+    background: '#FFFFFF',
+    border: '1px solid rgba(2, 58, 35, 0.12)',
+    boxShadow: '0 10px 30px rgba(2, 58, 35, 0.12)'
   }}>
     <div style={{
       width: '32px',
@@ -1045,20 +1045,20 @@ const StatCounter = ({
       fontFamily: HEADING_FONT,
       fontWeight: 700,
       fontSize: 'clamp(44px, 5.5vw, 68px)',
-      color: '#ffffff',
+      color: '#023A23',
       lineHeight: 1,
       letterSpacing: '-2px'
     }}>
       <span>{count}</span>
       <span style={{
-        color: '#F2AE37'
+        color: '#28B674'
       }}>{stat.suffix}</span>
     </div>
     <p style={{
       fontFamily: BODY_FONT,
       fontSize: '12px',
       fontWeight: 600,
-      color: 'rgba(255,255,255,0.45)',
+      color: 'rgba(2, 58, 35, 0.72)',
       margin: 0,
       textTransform: 'uppercase',
       letterSpacing: '0.1em',
@@ -1069,7 +1069,7 @@ const StatCounter = ({
   </div>;
 };
 const ImpactStatsStrip = () => <section id="impact" style={{
-  background: '#0a180f',
+  background: '#28B674',
   paddingTop: 'clamp(48px, 8vw, 96px)',
   paddingBottom: 'clamp(48px, 8vw, 96px)',
   position: 'relative',
@@ -1083,7 +1083,7 @@ const ImpactStatsStrip = () => <section id="impact" style={{
       fontFamily: HEADING_FONT,
       fontWeight: 900,
       fontSize: 'clamp(80px, 18vw, 240px)',
-      color: 'rgba(255,255,255,0.03)',
+      color: 'rgba(2, 58, 35, 0.07)',
       lineHeight: 1,
       letterSpacing: '-0.04em',
       whiteSpace: 'nowrap'
@@ -1123,7 +1123,7 @@ const ImpactStatsStrip = () => <section id="impact" style={{
               fontFamily: BODY_FONT,
               fontSize: '11px',
               fontWeight: 700,
-              color: '#28B674',
+              color: '#023A23',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
               marginBottom: '14px'
@@ -1134,7 +1134,7 @@ const ImpactStatsStrip = () => <section id="impact" style={{
               fontFamily: HEADING_FONT,
               fontSize: 'clamp(28px, 3.6vw, 44px)',
               fontWeight: 700,
-              color: '#ffffff',
+              color: '#023A23',
               letterSpacing: '-0.02em',
               lineHeight: 1.12,
               margin: 0,
@@ -1145,7 +1145,7 @@ const ImpactStatsStrip = () => <section id="impact" style={{
             <p style={{
               fontFamily: BODY_FONT,
               fontSize: 'clamp(13px, 1.5vw, 15px)',
-              color: 'rgba(255,255,255,0.55)',
+              color: 'rgba(2, 58, 35, 0.85)',
               lineHeight: '1.8',
               margin: '0',
               maxWidth: '420px'

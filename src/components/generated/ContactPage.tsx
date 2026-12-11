@@ -763,9 +763,10 @@ const ContactSplit = () => {
                   }}>
                     Investment Enquiries
                   </p>
-                  <a href="mailto:invest@nkomazisez.gov.za" className="font-bold transition-colors no-underline break-all" style={{
-                    fontFamily: HEADING_FONT,
+                  <a href="mailto:invest@nkomazisez.gov.za" className="font-normal transition-colors no-underline break-all" style={{
+                    fontFamily: BODY_FONT,
                     fontSize: 'clamp(16px, 2vw, 20px)',
+                    fontWeight: 400,
                     color: '#ffffff'
                   }} onMouseEnter={e => {
                     (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37';
@@ -782,9 +783,10 @@ const ContactSplit = () => {
                   }}>
                     General Enquiries
                   </p>
-                  <a href="mailto:info@nkomazisez.gov.za" className="font-bold transition-colors no-underline break-all" style={{
-                    fontFamily: HEADING_FONT,
+                  <a href="mailto:info@nkomazisez.gov.za" className="font-normal transition-colors no-underline break-all" style={{
+                    fontFamily: BODY_FONT,
                     fontSize: 'clamp(16px, 2vw, 20px)',
+                    fontWeight: 400,
                     color: '#ffffff'
                   }} onMouseEnter={e => {
                     (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37';
@@ -801,9 +803,10 @@ const ContactSplit = () => {
                   }}>
                     Whistleblower & Ethics
                   </p>
-                  <a href="mailto:whistleblower@nkomazisez.gov.za" className="font-bold transition-colors no-underline break-all" style={{
-                    fontFamily: HEADING_FONT,
+                  <a href="mailto:whistleblower@nkomazisez.gov.za" className="font-normal transition-colors no-underline break-all" style={{
+                    fontFamily: BODY_FONT,
                     fontSize: 'clamp(16px, 2vw, 20px)',
+                    fontWeight: 400,
                     color: '#ffffff'
                   }} onMouseEnter={e => {
                     (e.currentTarget as HTMLAnchorElement).style.color = '#F2AE37';
@@ -1315,7 +1318,7 @@ const InvestmentCallout = () => <section style={{
               fontSize: '14px',
               color: '#F2AE37',
               textDecoration: 'none',
-              fontWeight: 500,
+              fontWeight: 400,
               transition: 'opacity 0.2s'
             }} onMouseEnter={e => {
               (e.currentTarget as HTMLAnchorElement).style.opacity = '0.75';

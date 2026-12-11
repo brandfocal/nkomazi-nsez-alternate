@@ -14,7 +14,7 @@ import {
   mapApiTenders,
 } from './TenderCard';
 import { loadFromStorage, saveToStorage, STORAGE_KEYS, INITIAL_TENDERS } from '../../admin/mockData';
-import { TenderItem } from '../../admin/types';
+import { TenderItem, InquiryItem } from '../../admin/types';
 import { apiClient } from '../../admin/services/apiClient';
 
 // --- Constants & Styling ---
@@ -987,6 +987,49 @@ export const TendersPage = () => {
   const startIndex = (safePage - 1) * TENDERS_PER_PAGE;
   const paginatedOpportunities = filteredOpportunities.slice(startIndex, startIndex + TENDERS_PER_PAGE);
 
+  const [subEmail, setSubEmail] = useState('');
+  const [subLoading, setSubLoading] = useState(false);
+  const [subSuccess, setSubSuccess] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = subEmail.trim();
+    if (!trimmed) return;
+    setSubLoading(true);
+    try {
+      const existing = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
+      const newInq: InquiryItem = {
+        id: `inq-sub-tenders-${Date.now()}`,
+        name: 'Tender Alert Subscriber',
+        email: trimmed,
+        phone: 'N/A',
+        company: 'Tenders Page Subscription',
+        type: 'TENDER_QUERY',
+        subject: 'Tender & Procurement Alerts Subscription',
+        message: `Subscribed email ${trimmed} to receive tender, RFQ, and procurement updates from the Tenders page.`,
+        submittedAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+        status: 'NEW',
+        priority: 'LOW',
+      };
+      saveToStorage(STORAGE_KEYS.INQUIRIES, [newInq, ...existing]);
+      window.dispatchEvent(new Event('nkomazi_storage_update'));
+      await apiClient.submitInquiry({
+        name: newInq.name,
+        email: newInq.email,
+        phone: newInq.phone,
+        organization: newInq.company,
+        type: newInq.type,
+        subject: newInq.subject,
+        message: newInq.message,
+        priority: newInq.priority,
+      }).catch(() => {});
+      setSubSuccess(true);
+      setSubEmail('');
+    } finally {
+      setSubLoading(false);
+    }
+  };
+
   const handlePageChange = (page: number) => {
     const next = Math.max(1, Math.min(page, totalPages));
     setCurrentPage(next);
@@ -1222,22 +1265,54 @@ export const TendersPage = () => {
             </p>
           </div>
           <div className="w-full max-w-lg">
-            <form className="flex flex-col sm:flex-row gap-3 sm:gap-4 p-2 border border-white/10 rounded-2xl" style={{
-              background: 'rgba(255,255,255,0.08)'
-            }} onSubmit={e => e.preventDefault()}>
-              <input type="email" placeholder="Your Email Address" className="w-full flex-grow h-14 px-4 sm:px-6 rounded-xl font-medium outline-none transition-all" style={{
-                fontFamily: BODY_FONT,
-                background: 'rgba(255,255,255,0.06)',
-                border: 'none',
-                color: 'rgba(255,255,255,0.9)'
-              }} required />
-              <button type="submit" className="w-full sm:w-auto h-14 px-8 sm:px-10 text-white font-bold uppercase tracking-widest text-xs rounded-xl hover:opacity-90 transition-opacity" style={{
-                fontFamily: BODY_FONT,
-                background: ORANGE
-              }}>
-                Subscribe
-              </button>
-            </form>
+            {subSuccess ? (
+              <div className="rounded-2xl border border-[#28B674]/40 bg-[#28B674]/15 p-5 text-center sm:text-left">
+                <p className="m-0 text-sm font-semibold text-white" style={{ fontFamily: BODY_FONT }}>
+                  Subscribed! You will receive tender and procurement updates directly in your inbox.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubSuccess(false)}
+                  className="mt-2 cursor-pointer border-none bg-transparent p-0 text-xs font-semibold text-[#F2AE37] underline"
+                  style={{ fontFamily: BODY_FONT }}
+                >
+                  Subscribe another email
+                </button>
+              </div>
+            ) : (
+              <form
+                className="flex flex-col sm:flex-row gap-3 sm:gap-4 p-2 border border-white/10 rounded-2xl"
+                style={{ background: 'rgba(255,255,255,0.08)' }}
+                onSubmit={handleSubscribe}
+              >
+                <input
+                  type="email"
+                  placeholder="Your Email Address"
+                  aria-label="Email address for tender updates"
+                  value={subEmail}
+                  onChange={e => setSubEmail(e.target.value)}
+                  className="w-full flex-grow h-14 px-4 sm:px-6 rounded-xl font-medium outline-none transition-all"
+                  style={{
+                    fontFamily: BODY_FONT,
+                    background: 'rgba(255,255,255,0.06)',
+                    border: 'none',
+                    color: 'rgba(255,255,255,0.9)'
+                  }}
+                  required
+                />
+                <button
+                  type="submit"
+                  disabled={subLoading}
+                  className="w-full sm:w-auto h-14 px-8 sm:px-10 text-white font-bold uppercase tracking-widest text-xs rounded-xl hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
+                  style={{
+                    fontFamily: BODY_FONT,
+                    background: ORANGE
+                  }}
+                >
+                  {subLoading ? 'Subscribing...' : 'Subscribe'}
+                </button>
+              </form>
+            )}
             <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-center lg:text-left" style={{
               fontFamily: BODY_FONT,
               color: 'rgba(255,255,255,0.35)'
