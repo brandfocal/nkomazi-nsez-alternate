@@ -1126,7 +1126,7 @@ const RegisterInterestCTA = () => {
       id: `talent-${Date.now()}`,
       name: email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
       email: email.trim(),
-      phone: '',
+      phone: 'N/A',
       company: 'General Talent Pool Candidate',
       sector: 'Human Resources / Talent Pool',
       subject: `Talent Pool Registration (${refNumber})`,
@@ -1147,6 +1147,7 @@ const RegisterInterestCTA = () => {
     // 2. Persist locally to admin inquiries store
     const existing = loadFromStorage<InquiryItem[]>(STORAGE_KEYS.INQUIRIES, []);
     saveToStorage(STORAGE_KEYS.INQUIRIES, [newInquiry, ...existing]);
+    window.dispatchEvent(new Event('nkomazi_storage_update'));
 
     setIsSubmitting(false);
     setSubmittedRef(refNumber);

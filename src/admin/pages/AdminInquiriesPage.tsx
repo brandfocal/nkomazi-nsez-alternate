@@ -261,6 +261,8 @@ export const AdminInquiriesPage: React.FC = () => {
  return { label: 'MSME Incubator', bg: 'bg-blue-50 text-blue-800 ' };
       case 'STAKEHOLDER':
  return { label: 'Stakeholder', bg: 'bg-purple-50 text-purple-800 ' };
+      case 'CAREER_TALENT':
+ return { label: 'Career / Talent', bg: 'bg-teal-50 text-teal-800 ' };
       default:
  return { label: 'General Contact', bg: 'bg-gray-100 text-gray-700 ' };
     }
@@ -371,6 +373,7 @@ export const AdminInquiriesPage: React.FC = () => {
               <option value="MSME_REGISTRATION">MSME Registrations</option>
               <option value="GENERAL_CONTACT">General Contact</option>
               <option value="STAKEHOLDER">Stakeholder Relations</option>
+              <option value="CAREER_TALENT">Careers &amp; Talent Pool</option>
             </select>
 
             <select
