@@ -185,7 +185,7 @@ export const TenderCard: React.FC<TenderCardProps> = ({
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
       onClick={handleAction}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#023A23]/12 bg-white shadow-[0_4px_20px_rgba(2,58,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674]/40 hover:shadow-[0_16px_40px_rgba(2,58,35,0.10)]"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#28B674]/25 bg-white shadow-[0_4px_20px_rgba(40,182,116,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674] hover:shadow-[0_16px_40px_rgba(40,182,116,0.14)]"
     >
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         {/* Status & Category Pills */}
@@ -206,7 +206,7 @@ export const TenderCard: React.FC<TenderCardProps> = ({
           </span>
 
           <span
-            className="rounded-full bg-[#023A23] px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white sm:px-3 sm:text-[10px]"
+            className="rounded-full border border-[#28B674]/30 bg-[#28B674]/15 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#023A23] sm:px-3 sm:text-[10px]"
             style={{ fontFamily: HEADING_FONT }}
           >
             {item.category}
@@ -230,7 +230,7 @@ export const TenderCard: React.FC<TenderCardProps> = ({
         </p>
 
         {/* Card Footer */}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#023A23]/10 pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#28B674]/20 pt-4">
           <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#111111]/65">
             <Calendar size={13} className="shrink-0 text-[#F2AE37]" />
             <span className="truncate" style={{ fontFamily: BODY_FONT }}>
@@ -245,7 +245,7 @@ export const TenderCard: React.FC<TenderCardProps> = ({
               e.stopPropagation();
               handleAction();
             }}
-            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#023A23] no-underline transition-colors group-hover:text-[#28B674]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#28B674] no-underline transition-colors group-hover:text-[#023A23]"
             style={{ fontFamily: BODY_FONT }}
           >
             <span>View Details</span>

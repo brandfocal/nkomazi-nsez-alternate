@@ -244,32 +244,32 @@ export function IndustrialFootprint({
             </p>
           </div>
 
-          {/* Right column — Featured 1,600 Hectares Card */}
+          {/* Right column — Featured 1,600 Hectares Card (Emerald-led CI surface, Forest-green ink) */}
           <aside
             aria-label="Industrial land statistic"
-            className="flex min-w-0 flex-col justify-center gap-6 rounded-[24px] border border-[#28B674]/25 bg-[#023A23] p-8 shadow-xl sm:p-10 lg:col-span-6 lg:p-12"
+            className="flex min-w-0 flex-col justify-center gap-6 rounded-[24px] border border-[#28B674]/40 bg-[#28B674] p-8 shadow-xl sm:p-10 lg:col-span-6 lg:p-12"
           >
             <div className="flex min-w-0 flex-col gap-2">
               <strong
                 ref={statisticRef}
-                className="block text-[clamp(56px,8vw,96px)] font-extrabold leading-[0.95] tracking-[-0.04em] text-[#F2AE37]"
+                className="block text-[clamp(56px,8vw,96px)] font-extrabold leading-[0.95] tracking-[-0.04em] text-[#023A23]"
               >
                 <span>{animatedHectares}</span>
               </strong>
 
-              <p className="m-0 text-[clamp(24px,3vw,36px)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
+              <p className="m-0 text-[clamp(24px,3vw,36px)] font-bold leading-[1.1] tracking-[-0.02em] text-[#023A23]">
                 <span>Hectares</span>
               </p>
             </div>
 
-            <div className="h-px w-full bg-[#28B674]/30" aria-hidden="true" />
+            <div className="h-px w-full bg-[#023A23]/20" aria-hidden="true" />
 
             <div className="flex min-w-0 flex-col gap-2">
-              <p className="m-0 text-[18px] font-bold uppercase tracking-[0.12em] text-[#28B674] sm:text-[20px]">
+              <p className="m-0 text-[18px] font-bold uppercase tracking-[0.12em] text-[#023A23] sm:text-[20px]">
                 <span>{label}</span>
               </p>
 
-              <p className="m-0 max-w-[460px] text-[15px] font-normal leading-[1.65] text-white/80">
+              <p className="m-0 max-w-[460px] text-[15px] font-medium leading-[1.65] text-[#023A23]/85">
                 <span>{description}</span>
               </p>
             </div>
@@ -280,7 +280,7 @@ export function IndustrialFootprint({
         <div
           ref={supportingStatsRef}
           aria-label="Industrial development supporting statistics"
-          className="mt-12 grid grid-cols-2 gap-6 border-t border-[#023A23]/10 pt-10 sm:mt-16 sm:gap-8 sm:pt-12 md:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-6 border-t border-[#28B674]/30 pt-10 sm:mt-16 sm:gap-8 sm:pt-12 md:grid-cols-4"
         >
           {supportingStats.map(stat => (
             <article key={stat.id} className="flex min-w-0 flex-col gap-1.5">

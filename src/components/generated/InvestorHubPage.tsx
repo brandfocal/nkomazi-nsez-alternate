@@ -1067,18 +1067,21 @@ const TaxIncentivesSection = () => {
           })}
         </div>
 
-        {/* Full-Width Dark Green Closing Note Strip */}
+        {/* Full-Width Emerald Closing Note Strip */}
         <FadeUp delay={0.1}>
           <div
-            className="rounded-2xl p-6 sm:p-8 text-white mb-8"
-            style={{ background: '#023A23' }}
+            className="rounded-2xl p-6 sm:p-8 mb-8"
+            style={{
+              background: '#ECF9F2',
+              border: '1px solid rgba(40, 182, 116, 0.35)',
+            }}
           >
             <p
               style={{
                 fontFamily: BODY_FONT,
                 fontSize: '14.5px',
                 lineHeight: 1.8,
-                color: '#ffffff',
+                color: '#023A23',
                 margin: 0,
               }}
             >
@@ -1095,8 +1098,8 @@ const TaxIncentivesSection = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full font-bold text-sm no-underline transition-all duration-200 shadow-md hover:opacity-90"
             style={{
-              background: '#023A23',
-              color: '#ffffff',
+              background: '#28B674',
+              color: '#023A23',
               fontFamily: BODY_FONT,
             }}
           >
@@ -1475,8 +1478,8 @@ const OneStopShopSection = () => {
             to="/contact?subject=One%20Stop%20Shop#enquiry"
             className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full font-bold text-sm no-underline transition-all duration-200 shadow-md hover:opacity-90"
             style={{
-              background: '#023A23',
-              color: '#ffffff',
+              background: '#28B674',
+              color: '#023A23',
               fontFamily: BODY_FONT,
             }}
           >
@@ -1852,7 +1855,7 @@ const LeasingListingsSection = () => {
         setAdminOpps(mapped);
         saveToStorage(STORAGE_KEYS.OPPORTUNITIES, mapped);
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     window.addEventListener('storage', sync);
     window.addEventListener('nkomazi_storage_update', sync);
@@ -1886,11 +1889,11 @@ const LeasingListingsSection = () => {
           infrastructure: o.infrastructure && o.infrastructure.length > 0
             ? o.infrastructure
             : [
-                'Bulk 3-Phase Power',
-                'Municipal & Process Water',
-                'Heavy-Vehicle Road Access',
-                '24/7 Estate Security',
-              ],
+              'Bulk 3-Phase Power',
+              'Municipal & Process Water',
+              'Heavy-Vehicle Road Access',
+              '24/7 Estate Security',
+            ],
           rentalRate: o.rentalRate || o.investmentValue || 'POA / Custom Lease Terms',
           leaseTerms: o.leaseTerms || '30–99 Year Ground Lease',
           zoning: o.zoning || `${o.sector} Industrial Hub`,
@@ -2164,9 +2167,9 @@ const LeasingListingsSection = () => {
                         className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center rounded-lg px-3 text-xs font-bold transition-colors"
                         style={{
                           fontFamily: BODY_FONT,
-                          background: isCurrent ? '#023A23' : '#FFFFFF',
-                          color: isCurrent ? '#FFFFFF' : '#023A23',
-                          border: isCurrent ? '1px solid #023A23' : '1px solid rgba(2, 58, 35, 0.15)',
+                          background: isCurrent ? '#28B674' : '#FFFFFF',
+                          color: '#023A23',
+                          border: isCurrent ? '1px solid #28B674' : '1px solid rgba(40, 182, 116, 0.3)',
                         }}
                       >
                         {page}
@@ -2280,7 +2283,7 @@ const ResourcesSection = () => {
         subject: newInquiry.subject,
         message: newInquiry.message,
         priority: newInquiry.priority
-      }).catch(() => {});
+      }).catch(() => { });
     } catch {
       // offline fallback
     }

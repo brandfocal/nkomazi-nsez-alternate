@@ -123,17 +123,17 @@ export const PropertyProfileCard: React.FC<PropertyProfileCardProps> = ({
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
       onClick={() => onSelectProfile?.(item)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#023A23]/12 bg-white shadow-[0_4px_20px_rgba(2,58,35,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674]/40 hover:shadow-[0_16px_40px_rgba(2,58,35,0.10)]"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[20px] border border-[#28B674]/25 bg-white shadow-[0_4px_20px_rgba(40,182,116,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#28B674] hover:shadow-[0_16px_40px_rgba(40,182,116,0.14)]"
     >
       {/* Top Property Image */}
-      <div className="relative h-44 w-full shrink-0 overflow-hidden bg-[#023A23] sm:h-52">
+      <div className="relative h-44 w-full shrink-0 overflow-hidden bg-[#28B674]/15 sm:h-52">
         <img
           src={imageSrc}
           alt={item.title}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#023A23]/65 via-transparent to-black/15" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#023A23]/55 via-transparent to-black/10" />
 
         {/* Status & Category Pills */}
         <div className="absolute left-3 right-3 top-3 flex flex-wrap items-center justify-between gap-1.5 sm:left-4 sm:right-4 sm:top-4 sm:gap-2">
@@ -149,7 +149,7 @@ export const PropertyProfileCard: React.FC<PropertyProfileCardProps> = ({
           </span>
 
           <span
-            className="rounded-full bg-[#023A23]/85 px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm sm:px-3 sm:text-[10px]"
+            className="rounded-full bg-[#28B674] px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#023A23] shadow-sm sm:px-3 sm:text-[10px]"
             style={{ fontFamily: HEADING_FONT }}
           >
             {item.category}
@@ -174,7 +174,7 @@ export const PropertyProfileCard: React.FC<PropertyProfileCardProps> = ({
         </p>
 
         {/* Footer: Location + View Profile */}
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#023A23]/10 pt-4">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#28B674]/20 pt-4">
           <div className="flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-[#111111]/65">
             <MapPin size={13} className="shrink-0 text-[#F2AE37]" />
             <span className="truncate" style={{ fontFamily: BODY_FONT }}>
@@ -183,7 +183,7 @@ export const PropertyProfileCard: React.FC<PropertyProfileCardProps> = ({
           </div>
 
           <span
-            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#023A23] transition-colors group-hover:text-[#28B674]"
+            className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#28B674] transition-colors group-hover:text-[#023A23]"
             style={{ fontFamily: BODY_FONT }}
           >
             <span>View Profile</span>
@@ -255,7 +255,7 @@ export const PropertyProfileModal: React.FC<PropertyProfileModalProps> = ({
                   <span className="rounded-full bg-[#F2AE37] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#023A23] sm:px-3">
                     {item.availabilityStatus}
                   </span>
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm sm:px-3">
+                  <span className="rounded-full bg-[#28B674] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#023A23] sm:px-3">
                     {item.category}
                   </span>
                 </div>
@@ -383,17 +383,17 @@ export const PropertyProfileModal: React.FC<PropertyProfileModalProps> = ({
               </div>
 
               {/* Enquiry Footer */}
-              <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-[#023A23]/10 pt-5 sm:flex-row sm:items-center">
+              <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-[#28B674]/20 pt-5 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="cursor-pointer rounded-lg border border-[#023A23]/20 bg-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[#023A23] transition-colors hover:bg-[#FAFAF8]"
+                  className="cursor-pointer rounded-lg border border-[#28B674]/30 bg-white px-5 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[#023A23] transition-colors hover:bg-[#28B674]/10"
                 >
                   Close
                 </button>
                 <a
                   href={getEnquiryHref(item)}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#28B674] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-white no-underline transition-colors hover:bg-[#023A23]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#28B674] px-6 py-3 text-[12px] font-bold uppercase tracking-[0.1em] text-[#023A23] no-underline transition-colors hover:bg-[#023A23] hover:text-white"
                 >
                   <span>Enquire About This Property</span>
                   <ArrowRight size={14} />
