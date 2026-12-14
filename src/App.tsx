@@ -1,44 +1,57 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { useMemo, useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { Container, Theme } from './settings/types';
-import { AirCargoPage } from './components/generated/AirCargoPage';
-import { Home2Page } from './components/generated/Home2Page';
-import { Homev2Page } from './components/generated/Homev2Page';
-import { InvestorHubPage } from './components/generated/InvestorHubPage';
-import { EnterpriseHubPage } from './components/generated/EnterpriseHubPage';
-import { StakeholderEngagementPage } from './components/generated/StakeholderEngagementPage';
-import { CompliancePortalPage } from './components/generated/CompliancePortalPage';
-import { ContactPage } from './components/generated/ContactPage';
-import { SectorsPage } from './components/generated/NSEZSectorsPage';
-import { TendersPage } from './components/generated/TendersPage';
-import { CareersPage } from './components/generated/CareersPage';
-import { NewsAndMediaPage } from './components/generated/NewsAndMediaPage';
-import { AboutNSEZPage } from './components/generated/AboutNSEZPage';
-import { PrivacyPolicyPage } from './components/generated/PrivacyPolicyPage';
-import { CookiePolicyPage } from './components/generated/CookiePolicyPage';
+import { Theme } from './settings/types';
 import { CookieConsentBanner } from './components/generated/CookieConsentBanner';
 import { SEOHead } from './components/SEOHead';
-
-// Admin Portal Imports
 import { AdminAuthProvider } from './admin/context/AdminAuthContext';
 import { AdminProtectedRoute } from './admin/components/AdminProtectedRoute';
-import { AdminLayout } from './admin/components/AdminLayout';
-import { AdminLoginPage } from './admin/pages/AdminLoginPage';
-import { AdminForgotPasswordPage } from './admin/pages/AdminForgotPasswordPage';
-import { AdminResetPasswordPage } from './admin/pages/AdminResetPasswordPage';
-import { AdminDashboardPage } from './admin/pages/AdminDashboardPage';
-import { AdminOpportunitiesPage } from './admin/pages/AdminOpportunitiesPage';
-import { AdminTendersPage } from './admin/pages/AdminTendersPage';
-import { AdminResourcesPage } from './admin/pages/AdminResourcesPage';
-import { AdminApprovalsPage } from './admin/pages/AdminApprovalsPage';
-import { AdminNewsPage } from './admin/pages/AdminNewsPage';
-import { AdminCareersPage } from './admin/pages/AdminCareersPage';
-import { AdminInquiriesPage } from './admin/pages/AdminInquiriesPage';
-import { AdminAuditLogsPage } from './admin/pages/AdminAuditLogsPage';
-import { AdminUsersPage } from './admin/pages/AdminUsersPage';
-import { AdminSettingsPage } from './admin/pages/AdminSettingsPage';
-import { AdminReportsPage } from './admin/pages/AdminReportsPage';
+
+const lazyNamed = <T extends Record<string, any>>(
+  loader: () => Promise<T>,
+  exportName: keyof T
+) => lazy(() => loader().then((m) => ({ default: m[exportName] })));
+
+// Public Website Pages (Code-Split)
+const Homev2Page = lazyNamed(() => import('./components/generated/Homev2Page'), 'Homev2Page');
+const Home2Page = lazyNamed(() => import('./components/generated/Home2Page'), 'Home2Page');
+const AirCargoPage = lazyNamed(() => import('./components/generated/AirCargoPage'), 'AirCargoPage');
+const InvestorHubPage = lazyNamed(() => import('./components/generated/InvestorHubPage'), 'InvestorHubPage');
+const EnterpriseHubPage = lazyNamed(() => import('./components/generated/EnterpriseHubPage'), 'EnterpriseHubPage');
+const StakeholderEngagementPage = lazyNamed(() => import('./components/generated/StakeholderEngagementPage'), 'StakeholderEngagementPage');
+const CompliancePortalPage = lazyNamed(() => import('./components/generated/CompliancePortalPage'), 'CompliancePortalPage');
+const ContactPage = lazyNamed(() => import('./components/generated/ContactPage'), 'ContactPage');
+const SectorsPage = lazyNamed(() => import('./components/generated/NSEZSectorsPage'), 'SectorsPage');
+const TendersPage = lazyNamed(() => import('./components/generated/TendersPage'), 'TendersPage');
+const CareersPage = lazyNamed(() => import('./components/generated/CareersPage'), 'CareersPage');
+const NewsAndMediaPage = lazyNamed(() => import('./components/generated/NewsAndMediaPage'), 'NewsAndMediaPage');
+const AboutNSEZPage = lazyNamed(() => import('./components/generated/AboutNSEZPage'), 'AboutNSEZPage');
+const PrivacyPolicyPage = lazyNamed(() => import('./components/generated/PrivacyPolicyPage'), 'PrivacyPolicyPage');
+const CookiePolicyPage = lazyNamed(() => import('./components/generated/CookiePolicyPage'), 'CookiePolicyPage');
+
+// Admin Portal Pages (Code-Split — only downloaded when visiting /admin)
+const AdminLayout = lazyNamed(() => import('./admin/components/AdminLayout'), 'AdminLayout');
+const AdminLoginPage = lazyNamed(() => import('./admin/pages/AdminLoginPage'), 'AdminLoginPage');
+const AdminForgotPasswordPage = lazyNamed(() => import('./admin/pages/AdminForgotPasswordPage'), 'AdminForgotPasswordPage');
+const AdminResetPasswordPage = lazyNamed(() => import('./admin/pages/AdminResetPasswordPage'), 'AdminResetPasswordPage');
+const AdminDashboardPage = lazyNamed(() => import('./admin/pages/AdminDashboardPage'), 'AdminDashboardPage');
+const AdminOpportunitiesPage = lazyNamed(() => import('./admin/pages/AdminOpportunitiesPage'), 'AdminOpportunitiesPage');
+const AdminTendersPage = lazyNamed(() => import('./admin/pages/AdminTendersPage'), 'AdminTendersPage');
+const AdminResourcesPage = lazyNamed(() => import('./admin/pages/AdminResourcesPage'), 'AdminResourcesPage');
+const AdminApprovalsPage = lazyNamed(() => import('./admin/pages/AdminApprovalsPage'), 'AdminApprovalsPage');
+const AdminNewsPage = lazyNamed(() => import('./admin/pages/AdminNewsPage'), 'AdminNewsPage');
+const AdminCareersPage = lazyNamed(() => import('./admin/pages/AdminCareersPage'), 'AdminCareersPage');
+const AdminInquiriesPage = lazyNamed(() => import('./admin/pages/AdminInquiriesPage'), 'AdminInquiriesPage');
+const AdminAuditLogsPage = lazyNamed(() => import('./admin/pages/AdminAuditLogsPage'), 'AdminAuditLogsPage');
+const AdminUsersPage = lazyNamed(() => import('./admin/pages/AdminUsersPage'), 'AdminUsersPage');
+const AdminSettingsPage = lazyNamed(() => import('./admin/pages/AdminSettingsPage'), 'AdminSettingsPage');
+const AdminReportsPage = lazyNamed(() => import('./admin/pages/AdminReportsPage'), 'AdminReportsPage');
+
+const RouteFallback = () => (
+  <div className="min-h-screen w-full bg-white flex items-center justify-center">
+    <div className="h-9 w-9 rounded-full border-3 border-[#28B674]/25 border-t-[#28B674] animate-spin" />
+  </div>
+);
 
 let theme: Theme = 'light';
 
@@ -82,7 +95,8 @@ function App() {
           <SEOHead />
           <ScrollToTopOnNavigation />
           <div id="main-content" tabIndex={-1} className="outline-none w-full">
-            <Routes>
+            <Suspense fallback={<RouteFallback />}>
+              <Routes>
           {/* Public Website Routes */}
           <Route path="/" element={<Homev2Page />} />
           <Route path="/air-cargo" element={<AirCargoPage />} />
@@ -132,6 +146,7 @@ function App() {
             <Route path="users" element={<AdminUsersPage />} />
           </Route>
           </Routes>
+            </Suspense>
           </div>
           <CookieConsentBanner />
         </AdminAuthProvider>
