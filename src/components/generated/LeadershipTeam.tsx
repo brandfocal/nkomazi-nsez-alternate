@@ -82,7 +82,7 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Bongani Khoza',
   role: 'Chief Financial Officer',
-  image: localLeaderImage('Mr-Bongani-Khoza.jpg'),
+  image: localLeaderImage('Mr-Mzwakhe-Lubisi.jpg'),
   reports: [{
     name: 'Ms Tiyani Khoza CA(SA)',
     role: 'Financial Manager',
@@ -116,11 +116,11 @@ const EXCO_MEMBERS: ExcoMember[] = [{
 }, {
   name: 'Mr Mzwakhe Lubisi',
   role: 'General Manager: Investment Promotion and Business Development',
-  image: localLeaderImage('Mr-Mzwakhe-Lubisi.jpg'),
+  image: null,
   reports: [{
     name: 'Mr Mpendulo Mbatha',
     role: 'Manager: Investment Promotion and Business Development',
-    image: null
+    image: localLeaderImage('Mr-Bongani-Khoza.jpg')
   }, {
     name: 'Ms Judith Mabuso',
     role: 'Agro-Processing Specialist',
@@ -141,7 +141,6 @@ const getInitials = (name: string) => {
 const ImgWithFallback = ({
   src,
   alt,
-  initials,
   className = '',
   style
 }: ImgWithFallbackProps) => {
@@ -153,17 +152,22 @@ const ImgWithFallback = ({
         role="img"
         className={className}
         style={{
-          background: '#023A23',
+          background: 'linear-gradient(145deg, #E8F7EF 0%, #D2EFE0 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: '#F2AE37',
-          fontFamily: HEADING_FONT,
-          fontWeight: 700,
+          color: '#023A23',
           ...style
         }}
       >
-        {initials}
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          style={{ width: '54%', height: '54%', opacity: 0.72 }}
+        >
+          <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1.5c0 .828.672 1.5 1.5 1.5h11c.828 0 1.5-.672 1.5-1.5V19c0-2.761-3.134-5-7-5z" />
+        </svg>
       </div>
     );
   }
@@ -278,19 +282,19 @@ const LEADERSHIP_STYLES = `
   line-height: 1.75;
   word-break: break-word;
 }
-.board-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-.board-card { min-width: 0; padding: 14px; border: 1px solid rgba(2,58,35,.1); border-radius: 12px; background: #FFFFFF; text-align: center; transition: border-color .25s ease, transform .25s ease; }
-.board-card:hover { border-color: #28B674; transform: translateY(-2px); }
-.board-image { display: flex; width: 64px; height: 64px; margin: 0 auto 12px; border: 2px solid rgba(40,182,116,.35); border-radius: 50%; align-items: center; justify-content: center; color: #F2AE37 !important; background: #023A23 !important; font-family: 'Poppins', system-ui, sans-serif; font-size: 18px; font-weight: 700; object-fit: cover; }
-.board-name { margin: 0; color: #023A23; font-family: 'Poppins', system-ui, sans-serif; font-size: 13px; font-weight: 600; line-height: 1.4; word-break: break-word; }
-.board-role { margin: 3px 0 0; color: #6B7280; font-family: 'Poppins', system-ui, sans-serif; font-size: 11px; line-height: 1.4; word-break: break-word; }
+.board-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.board-card { min-width: 0; padding: 20px 16px; border: 1px solid rgba(40,182,116,.28); border-top: 3px solid #28B674; border-radius: 16px; background: #FFFFFF; box-shadow: 0 8px 28px rgba(2,58,35,.07); text-align: center; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.board-card:hover { border-color: #28B674; box-shadow: 0 16px 36px rgba(2,58,35,.12); transform: translateY(-4px); }
+.board-image { display: flex; width: 84px; height: 84px; margin: 0 auto 14px; border: 3px solid rgba(40,182,116,.45); border-radius: 50%; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(40,182,116,.18); object-fit: cover; }
+.board-name { margin: 0; color: #023A23; font-family: 'Poppins', system-ui, sans-serif; font-size: 15px; font-weight: 700; line-height: 1.35; word-break: break-word; }
+.board-role { margin: 5px 0 0; color: #28B674; font-family: 'Poppins', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.4; word-break: break-word; }
 .section-rule { margin: clamp(32px, 5vw, 72px) 0; border: 0; border-top: 1px solid rgba(2,58,35,.12); }
 .exco-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .exco-column { min-width: 0; }
 .reports-block { min-width: 0; margin-top: 12px; }
 .reports-label { margin: 0 0 8px; color: #E77227; font-family: 'Poppins', system-ui, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .16em; line-height: 1.4; text-transform: uppercase; }
 .report-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; margin-bottom: 6px; padding: 8px 10px; border: 1px solid rgba(2,58,35,.08); border-radius: 8px; background: rgba(2,58,35,.03); }
-.report-image { display: flex; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; color: #F2AE37 !important; background: #023A23 !important; font-family: 'Poppins', system-ui, sans-serif; font-size: 13px; font-weight: 700; object-fit: cover; }
+.report-image { display: flex; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center; border: 1.5px solid rgba(40,182,116,.35); object-fit: cover; }
 .report-row > :not(.report-image) { min-width: 0; flex: 1 1 120px; }
 .report-name, .report-role { margin: 0; font-family: 'Poppins', system-ui, sans-serif; word-break: break-word; }
 .report-name { color: #023A23; font-size: 11px; font-weight: 600; line-height: 1.35; }
@@ -313,7 +317,7 @@ const LEADERSHIP_STYLES = `
     object-fit: cover;
   }
 }
-@media (min-width: 640px) { .leadership-container { padding-left: 24px !important; padding-right: 24px !important; } .leadership-intro { max-width: 520px; } .chair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .board-card { padding: 20px; } .board-image { width: 80px; height: 80px; } .board-name { font-size: 13px; } .exco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .exco-content { padding: 20px 20px 24px; } .report-row { flex-wrap: nowrap; padding: 10px 12px; } .report-image { flex-basis: 40px; width: 40px; height: 40px; } .report-name { font-size: 12px; } .report-role { font-size: 11px; } }
+@media (min-width: 640px) { .leadership-container { padding-left: 24px !important; padding-right: 24px !important; } .leadership-intro { max-width: 520px; } .chair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .board-card { padding: 26px 22px; } .board-image { width: 96px; height: 96px; } .board-name { font-size: 16px; } .exco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .exco-content { padding: 20px 20px 24px; } .report-row { flex-wrap: nowrap; padding: 10px 12px; } .report-image { flex-basis: 40px; width: 40px; height: 40px; } .report-name { font-size: 12px; } .report-role { font-size: 11px; } }
 @media (min-width: 768px) { .exco-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .leadership-container { padding-left: 32px !important; padding-right: 32px !important; } .chair-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .board-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .exco-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
 `;
