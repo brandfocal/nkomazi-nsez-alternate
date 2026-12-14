@@ -979,21 +979,8 @@ const TaxIncentivesSection = () => {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4 mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-xl bg-[#023A23]/5 text-[#023A23] flex items-center justify-center shrink-0">
-                          <Icon size={22} aria-hidden="true" />
-                        </div>
-                        <span
-                          style={{
-                            fontFamily: HEADING_FONT,
-                            fontSize: '12px',
-                            fontWeight: 800,
-                            letterSpacing: '0.16em',
-                            color: '#28B674',
-                          }}
-                        >
-                          CARD {card.number}
-                        </span>
+                      <div className="w-11 h-11 rounded-xl bg-[#28B674]/15 text-[#023A23] flex items-center justify-center shrink-0">
+                        <Icon size={22} aria-hidden="true" />
                       </div>
                     </div>
 
